@@ -9,7 +9,6 @@ add_executable(acceptance.util.test ${CCR_EXCLUDE_FROM_ALL})
 target_link_libraries(acceptance.util.test PRIVATE
     acceptance.util
     GTest::gmock
-    GTest::gmock_main
 )
 
 target_compile_definitions(acceptance.util.test PRIVATE
@@ -17,6 +16,7 @@ target_compile_definitions(acceptance.util.test PRIVATE
 )
 
 target_sources(acceptance.util.test PRIVATE
+    main.cpp
     TestSubprocess.cpp
 )
 

@@ -8,7 +8,7 @@ target_sources(compatibility.base PRIVATE
 
 target_link_libraries(compatibility.base PUBLIC
     cucumber_cpp
-    GTest::gtest
+    GTest::gmock
 )
 
 target_include_directories(compatibility.base PUBLIC
@@ -31,10 +31,11 @@ endforeach()
 # Single test executable that loads plugins at runtime
 add_executable(compatibility.test)
 target_sources(compatibility.test PRIVATE
+    main.cpp
     TestCompatibility.cpp
 )
 target_link_libraries(compatibility.test PRIVATE
-    GTest::gtest_main
+    GTest::gmock
     compatibility.base
 )
 
@@ -45,7 +46,7 @@ target_link_libraries(compatibility.test PRIVATE
 # for plugin use.
 if (NOT WIN32)
     target_link_libraries(compatibility.test PRIVATE
-        $<LINK_LIBRARY:WHOLE_ARCHIVE,cucumber_cpp.library,cucumber_cpp.library.api,cucumber_cpp.library.engine,cucumber_cpp.library.support,cucumber_cpp.library.util,GTest::gtest,GTest::gmock>
+        $<LINK_LIBRARY:WHOLE_ARCHIVE,cucumber_cpp.library,cucumber_cpp.library.api,cucumber_cpp.library.engine,cucumber_cpp.library.support,cucumber_cpp.library.util,GTest::gmock>
     )
 endif()
 

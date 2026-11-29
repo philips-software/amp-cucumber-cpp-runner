@@ -82,7 +82,7 @@ if(CCR_FETCH_DEPS)
     # ---------------------------------------------------------------------------
     # GoogleTest
     # ---------------------------------------------------------------------------
-    if(NOT TARGET GTest::gtest)
+    if(NOT TARGET GTest::gmock)
         CPMAddPackage(
             URI "gh:google/googletest@${GOOGLE_TEST_VERSION}#${GOOGLE_TEST_DIGEST}"
             NAME googletest
@@ -92,7 +92,7 @@ if(CCR_FETCH_DEPS)
         )
     endif()
 
-    if (TARGET GTest::gtest)
+    if (TARGET GTest::gmock)
         set_target_properties(gtest gtest_main gmock gmock_main PROPERTIES
             FOLDER External/GoogleTest
         )
