@@ -8,7 +8,7 @@ target_link_libraries(cucumber_cpp.library.runtime.test PUBLIC
 )
 
 target_sources(cucumber_cpp.library.runtime.test PRIVATE
-    main.cpp
+    Main.cpp
     TestDummy.cpp
     TestCaseRunner.cpp
 )

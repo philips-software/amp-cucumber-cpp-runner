@@ -7,7 +7,7 @@ target_link_libraries(cucumber_cpp.library.support.test PUBLIC
 )
 
 target_sources(cucumber_cpp.library.support.test PRIVATE
-    main.cpp
+    Main.cpp
     TestDummy.cpp
     TestParameterMap.cpp
 )
