@@ -65,7 +65,7 @@ target_link_libraries(cucumber_cpp.library.util PUBLIC
     cucumber::gherkin
     cucumber::query
     fmt::fmt
-    GTest::gtest
+    GTest::gmock
 )
 
 if (CCR_BUILD_TESTS)

@@ -23,7 +23,6 @@ target_include_directories(cucumber_cpp.library.support PUBLIC
 )
 
 target_link_libraries(cucumber_cpp.library.support PUBLIC
-    GTest::gtest
     GTest::gmock
     cucumber::cucumber_expressions
     cucumber::tag_expressions
