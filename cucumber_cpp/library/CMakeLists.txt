@@ -28,7 +28,6 @@ target_link_libraries(cucumber_cpp.library PUBLIC
     cucumber::cucumber_expressions
     cucumber::tag_expressions
     GTest::gmock
-    GTest::gtest
 )
 
 target_compile_options(cucumber_cpp.library

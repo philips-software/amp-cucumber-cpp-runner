@@ -28,7 +28,7 @@ set_target_properties(acceptance.sandbox_host PROPERTIES
 
 if (NOT WIN32)
     target_link_libraries(acceptance.sandbox_host PRIVATE
-        $<LINK_LIBRARY:WHOLE_ARCHIVE,cucumber_cpp.library,cucumber_cpp.library.api,cucumber_cpp.library.engine,cucumber_cpp.library.support,cucumber_cpp.library.util,GTest::gtest,GTest::gmock>
+        $<LINK_LIBRARY:WHOLE_ARCHIVE,cucumber_cpp.library,cucumber_cpp.library.api,cucumber_cpp.library.engine,cucumber_cpp.library.support,cucumber_cpp.library.util,GTest::gmock>
     )
 endif()
 

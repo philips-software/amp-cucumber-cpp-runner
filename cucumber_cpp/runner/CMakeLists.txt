@@ -25,7 +25,7 @@ set_target_properties(cucumber_cpp.cli PROPERTIES
 
 if (NOT WIN32)
     target_link_libraries(cucumber_cpp.cli PRIVATE
-        $<LINK_LIBRARY:WHOLE_ARCHIVE,cucumber_cpp.library,cucumber_cpp.library.api,cucumber_cpp.library.engine,cucumber_cpp.library.support,cucumber_cpp.library.util,GTest::gtest,GTest::gmock>
+        $<LINK_LIBRARY:WHOLE_ARCHIVE,cucumber_cpp.library,cucumber_cpp.library.api,cucumber_cpp.library.engine,cucumber_cpp.library.support,cucumber_cpp.library.util,GTest::gmock>
     )
 endif()
 
