@@ -16,7 +16,7 @@ target_compile_definitions(acceptance.util.test PRIVATE
 )
 
 target_sources(acceptance.util.test PRIVATE
-    main.cpp
+    Main.cpp
     TestSubprocess.cpp
 )
 
