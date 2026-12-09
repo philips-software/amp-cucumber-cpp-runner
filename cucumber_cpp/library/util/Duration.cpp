@@ -22,10 +22,10 @@ namespace cucumber_cpp::library::util
 
         cucumber::messages::Duration ToDuration(std::chrono::milliseconds millis)
         {
-            return {
-                .seconds = millis.count() / millisecondsPerSecond,
-                .nanos = (millis.count() % millisecondsPerSecond) * nanosecondsPerMillisecond,
-            };
+            cucumber::messages::Duration duration{};
+            duration.seconds = millis.count() / millisecondsPerSecond;
+            duration.nanos = (millis.count() % millisecondsPerSecond) * nanosecondsPerMillisecond;
+            return duration;
         }
     }
 

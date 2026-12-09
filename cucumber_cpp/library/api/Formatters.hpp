@@ -57,11 +57,11 @@ namespace cucumber_cpp::library::api
     template<class T>
     void Formatters::RegisterFormatter(bool hasOutput)
     {
-        availableFormatters.try_emplace(T::name, [](support::SupportCodeLibrary& supportCodeLibrary, util::Broadcaster& broadcaster, const nlohmann::json& formatOptions, std::ostream& output) -> std::unique_ptr<util::Listener>
-            {
-                return std::make_unique<T>(supportCodeLibrary, broadcaster, formatOptions, output);
-            },
-            hasOutput);
+        availableFormatters.try_emplace(T::name, RegisteredFormatter{ [](support::SupportCodeLibrary& supportCodeLibrary, util::Broadcaster& broadcaster, const nlohmann::json& formatOptions, std::ostream& output) -> std::unique_ptr<util::Listener>
+                                                     {
+                                                         return std::make_unique<T>(supportCodeLibrary, broadcaster, formatOptions, output);
+                                                     },
+                                                     hasOutput });
     }
 }
 

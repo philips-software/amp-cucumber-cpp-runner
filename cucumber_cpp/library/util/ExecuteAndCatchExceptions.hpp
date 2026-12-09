@@ -63,16 +63,16 @@ namespace cucumber_cpp::library::util
         {
             testStepResult.status = TestStepResultStatus::FAILED;
             testStepResult.exception = TestException{
-                .type = cucumber::gherkin::detail::Demangle(typeid(e).name()).get(),
-                .message = e.what(),
+                cucumber::gherkin::detail::Demangle(typeid(e).name()).get(),
+                e.what(),
             };
         }
         catch (...)
         {
             testStepResult.status = TestStepResultStatus::FAILED;
             testStepResult.exception = TestException{
-                .type = "unknown",
-                .message = "unknown exception",
+                "unknown",
+                "unknown exception",
             };
         }
     }

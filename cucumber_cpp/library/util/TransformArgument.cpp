@@ -4,8 +4,9 @@
 #include "cucumber/messages/Group.hpp"
 #include "cucumber/messages/StepMatchArgument.hpp"
 #include "cucumber_cpp/library/util/Body.hpp"
+#include <algorithm>
+#include <iterator>
 #include <optional>
-#include <ranges>
 #include <string>
 
 namespace cucumber_cpp::library::util
@@ -22,20 +23,22 @@ namespace cucumber_cpp::library::util
             if (!group.children.has_value() || group.children->empty())
                 return { group.value };
 
-            auto strings = group.children.value() | std::views::transform([](const auto& child)
-                                                        {
-                                                            return ToString(child);
-                                                        });
+            cucumber::cucumber_expressions::ConvertFunctionArg strings;
+            strings.reserve(group.children->size());
+            std::transform(group.children->begin(), group.children->end(), std::back_inserter(strings), [](const auto& child)
+                {
+                    return ToString(child);
+                });
 
-            return { strings.begin(), strings.end() };
+            return strings;
         }
     }
 
     Argument ToArgument(const cucumber::messages::StepMatchArgument& argument)
     {
         return {
-            .converterName = argument.parameterTypeName.value_or(""),
-            .converterArgs = GroupToArgumentGroup(argument.group),
+            argument.parameterTypeName.value_or(""),
+            GroupToArgumentGroup(argument.group),
         };
     }
 }

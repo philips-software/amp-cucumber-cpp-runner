@@ -102,14 +102,14 @@ Feature: Test scenario and step hook bindings
                 HOOK_BEFORE_SCENARIO("@expose_scenario_info")
                 {
                 const auto& scenarioInfo = ScenarioInfo();
-                if (scenarioInfo.tags.contains("@store_scenario_info"))
+                if (scenarioInfo.tags.count("@store_scenario_info") != 0)
                 context.InsertAt("ScenarioInfoHook", scenarioInfo);
                 }
 
                 HOOK_BEFORE_STEP("@expose_scenario_info")
                 {
                 const auto& scenarioInfo = ScenarioInfo();
-                if (scenarioInfo.tags.contains("@store_scenario_info"))
+                if (scenarioInfo.tags.count("@store_scenario_info") != 0)
                 context.InsertAt("StepHookInfo", scenarioInfo);
                 }
 

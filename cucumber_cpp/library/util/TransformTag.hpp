@@ -5,12 +5,12 @@
 #include <functional>
 #include <memory>
 #include <set>
-#include <span>
 #include <string>
+#include <vector>
 
 namespace cucumber_cpp::library::util
 {
-    std::set<std::string, std::less<>> TransformTags(std::span<const cucumber::messages::Tag> tags);
+    std::set<std::string, std::less<>> TransformTags(const std::vector<cucumber::messages::Tag>& tags);
 }
 
 #endif

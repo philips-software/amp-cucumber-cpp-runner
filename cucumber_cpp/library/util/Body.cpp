@@ -50,7 +50,8 @@ namespace cucumber_cpp::library::util
     TestStepResult ConstructAndExecute(const BodyFactory& bodyFactory, const ExecuteArgs& args)
     {
         const auto startTime = Stopwatch::Instance().Start();
-        TestStepResult testStepResult{ .status = TestStepResultStatus::PASSED };
+        TestStepResult testStepResult{};
+        testStepResult.status = TestStepResultStatus::PASSED;
 
         try
         {
@@ -63,10 +64,8 @@ namespace cucumber_cpp::library::util
 
         auto nanoseconds = Stopwatch::Instance().Duration(startTime);
         static constexpr std::size_t nanosecondsPerSecond = 1e9;
-        testStepResult.duration = {
-            .seconds = nanoseconds.count() / nanosecondsPerSecond,
-            .nanos = nanoseconds.count() % nanosecondsPerSecond,
-        };
+        testStepResult.duration.seconds = nanoseconds.count() / nanosecondsPerSecond;
+        testStepResult.duration.nanos = nanoseconds.count() % nanosecondsPerSecond;
 
         return testStepResult;
     }

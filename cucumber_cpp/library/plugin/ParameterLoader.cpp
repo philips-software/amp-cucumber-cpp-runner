@@ -11,15 +11,16 @@ namespace cucumber_cpp::library::plugin
 
         for (const auto& parameter : registration.GetRegisteredParameters())
         {
-            if (!existingParameters.contains(parameter.params.name))
+            if (existingParameters.count(parameter.params.name) == 0)
             {
                 parameterRegistry.AddParameter(
                     cucumber::cucumber_expressions::ParameterType{
-                        .name = parameter.params.name,
-                        .regex = { std::string(parameter.params.regex) },
-                        .isBuiltin = false,
-                        .useForSnippets = parameter.params.useForSnippets,
-                        .location = parameter.location,
+                        parameter.params.name,
+                        { std::string(parameter.params.regex) },
+                        /* isBuiltin */ false,
+                        parameter.params.useForSnippets,
+                        /* preferForRegexMatch */ false,
+                        parameter.location,
                     });
             }
         }

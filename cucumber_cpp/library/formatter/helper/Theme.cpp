@@ -57,56 +57,48 @@ namespace cucumber_cpp::library::formatter::helper
 
     Theme CreateCucumberTheme()
     {
-        static const Theme theme{
-            .attachment = fmt::fg(fmt::color::cyan),
-            .feature = {
-                .keyword = fmt::emphasis::bold,
-            },
-            .location = fmt::fg(fmt::terminal_color::bright_black),
-            .rule = {
-                .keyword = fmt::emphasis::bold,
-            },
-            .scenario = {
-                .keyword = fmt::emphasis::bold,
-                .attempt = fmt::emphasis::italic,
-            },
-            .status = {
-                .all = statusColors,
-                .icon = iconMap,
-                .progress = progressIcons,
-            },
-            .step = {
-                .argument = fmt::emphasis::bold,
-                .keyword = fmt::emphasis::bold,
-            },
-            .symbol = { .bullet = "•" },
-            .table{
-                .cornerTopLeft{ "┌" },
-                .cornerTopRight{ "┐" },
-                .cornerBottomLeft{ "└" },
-                .cornerBottomRight{ "┘" },
-                .edgeTopT{ "┬" },
-                .edgeBottomT{ "┴" },
-                .edgeLeftT{ "├" },
-                .edgeRightT{ "┤" },
-                .dash{ "─" },
-                .vertical{ "│" },
-                .cross{ "┼" },
-            },
-        };
+        static const Theme theme = []
+        {
+            Theme cucumberTheme;
+            cucumberTheme.attachment = fmt::fg(fmt::color::cyan);
+            cucumberTheme.feature.keyword = fmt::emphasis::bold;
+            cucumberTheme.location = fmt::fg(fmt::terminal_color::bright_black);
+            cucumberTheme.rule.keyword = fmt::emphasis::bold;
+            cucumberTheme.scenario.keyword = fmt::emphasis::bold;
+            cucumberTheme.scenario.attempt = fmt::emphasis::italic;
+            cucumberTheme.status.all = statusColors;
+            cucumberTheme.status.icon = iconMap;
+            cucumberTheme.status.progress = progressIcons;
+            cucumberTheme.step.argument = fmt::emphasis::bold;
+            cucumberTheme.step.keyword = fmt::emphasis::bold;
+            cucumberTheme.symbol.bullet = "•";
+            cucumberTheme.table.cornerTopLeft = "┌";
+            cucumberTheme.table.cornerTopRight = "┐";
+            cucumberTheme.table.cornerBottomLeft = "└";
+            cucumberTheme.table.cornerBottomRight = "┘";
+            cucumberTheme.table.edgeTopT = "┬";
+            cucumberTheme.table.edgeBottomT = "┴";
+            cucumberTheme.table.edgeLeftT = "├";
+            cucumberTheme.table.edgeRightT = "┤";
+            cucumberTheme.table.dash = "─";
+            cucumberTheme.table.vertical = "│";
+            cucumberTheme.table.cross = "┼";
+            return cucumberTheme;
+        }();
 
         return theme;
     }
 
     Theme CreatePlainTheme()
     {
-        static const Theme theme{
-            .status = {
-                .icon = iconMap,
-                .progress = progressIcons,
-            },
-            .symbol = { .bullet = "-" },
-        };
+        static const Theme theme = []
+        {
+            Theme plainTheme;
+            plainTheme.status.icon = iconMap;
+            plainTheme.status.progress = progressIcons;
+            plainTheme.symbol.bullet = "-";
+            return plainTheme;
+        }();
 
         return theme;
     }

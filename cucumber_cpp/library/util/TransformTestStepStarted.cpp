@@ -7,8 +7,8 @@ namespace cucumber_cpp::library::util
     TestStepStarted TransformTestStepStarted(const cucumber::messages::TestStepStarted& testStepStarted)
     {
         return {
-            .testCaseStartedId = testStepStarted.testCaseStartedId,
-            .testStepId = testStepStarted.testStepId,
+            testStepStarted.testCaseStartedId,
+            testStepStarted.testStepId,
         };
     }
 }

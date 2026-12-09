@@ -61,12 +61,12 @@ namespace cucumber_cpp::library::plugin
         auto registerFn = lib.GetSymbol<CcrRegisterFn>("ccr_register");
 
         PluginHostContext context{
-            .abiVersion = pluginAbiVersion,
-            .structSize = sizeof(PluginHostContext),
-            .registration = &support::DefinitionRegistration::Instance(),
-            .stopwatch = &util::Stopwatch::Instance(),
-            .timestampGenerator = &util::TimestampGenerator::Instance(),
-            .converterMap = &cucumber::cucumber_expressions::ConverterRegistry::Instance(),
+            pluginAbiVersion,
+            sizeof(PluginHostContext),
+            &support::DefinitionRegistration::Instance(),
+            &util::Stopwatch::Instance(),
+            &util::TimestampGenerator::Instance(),
+            &cucumber::cucumber_expressions::ConverterRegistry::Instance(),
         };
 
         registerFn(&context);
@@ -82,7 +82,7 @@ namespace cucumber_cpp::library::plugin
             if (std::filesystem::is_regular_file(entry) && entry.path().extension() == extension)
                 sortedPaths.push_back(entry.path());
 
-        std::ranges::sort(sortedPaths);
+        std::sort(sortedPaths.begin(), sortedPaths.end());
 
         for (const auto& path : sortedPaths)
             LoadFile(path);

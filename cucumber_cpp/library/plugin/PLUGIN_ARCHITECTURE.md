@@ -110,7 +110,7 @@ Construction opens the library; destruction closes it. `GetSymbol<FnPtr>(name)`
 resolves a typed function pointer.
 
 **`DefinitionRegistration`** is a singleton holding step, hook, and parameter
-registrations. Entries are keyed by `std::source_location`. Each plugin has its
+registrations. Entries are keyed by their source location (file and line). Each plugin has its
 own instance; the host's instance holds a `plugins` vector of pointers to
 plugin instances. Query methods iterate the host's own entries first, then each
 plugin's entries.

@@ -37,11 +37,8 @@
 #include "cucumber_cpp/library/util/TransformTestStepResult.hpp"
 #include "cucumber_cpp/library/util/TransformTestStepStarted.hpp"
 #include <algorithm>
-#include <array>
 #include <cstddef>
 #include <optional>
-#include <ranges>
-#include <span>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -58,7 +55,7 @@ namespace cucumber_cpp::library::runtime
 
         std::optional<util::ScenarioInfo> MakeScenarioInfo(const cucumber::messages::Pickle& pickle)
         {
-            return std::make_optional<util::ScenarioInfo>(pickle.name, util::TransformPickleTags(pickle.tags));
+            return util::ScenarioInfo{ pickle.name, util::TransformPickleTags(pickle.tags) };
         }
     }
 
@@ -91,7 +88,8 @@ namespace cucumber_cpp::library::runtime
 
     cucumber::messages::TestStepResultStatus TestCaseRunner::Run()
     {
-        cucumber::messages::TestStepResult overallResult{ .status = cucumber::messages::TestStepResultStatus::PASSED };
+        cucumber::messages::TestStepResult overallResult{};
+        overallResult.status = cucumber::messages::TestStepResultStatus::PASSED;
 
         for (std::size_t attempt = 0; attempt < maximumAttempts; ++attempt)
         {
@@ -99,7 +97,7 @@ namespace cucumber_cpp::library::runtime
 
             const auto willRetry = RunAttempt(attempt, (attempt + 1) < maximumAttempts);
             const auto result = GetWorstStepResult();
-            overallResult = util::GetWorstTestStepResult(std::array{ overallResult, result });
+            overallResult = util::GetWorstTestStepResult({ overallResult, result });
 
             if (!willRetry)
                 return repeat ? overallResult.status : result.status;
@@ -146,7 +144,7 @@ namespace cucumber_cpp::library::runtime
             }
             else
             {
-                auto pickleStepIter = std::ranges::find_if(pickle.steps, [&](const auto& pickleStep)
+                auto pickleStepIter = std::find_if(pickle.steps.begin(), pickle.steps.end(), [&testStep](const auto& pickleStep)
                     {
                         return pickleStep.id == testStep.pickleStepId.value();
                     });
@@ -225,11 +223,6 @@ namespace cucumber_cpp::library::runtime
 
     cucumber::messages::TestStepResult TestCaseRunner::RunStep(const cucumber::messages::PickleStep& pickleStep, const cucumber::messages::TestStep& testStep, context::Context& testCaseContext, const cucumber::messages::TestStepStarted& testStepStarted)
     {
-        auto stepDefinitions = (*testStep.stepDefinitionIds) | std::views::transform([this](const std::string& id) -> const support::StepRegistry::Definition&
-                                                                   {
-                                                                       return supportCodeLibrary.stepRegistry.GetDefinitionById(id);
-                                                                   });
-
         // Undefined and ambiguous steps following a skipped step are reported as skipped
         const auto followsSkippedStep = !skip && !testStepResults.empty() && GetWorstStepResult().status == cucumber::messages::TestStepResultStatus::SKIPPED;
 
@@ -268,7 +261,7 @@ namespace cucumber_cpp::library::runtime
             const auto dataTable = (pickleStep.argument && pickleStep.argument->dataTable) ? pickleStep.argument->dataTable : std::nullopt;
             const auto docString = (pickleStep.argument && pickleStep.argument->docString) ? pickleStep.argument->docString : std::nullopt;
 
-            const auto& definition = stepDefinitions.front();
+            const auto& definition = supportCodeLibrary.stepRegistry.GetDefinitionById(testStep.stepDefinitionIds->front());
 
             NestedTestCaseRunner nestedTestCaseRunner{ 0, supportCodeLibrary, broadcaster, testCaseContext, util::TransformTestStepStarted(testStepStarted) };
 

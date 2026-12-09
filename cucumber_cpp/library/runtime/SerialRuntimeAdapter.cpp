@@ -9,7 +9,6 @@
 #include "cucumber_cpp/library/util/Broadcaster.hpp"
 #include "cucumber_cpp/library/util/GetWorstTestStepResult.hpp"
 #include <list>
-#include <span>
 #include <string>
 #include <utility>
 

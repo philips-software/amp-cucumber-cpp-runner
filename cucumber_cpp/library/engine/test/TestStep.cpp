@@ -56,10 +56,10 @@ namespace cucumber_cpp::library::engine
             support::HookRegistry hookRegistry{ idGenerator };
 
             support::SupportCodeLibrary supportCodeLibrary{
-                .hookRegistry = hookRegistry,
-                .stepRegistry = stepRegistry,
-                .parameterRegistry = parameterRegistry,
-                .undefinedParameters = undefinedParameters,
+                hookRegistry,
+                stepRegistry,
+                parameterRegistry,
+                undefinedParameters,
             };
             runtime::NestedTestCaseRunner nestedTestCaseRunner{
                 0,

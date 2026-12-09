@@ -1,5 +1,6 @@
 #include "cucumber_cpp/library/support/DefinitionRegistration.hpp"
 #include "cucumber/cucumber-expressions/ParameterRegistry.hpp"
+#include "cucumber/cucumber-expressions/SourceLocation.hpp"
 #include "cucumber/gherkin/IdGenerator.hpp"
 #include "cucumber_cpp/library/support/StepRegistry.hpp"
 #include "cucumber_cpp/library/support/StepType.hpp"
@@ -12,7 +13,6 @@
 #include <functional>
 #include <map>
 #include <set>
-#include <source_location>
 #include <string>
 #include <string_view>
 #include <tuple>
@@ -22,7 +22,7 @@
 
 namespace cucumber_cpp::library::support
 {
-    bool SourceLocationOrder::operator()(const std::source_location& lhs, const std::source_location& rhs) const
+    bool SourceLocationOrder::operator()(const cucumber::cucumber_expressions::SourceLocation& lhs, const cucumber::cucumber_expressions::SourceLocation& rhs) const
     {
         return std::make_tuple(std::string_view{ lhs.file_name() }, lhs.line()) < std::make_tuple(std::string_view{ rhs.file_name() }, rhs.line());
     }
@@ -38,7 +38,7 @@ namespace cucumber_cpp::library::support
         if (&plugin == this)
             return;
 
-        if (std::ranges::find(plugins, &plugin) != plugins.end())
+        if (std::find(plugins.begin(), plugins.end(), &plugin) != plugins.end())
             return;
 
         plugins.push_back(&plugin);
@@ -109,19 +109,19 @@ namespace cucumber_cpp::library::support
         return result;
     }
 
-    std::size_t DefinitionRegistration::Register(Hook hook, util::HookType hookType, util::HookFactory factory, std::source_location sourceLocation)
+    std::size_t DefinitionRegistration::Register(Hook hook, util::HookType hookType, util::HookFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation)
     {
         registry.try_emplace(sourceLocation, HookEntry{ hookType, hook, factory, sourceLocation });
         return registry.size();
     }
 
-    std::size_t DefinitionRegistration::Register(GlobalHook hook, util::HookType hookType, util::HookFactory factory, std::source_location sourceLocation)
+    std::size_t DefinitionRegistration::Register(GlobalHook hook, util::HookType hookType, util::HookFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation)
     {
         registry.try_emplace(sourceLocation, HookEntry{ hookType, hook, factory, sourceLocation });
         return registry.size();
     }
 
-    std::size_t DefinitionRegistration::Register(std::string_view matcher, StepType stepType, util::StepFactory factory, std::source_location sourceLocation)
+    std::size_t DefinitionRegistration::Register(std::string_view matcher, StepType stepType, util::StepFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation)
     {
         registry.try_emplace(sourceLocation, StepStringRegistration::Entry{ stepType, std::string{ matcher }, factory, sourceLocation });
         return registry.size();

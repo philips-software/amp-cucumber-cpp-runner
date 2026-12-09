@@ -10,12 +10,12 @@ HOOK_BEFORE_ALL()
         context.Emplace<NordicBleFixture>();
 }
 
-HOOK_BEFORE_ALL(.name = "Initialize something")
+HOOK_BEFORE_ALL("Initialize something")
 {
     /* no body, example only */
 }
 
-HOOK_BEFORE_SCENARIO(.name = "explicit name only")
+HOOK_BEFORE_SCENARIO("", "explicit name only")
 {
     /* no body, example only */
 }

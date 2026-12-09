@@ -12,18 +12,21 @@
 #include "gtest/gtest.h"
 #include <cstddef>
 #include <cucumber/cucumber-expressions/ParameterRegistry.hpp>
+#include <cucumber/cucumber-expressions/SourceLocation.hpp>
 #include <cucumber/gherkin/IdGenerator.hpp>
 #include <cucumber/messages/Envelope.hpp>
 #include <cucumber/messages/GherkinDocument.hpp>
 #include <cucumber/messages/Pickle.hpp>
+#include <cucumber/messages/PickleStep.hpp>
+#include <cucumber/messages/StepMatchArgumentsList.hpp>
 #include <cucumber/messages/TestCase.hpp>
 #include <cucumber/messages/TestCaseFinished.hpp>
 #include <cucumber/messages/TestCaseStarted.hpp>
+#include <cucumber/messages/TestStep.hpp>
 #include <cucumber/messages/TestStepResultStatus.hpp>
 #include <memory>
 #include <optional>
 #include <set>
-#include <source_location>
 #include <stdexcept>
 #include <string>
 #include <tuple>
@@ -42,6 +45,31 @@ namespace cucumber_cpp::library::runtime
             bool afterScenarioHasError{ false };
         };
 
+        cucumber::messages::TestStep MakeHookTestStep(const std::string& hookId, const std::string& id)
+        {
+            cucumber::messages::TestStep testStep{};
+            testStep.hookId = hookId;
+            testStep.id = id;
+            return testStep;
+        }
+
+        cucumber::messages::TestStep MakePickleTestStep(const std::string& id, const std::string& pickleStepId, const std::vector<std::string>& stepDefinitionIds)
+        {
+            cucumber::messages::TestStep testStep{};
+            testStep.id = id;
+            testStep.pickleStepId = pickleStepId;
+            testStep.stepDefinitionIds = stepDefinitionIds;
+            return testStep;
+        }
+
+        cucumber::messages::PickleStep MakePickleStep(const std::string& id, const std::string& text)
+        {
+            cucumber::messages::PickleStep pickleStep{};
+            pickleStep.id = id;
+            pickleStep.text = text;
+            return pickleStep;
+        }
+
         HOOK_BEFORE_SCENARIO()
         {
             auto& outcomes = context.Get<AttemptOutcomes>();
@@ -52,9 +80,9 @@ namespace cucumber_cpp::library::runtime
             if (status == Status::FAILED)
                 throw std::runtime_error{ "controlled failure" };
             if (status == Status::PENDING)
-                throw util::StepPending{ "controlled pending", std::source_location::current() };
+                throw util::StepPending{ "controlled pending", cucumber::cucumber_expressions::SourceLocation::current() };
             if (status == Status::SKIPPED)
-                throw util::StepSkipped{ "controlled skip", std::source_location::current() };
+                throw util::StepSkipped{ "controlled skip", cucumber::cucumber_expressions::SourceLocation::current() };
         }
 
         HOOK_AFTER_SCENARIO()
@@ -77,9 +105,9 @@ namespace cucumber_cpp::library::runtime
                 support::DefinitionRegistration::Instance().LoadIds(idGenerator);
                 hookRegistry.LoadHooks();
                 for (const auto& id : hookRegistry.FindIds(util::HookType::before))
-                    testCase.testSteps.push_back({ .hookId = id, .id = idGenerator->NextId() });
+                    testCase.testSteps.push_back(MakeHookTestStep(id, idGenerator->NextId()));
                 for (const auto& id : hookRegistry.FindIds(util::HookType::after))
-                    testCase.testSteps.push_back({ .hookId = id, .id = idGenerator->NextId() });
+                    testCase.testSteps.push_back(MakeHookTestStep(id, idGenerator->NextId()));
                 stepRegistry.LoadSteps();
             }
 
@@ -112,7 +140,7 @@ namespace cucumber_cpp::library::runtime
             util::Broadcaster broadcaster;
             cucumber::messages::GherkinDocument document;
             cucumber::messages::Pickle pickle;
-            cucumber::messages::TestCase testCase{ .id = "test-case" };
+            cucumber::messages::TestCase testCase{ "test-case" };
             cucumber::cucumber_expressions::ParameterRegistry parameterRegistry{ {} };
             support::UndefinedParameters undefinedParameters;
             support::HookRegistry hookRegistry{ idGenerator };
@@ -179,16 +207,16 @@ namespace cucumber_cpp::library::runtime
 
     TEST_F(TestCaseRunnerTest, RepeatUndefinedSteps)
     {
-        testCase.testSteps = { { .id = "step", .pickleStepId = "pickle-step", .stepDefinitionIds = std::vector<std::string>{} } };
-        pickle.steps = { { .id = "pickle-step", .text = "undefined" } };
+        testCase.testSteps = { MakePickleTestStep("step", "pickle-step", {}) };
+        pickle.steps = { MakePickleStep("pickle-step", "undefined") };
         EXPECT_EQ(Run(0, 3), Status::UNDEFINED);
         ExpectAttempts(3);
     }
 
     TEST_F(TestCaseRunnerTest, RepeatAmbiguousSteps)
     {
-        testCase.testSteps = { { .id = "step", .pickleStepId = "pickle-step", .stepDefinitionIds = std::vector<std::string>{ "first", "second" } } };
-        pickle.steps = { { .id = "pickle-step", .text = "ambiguous" } };
+        testCase.testSteps = { MakePickleTestStep("step", "pickle-step", { "first", "second" }) };
+        pickle.steps = { MakePickleStep("pickle-step", "ambiguous") };
         EXPECT_EQ(Run(0, 3), Status::AMBIGUOUS);
         ExpectAttempts(3);
     }
@@ -231,13 +259,13 @@ namespace cucumber_cpp::library::runtime
     TEST_F(TestCaseRunnerTest, UndefinedStepCausesAfterScenarioErrorFlagToBeSet)
     {
         testCase.testSteps = {};
-        testCase.testSteps.push_back({ .id = "step", .pickleStepId = "pickle-step", .stepDefinitionIds = std::vector<std::string>{} });
+        testCase.testSteps.push_back(MakePickleTestStep("step", "pickle-step", {}));
         for (const auto& id : hookRegistry.FindIds(util::HookType::after))
         {
-            testCase.testSteps.push_back({ .hookId = id, .id = idGenerator->NextId() });
+            testCase.testSteps.push_back(MakeHookTestStep(id, idGenerator->NextId()));
         }
 
-        pickle.steps = { { .id = "pickle-step", .text = "undefined" } };
+        pickle.steps = { MakePickleStep("pickle-step", "undefined") };
         EXPECT_EQ(Run(), Status::UNDEFINED);
         ExpectAttempts(1);
         EXPECT_TRUE(outcomes.afterScenarioHasError);
@@ -248,13 +276,15 @@ namespace cucumber_cpp::library::runtime
         const auto stepDefinitions = stepRegistry.FindDefinitions("failing-test-step");
 
         testCase.testSteps = {};
-        testCase.testSteps.push_back({ .id = "step", .pickleStepId = "pickle-step", .stepDefinitionIds = stepDefinitions.first, .stepMatchArgumentsLists = std::vector<cucumber::messages::StepMatchArgumentsList>{ {} } });
+        auto testStep = MakePickleTestStep("step", "pickle-step", stepDefinitions.first);
+        testStep.stepMatchArgumentsLists = std::vector<cucumber::messages::StepMatchArgumentsList>{ {} };
+        testCase.testSteps.push_back(testStep);
         for (const auto& id : hookRegistry.FindIds(util::HookType::after))
         {
-            testCase.testSteps.push_back({ .hookId = id, .id = idGenerator->NextId() });
+            testCase.testSteps.push_back(MakeHookTestStep(id, idGenerator->NextId()));
         }
 
-        pickle.steps = { { .id = "pickle-step", .text = "undefined" } };
+        pickle.steps = { MakePickleStep("pickle-step", "undefined") };
         EXPECT_EQ(Run(), Status::FAILED);
         ExpectAttempts(1);
         EXPECT_TRUE(outcomes.afterScenarioHasError);

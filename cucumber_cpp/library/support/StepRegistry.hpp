@@ -4,6 +4,7 @@
 #include "cucumber/cucumber-expressions/Argument.hpp"
 #include "cucumber/cucumber-expressions/Matcher.hpp"
 #include "cucumber/cucumber-expressions/ParameterRegistry.hpp"
+#include "cucumber/cucumber-expressions/SourceLocation.hpp"
 #include "cucumber/gherkin/IdGenerator.hpp"
 #include "cucumber_cpp/library/support/StepType.hpp"
 #include "cucumber_cpp/library/util/StepFactory.hpp"
@@ -15,8 +16,6 @@
 #include <functional>
 #include <list>
 #include <map>
-#include <source_location>
-#include <span>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -111,7 +110,7 @@ namespace cucumber_cpp::library::support
         [[nodiscard]] const std::list<Definition>& StepDefinitions() const;
 
     private:
-        void Register(std::string id, const std::string& matcher, StepType stepType, util::StepFactory factory, std::source_location sourceLocation);
+        void Register(std::string id, const std::string& matcher, StepType stepType, util::StepFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation);
 
         cucumber::cucumber_expressions::ParameterRegistry& parameterRegistry;
         support::UndefinedParameters& undefinedParameters;
@@ -131,7 +130,7 @@ namespace cucumber_cpp::library::support
 
         struct Entry
         {
-            Entry(StepType type, std::string regex, util::StepFactory factory, std::source_location sourceLocation)
+            Entry(StepType type, std::string regex, util::StepFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation)
                 : type{ type }
                 , regex{ std::move(regex) }
                 , factory{ factory }
@@ -142,15 +141,15 @@ namespace cucumber_cpp::library::support
             StepType type{};
             std::string regex;
             util::StepFactory factory;
-            std::source_location sourceLocation;
+            cucumber::cucumber_expressions::SourceLocation sourceLocation;
             std::string id{ "unassigned" };
         };
 
         template<class T>
-        static std::size_t Register(const std::string& matcher, StepType stepType, std::source_location sourceLocation = std::source_location::current());
+        static std::size_t Register(const std::string& matcher, StepType stepType, cucumber::cucumber_expressions::SourceLocation sourceLocation = cucumber::cucumber_expressions::SourceLocation::current());
 
-        std::span<Entry> GetEntries();
-        [[nodiscard]] std::span<const Entry> GetEntries() const;
+        std::vector<Entry>& GetEntries();
+        [[nodiscard]] const std::vector<Entry>& GetEntries() const;
 
     private:
         std::vector<Entry> registry;
@@ -161,7 +160,7 @@ namespace cucumber_cpp::library::support
     //////////////////////////
 
     template<class T>
-    std::size_t StepStringRegistration::Register(const std::string& matcher, StepType stepType, std::source_location sourceLocation)
+    std::size_t StepStringRegistration::Register(const std::string& matcher, StepType stepType, cucumber::cucumber_expressions::SourceLocation sourceLocation)
     {
         Instance().registry.emplace_back(stepType, matcher, util::StepBodyFactory<T>, sourceLocation);
 

@@ -1,6 +1,7 @@
 #ifndef CUCUMBER_CPP_HOOKREGISTRY_HPP
 #define CUCUMBER_CPP_HOOKREGISTRY_HPP
 
+#include "cucumber/cucumber-expressions/SourceLocation.hpp"
 #include "cucumber/gherkin/IdGenerator.hpp"
 #include "cucumber/tag-expressions/Model.hpp"
 #include "cucumber_cpp/library/util/HookData.hpp"
@@ -11,7 +12,6 @@
 #include <memory>
 #include <optional>
 #include <set>
-#include <source_location>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -31,7 +31,7 @@ namespace cucumber_cpp::library::support
     {
         struct Definition
         {
-            Definition(std::string id, util::HookType type, std::optional<std::string_view> expression, std::optional<std::string_view> name, util::HookFactory factory, std::source_location sourceLocation);
+            Definition(std::string id, util::HookType type, std::optional<std::string_view> expression, std::optional<std::string_view> name, util::HookFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation);
 
             util::HookData data;
 
@@ -53,7 +53,7 @@ namespace cucumber_cpp::library::support
         [[nodiscard]] const Definition& GetDefinitionById(const std::string& id) const;
 
     private:
-        void Register(const std::string& id, util::HookType type, std::optional<std::string_view> expression, std::optional<std::string_view> name, util::HookFactory factory, std::source_location sourceLocation);
+        void Register(const std::string& id, util::HookType type, std::optional<std::string_view> expression, std::optional<std::string_view> name, util::HookFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation);
 
         cucumber::gherkin::IdGeneratorPtr idGenerator;
         std::map<std::string, Definition, std::less<>> registry;

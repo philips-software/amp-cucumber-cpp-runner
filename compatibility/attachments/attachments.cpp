@@ -4,14 +4,13 @@
 #include <fstream>
 #include <ios>
 #include <numeric>
-#include <source_location>
 #include <sstream>
 #include <stdexcept>
 #include <string>
 
 namespace
 {
-    const std::filesystem::path compatibilityPath = std::filesystem::path{ std::source_location::current().file_name() }.parent_path();
+    const std::filesystem::path compatibilityPath = std::filesystem::path{ __FILE__ }.parent_path();
 }
 
 WHEN(R"(the string {string} is attached as {string})", (const std::string& text, const std::string& mediaType))
@@ -45,7 +44,7 @@ WHEN(R"(an array with {int} bytes is attached as {string})", (std::int32_t size,
 WHEN(R"(a PDF document is attached and renamed)")
 {
     std::ifstream pdfFile{ compatibilityPath / "document.pdf", std::ios::binary };
-    Attach(pdfFile, cucumber_cpp::AttachOptions{ .mediaType = "application/pdf", .fileName = "renamed.pdf" });
+    Attach(pdfFile, cucumber_cpp::AttachOptions{ "application/pdf", "renamed.pdf" });
 }
 
 WHEN(R"(a link to {string} is attached)", (const std::string& url))

@@ -2,8 +2,8 @@
 #include "cucumber/messages/TestStepResult.hpp"
 #include "cucumber/messages/TestStepResultStatus.hpp"
 #include <algorithm>
-#include <span>
 #include <type_traits>
+#include <vector>
 
 namespace cucumber_cpp::library::util
 {
@@ -11,7 +11,7 @@ namespace cucumber_cpp::library::util
     {
         const auto to_underlying = [](const auto& value)
         {
-            return static_cast<std::underlying_type_t<std::remove_cvref_t<decltype(value)>>>(value);
+            return static_cast<std::underlying_type_t<std::decay_t<decltype(value)>>>(value);
         };
 
         const auto compare = [](const cucumber::messages::TestStepResult& a, const cucumber::messages::TestStepResult& b)
@@ -20,11 +20,15 @@ namespace cucumber_cpp::library::util
         };
     }
 
-    cucumber::messages::TestStepResult GetWorstTestStepResult(std::span<const cucumber::messages::TestStepResult> testStepResults)
+    cucumber::messages::TestStepResult GetWorstTestStepResult(const std::vector<cucumber::messages::TestStepResult>& testStepResults)
     {
         if (testStepResults.empty())
-            return { .status = cucumber::messages::TestStepResultStatus::PASSED };
+        {
+            cucumber::messages::TestStepResult testStepResult{};
+            testStepResult.status = cucumber::messages::TestStepResultStatus::PASSED;
+            return testStepResult;
+        }
 
-        return *std::ranges::max_element(testStepResults, compare);
+        return *std::max_element(testStepResults.begin(), testStepResults.end(), compare);
     }
 }

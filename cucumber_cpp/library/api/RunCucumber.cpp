@@ -39,7 +39,6 @@
 #include <map>
 #include <memory>
 #include <optional>
-#include <ranges>
 #include <regex>
 #include <set>
 #include <string>
@@ -53,8 +52,9 @@ namespace cucumber_cpp::library::api
     {
         void EmitParameters(const support::SupportCodeLibrary& supportCodeLibrary, util::Broadcaster& broadcaster, const cucumber::gherkin::IdGeneratorPtr& idGenerator)
         {
-            for (const auto& [name, parameter] : supportCodeLibrary.parameterRegistry.GetParameters())
+            for (const auto& nameAndParameter : supportCodeLibrary.parameterRegistry.GetParameters())
             {
+                const auto& parameter = nameAndParameter.second;
                 if (parameter.isBuiltin)
                     continue;
 
@@ -193,25 +193,20 @@ namespace cucumber_cpp::library::api
                 const auto& pickle = *pickleSource.pickle;
                 const auto& fullName = uniqueNames.at(pickle.id);
 
-                return std::ranges::any_of(strategies, [&pickle, &fullName](const auto& strategy)
+                return std::any_of(strategies.begin(), strategies.end(), [&pickle, &fullName](const auto& strategy)
                     {
                         return strategy->Match(pickle.name).has_value() || strategy->Match(fullName).has_value();
                     });
             };
         }
 
-        std::list<support::PickleSource> OrderPickles(const support::RunOptions::Sources& sources, auto pickles)
+        std::list<support::PickleSource> OrderPickles(const support::RunOptions::Sources& sources, std::list<support::PickleSource> pickles)
         {
-            const auto createOrderedPickleList = [](auto ordered) -> std::list<support::PickleSource>
-            {
-                return { std::begin(ordered), std::end(ordered) };
-            };
+            if (sources.ordering != support::RunOptions::Ordering::defined)
+                pickles.reverse();
 
-            if (sources.ordering == support::RunOptions::Ordering::defined)
-                return createOrderedPickleList(std::move(pickles));
-            else
-                return createOrderedPickleList(std::move(pickles) | std::views::reverse);
-        };
+            return pickles;
+        }
     }
 
     bool RunCucumber(const support::RunOptions& options, cucumber::cucumber_expressions::ParameterRegistry& parameterRegistry, context::Context& programContext, util::Broadcaster& broadcaster, Formatters& formatters, const std::set<std::string, std::less<>>& format, const std::string& formatOptions)
@@ -223,10 +218,10 @@ namespace cucumber_cpp::library::api
         support::HookRegistry hookRegistry{ idGenerator };
 
         support::SupportCodeLibrary supportCodeLibrary{
-            .hookRegistry = hookRegistry,
-            .stepRegistry = stepRegistry,
-            .parameterRegistry = parameterRegistry,
-            .undefinedParameters = undefinedParameters,
+            hookRegistry,
+            stepRegistry,
+            parameterRegistry,
+            undefinedParameters,
         };
 
         const auto formatOptionsJson = formatOptions.empty() ? nlohmann::json::object() : nlohmann::json::parse(formatOptions);
@@ -248,7 +243,9 @@ namespace cucumber_cpp::library::api
 
         // Unique names are derived in defined order, before reordering, to match the names reported by ListScenarios
         const auto uniqueNames = MakeUniqueTestNames(query, *pickleSources);
-        const auto orderedPickles = OrderPickles(options.sources, *pickleSources | std::views::filter(FilterByNameRegex(*nameRegexStrategies, uniqueNames)));
+        std::list<support::PickleSource> filteredPickles;
+        std::copy_if(pickleSources->begin(), pickleSources->end(), std::back_inserter(filteredPickles), FilterByNameRegex(*nameRegexStrategies, uniqueNames));
+        const auto orderedPickles = OrderPickles(options.sources, std::move(filteredPickles));
 
         EmitSupportCodeMessages(supportCodeLibrary, broadcaster, idGenerator);
 

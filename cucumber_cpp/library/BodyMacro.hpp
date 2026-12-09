@@ -49,7 +49,7 @@ namespace cucumber_cpp::library::detail
         template<class... TArgs, std::size_t... I>
         void ExecuteImpl(const util::ExecuteArgs& args, std::index_sequence<I...> /*unused*/)
         {
-            static_cast<Base*>(this)->ExecuteImpl(TransformArg<std::remove_cvref_t<TArgs>>(args[I].converterName, args[I].converterArgs)...);
+            static_cast<Base*>(this)->ExecuteImpl(TransformArg<std::decay_t<TArgs>>(args[I].converterName, args[I].converterArgs)...);
         }
     };
 }

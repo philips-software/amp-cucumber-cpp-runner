@@ -2,13 +2,13 @@
 #define SUPPORT_SUPPORT_CODE_LIBRARY_HPP
 
 #include "cucumber/cucumber-expressions/ParameterRegistry.hpp"
+#include "cucumber/cucumber-expressions/SourceLocation.hpp"
 #include "cucumber_cpp/library/support/HookRegistry.hpp"
 #include "cucumber_cpp/library/support/StepRegistry.hpp"
 #include "cucumber_cpp/library/util/HookData.hpp"
 #include "cucumber_cpp/library/util/HookFactory.hpp"
 #include <cstdint>
 #include <optional>
-#include <source_location>
 #include <string>
 #include <string_view>
 #include <variant>
@@ -32,7 +32,7 @@ namespace cucumber_cpp::library::support
 
     struct HookEntry
     {
-        HookEntry(util::HookType type, GlobalHook hook, util::HookFactory factory, std::source_location sourceLocation)
+        HookEntry(util::HookType type, GlobalHook hook, util::HookFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation)
             : type{ type }
             , expression{ std::nullopt }
             , name{ hook.name.empty() ? std::nullopt : std::make_optional(hook.name) }
@@ -41,7 +41,7 @@ namespace cucumber_cpp::library::support
             , sourceLocation{ sourceLocation }
         {}
 
-        HookEntry(util::HookType type, Hook hook, util::HookFactory factory, std::source_location sourceLocation)
+        HookEntry(util::HookType type, Hook hook, util::HookFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation)
             : type{ type }
             , expression{ hook.expression.empty() ? std::nullopt : std::make_optional(hook.expression) }
             , name{ hook.name.empty() ? std::nullopt : std::make_optional(hook.name) }
@@ -55,7 +55,7 @@ namespace cucumber_cpp::library::support
         std::optional<std::string_view> name;
         std::int32_t order;
         util::HookFactory factory;
-        std::source_location sourceLocation;
+        cucumber::cucumber_expressions::SourceLocation sourceLocation;
         std::string id{ "unassigned" };
     };
 
@@ -71,7 +71,7 @@ namespace cucumber_cpp::library::support
 
     struct SourceLocationOrder
     {
-        bool operator()(const std::source_location& lhs, const std::source_location& rhs) const;
+        bool operator()(const cucumber::cucumber_expressions::SourceLocation& lhs, const cucumber::cucumber_expressions::SourceLocation& rhs) const;
     };
 }
 

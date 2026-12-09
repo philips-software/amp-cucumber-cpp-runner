@@ -1,9 +1,9 @@
 #ifndef UTIL_HOOK_DATA_HPP
 #define UTIL_HOOK_DATA_HPP
 
+#include "cucumber/cucumber-expressions/SourceLocation.hpp"
 #include <cstdint>
 #include <optional>
-#include <source_location>
 #include <string>
 #include <string_view>
 
@@ -27,7 +27,7 @@ namespace cucumber_cpp::library::util
         HookType type;
         std::optional<std::string_view> expression;
         std::optional<std::string_view> name;
-        std::source_location sourceLocation;
+        cucumber::cucumber_expressions::SourceLocation sourceLocation;
     };
 }
 

@@ -17,17 +17,16 @@
 #include <cstddef>
 #include <filesystem>
 #include <functional>
-#include <iterator>
 #include <list>
 #include <map>
 #include <memory>
 #include <numeric>
 #include <optional>
 #include <ostream>
-#include <ranges>
 #include <string>
 #include <string_view>
 #include <tuple>
+#include <utility>
 
 namespace cucumber_cpp::library::formatter
 {
@@ -64,14 +63,14 @@ namespace cucumber_cpp::library::formatter
             std::map<std::string, Usage, std::less<>> mapping;
 
             for (const auto& stepDefinition : query.FindAllStepDefinitions())
-                mapping[stepDefinition.id] = Usage{
-                    .line = stepDefinition.sourceReference.location ? stepDefinition.sourceReference.location->line : 0,
-                    .matches = {},
-                    .pattern = stepDefinition.pattern.source,
-                    .patternType = std::string{ cucumber::messages::to_string(stepDefinition.pattern.type) },
-                    .uri = stepDefinition.sourceReference.uri.value_or(""),
-                    .meanDuration = {},
-                };
+            {
+                Usage usage{};
+                usage.line = stepDefinition.sourceReference.location ? stepDefinition.sourceReference.location->line : 0;
+                usage.pattern = stepDefinition.pattern.source;
+                usage.patternType = std::string{ cucumber::messages::to_string(stepDefinition.pattern.type) };
+                usage.uri = stepDefinition.sourceReference.uri.value_or("");
+                mapping[stepDefinition.id] = std::move(usage);
+            }
 
             return mapping;
         }
@@ -95,10 +94,10 @@ namespace cucumber_cpp::library::formatter
                 duration = util::DurationToNanoSeconds(testStepFinished->testStepResult.duration);
 
             return UsageMatch{
-                .duration = duration,
-                .line = step->location.line,
-                .text = pickleStep->text,
-                .uri = lineage.gherkinDocument->uri.value_or("")
+                duration,
+                step->location.line,
+                pickleStep->text,
+                lineage.gherkinDocument->uri.value_or("")
             };
         }
 
@@ -121,22 +120,18 @@ namespace cucumber_cpp::library::formatter
             if (matches.empty())
                 return std::chrono::nanoseconds{ -1 };
 
-            auto validDurations = matches |
-                                  std::views::filter([](const UsageMatch& m)
-                                      {
-                                          return m.duration.has_value();
-                                      }) |
-                                  std::views::transform([](const UsageMatch& m)
-                                      {
-                                          return m.duration.value();
-                                      });
-
-            const auto count = std::ranges::distance(validDurations);
+            const auto count = std::count_if(matches.begin(), matches.end(), [](const UsageMatch& m)
+                {
+                    return m.duration.has_value();
+                });
 
             if (count == 0)
                 return std::nullopt;
 
-            const auto total = std::accumulate(validDurations.begin(), validDurations.end(), std::chrono::nanoseconds{});
+            const auto total = std::accumulate(matches.begin(), matches.end(), std::chrono::nanoseconds{}, [](std::chrono::nanoseconds sum, const UsageMatch& m)
+                {
+                    return sum + m.duration.value_or(std::chrono::nanoseconds{});
+                });
             return total / count;
         }
 
@@ -158,7 +153,7 @@ namespace cucumber_cpp::library::formatter
 
         void FinalizeMappingWithMeanDurations(std::map<std::string, Usage, std::less<>>& mapping)
         {
-            for (auto& usage : mapping | std::views::values)
+            for (auto& [stepDefinitionId, usage] : mapping)
                 usage.meanDuration = CalculateMeanDuration(usage.matches);
         }
 
@@ -173,12 +168,11 @@ namespace cucumber_cpp::library::formatter
         std::list<Usage> GetUsage(const cucumber::query::Query& query, bool unusedOnly)
         {
             const auto& mapping = BuildMapping(query);
-            auto mapValues = mapping | std::views::values | (std::views::filter([unusedOnly](const Usage& usage)
-                                                                {
-                                                                    return !unusedOnly || usage.matches.empty();
-                                                                }));
 
-            std::list<Usage> usageList{ mapValues.begin(), mapValues.end() };
+            std::list<Usage> usageList;
+            for (const auto& [stepDefinitionId, usage] : mapping)
+                if (!unusedOnly || usage.matches.empty())
+                    usageList.push_back(usage);
 
             usageList.sort([](const Usage& lhs, const Usage& rhs)
                 {
@@ -232,9 +226,9 @@ namespace cucumber_cpp::library::formatter
         ColumnWidths CalculateColumnWidths(const std::list<Usage>& usageList)
         {
             ColumnWidths widths{
-                .pattern = std::string("Pattern / Text").size(),
-                .duration = std::string("Duration").size(),
-                .location = std::string("Location").size()
+                std::string("Pattern / Text").size(),
+                std::string("Duration").size(),
+                std::string("Location").size()
             };
 
             for (const auto& usage : usageList)
@@ -253,7 +247,8 @@ namespace cucumber_cpp::library::formatter
             return widths;
         }
 
-        void PrintRow(std::ostream& stream, const ColumnWidths& widths, const auto& col1, const auto& col2, const auto& col3, const helper::Theme& theme)
+        template<class Col1, class Col2, class Col3>
+        void PrintRow(std::ostream& stream, const ColumnWidths& widths, const Col1& col1, const Col2& col2, const Col3& col3, const helper::Theme& theme)
         {
             fmt::println(stream, "{0} {1:<{2}} {0} {3:<{4}} {0} {5:<{6}} {0}", theme.table.vertical, col1, widths.pattern, col2, widths.duration, col3, widths.location);
         }
