@@ -47,6 +47,44 @@ namespace cucumber_cpp::library::formatter::helper
             return def;
         }
 
+        Theme MakeCucumberTheme()
+        {
+            Theme theme;
+            theme.attachment = fmt::fg(fmt::color::cyan);
+            theme.feature.keyword = fmt::emphasis::bold;
+            theme.location = fmt::fg(fmt::terminal_color::bright_black);
+            theme.rule.keyword = fmt::emphasis::bold;
+            theme.scenario.keyword = fmt::emphasis::bold;
+            theme.scenario.attempt = fmt::emphasis::italic;
+            theme.status.all = statusColors;
+            theme.status.icon = iconMap;
+            theme.status.progress = progressIcons;
+            theme.step.argument = fmt::emphasis::bold;
+            theme.step.keyword = fmt::emphasis::bold;
+            theme.symbol.bullet = "•";
+            theme.table.cornerTopLeft = "┌";
+            theme.table.cornerTopRight = "┐";
+            theme.table.cornerBottomLeft = "└";
+            theme.table.cornerBottomRight = "┘";
+            theme.table.edgeTopT = "┬";
+            theme.table.edgeBottomT = "┴";
+            theme.table.edgeLeftT = "├";
+            theme.table.edgeRightT = "┤";
+            theme.table.dash = "─";
+            theme.table.vertical = "│";
+            theme.table.cross = "┼";
+            return theme;
+        }
+
+        Theme MakePlainTheme()
+        {
+            Theme theme;
+            theme.status.icon = iconMap;
+            theme.status.progress = progressIcons;
+            theme.symbol.bullet = "-";
+            return theme;
+        }
+
         const std::regex ansiEscape{ "\033\\[[^m]+m" };
     }
 
@@ -57,49 +95,13 @@ namespace cucumber_cpp::library::formatter::helper
 
     Theme CreateCucumberTheme()
     {
-        static const Theme theme = []
-        {
-            Theme cucumberTheme;
-            cucumberTheme.attachment = fmt::fg(fmt::color::cyan);
-            cucumberTheme.feature.keyword = fmt::emphasis::bold;
-            cucumberTheme.location = fmt::fg(fmt::terminal_color::bright_black);
-            cucumberTheme.rule.keyword = fmt::emphasis::bold;
-            cucumberTheme.scenario.keyword = fmt::emphasis::bold;
-            cucumberTheme.scenario.attempt = fmt::emphasis::italic;
-            cucumberTheme.status.all = statusColors;
-            cucumberTheme.status.icon = iconMap;
-            cucumberTheme.status.progress = progressIcons;
-            cucumberTheme.step.argument = fmt::emphasis::bold;
-            cucumberTheme.step.keyword = fmt::emphasis::bold;
-            cucumberTheme.symbol.bullet = "•";
-            cucumberTheme.table.cornerTopLeft = "┌";
-            cucumberTheme.table.cornerTopRight = "┐";
-            cucumberTheme.table.cornerBottomLeft = "└";
-            cucumberTheme.table.cornerBottomRight = "┘";
-            cucumberTheme.table.edgeTopT = "┬";
-            cucumberTheme.table.edgeBottomT = "┴";
-            cucumberTheme.table.edgeLeftT = "├";
-            cucumberTheme.table.edgeRightT = "┤";
-            cucumberTheme.table.dash = "─";
-            cucumberTheme.table.vertical = "│";
-            cucumberTheme.table.cross = "┼";
-            return cucumberTheme;
-        }();
-
+        static const Theme theme = MakeCucumberTheme();
         return theme;
     }
 
     Theme CreatePlainTheme()
     {
-        static const Theme theme = []
-        {
-            Theme plainTheme;
-            plainTheme.status.icon = iconMap;
-            plainTheme.status.progress = progressIcons;
-            plainTheme.symbol.bullet = "-";
-            return plainTheme;
-        }();
-
+        static const Theme theme = MakePlainTheme();
         return theme;
     }
 

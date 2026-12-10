@@ -51,18 +51,18 @@ namespace cucumber_cpp::library::engine
                                ? AttachOptions{ std::get<std::string>(mediaType) }
                                : std::get<AttachOptions>(mediaType);
 
-            auto testStepStartedIds = ReadTestStepStartedIds(stepOrHookStarted);
+            auto [testCaseStartedId, testStepId] = ReadTestStepStartedIds(stepOrHookStarted);
             auto testRunHookStartedId = ReadTestRunHookStartedIds(stepOrHookStarted);
 
-            broadCaster.BroadcastEvent([&data, &encoding, &options, &testStepStartedIds, &testRunHookStartedId](cucumber::messages::Envelope& envelope)
+            broadCaster.BroadcastEvent([&data, &encoding, &options, &testCaseStartedId = testCaseStartedId, &testStepId = testStepId, &testRunHookStartedId](cucumber::messages::Envelope& envelope)
                 {
                     cucumber::messages::Attachment attachment;
                     attachment.body = std::move(data);
                     attachment.contentEncoding = encoding;
                     attachment.fileName = std::move(options.fileName);
                     attachment.mediaType = std::move(options.mediaType);
-                    attachment.testCaseStartedId = std::move(testStepStartedIds.first);
-                    attachment.testStepId = std::move(testStepStartedIds.second);
+                    attachment.testCaseStartedId = std::move(testCaseStartedId);
+                    attachment.testStepId = std::move(testStepId);
                     attachment.testRunHookStartedId = std::move(testRunHookStartedId);
                     attachment.timestamp = util::TimestampNow();
 

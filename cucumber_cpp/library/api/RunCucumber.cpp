@@ -52,13 +52,12 @@ namespace cucumber_cpp::library::api
     {
         void EmitParameters(const support::SupportCodeLibrary& supportCodeLibrary, util::Broadcaster& broadcaster, const cucumber::gherkin::IdGeneratorPtr& idGenerator)
         {
-            for (const auto& nameAndParameter : supportCodeLibrary.parameterRegistry.GetParameters())
+            for (const auto& [name, parameter] : supportCodeLibrary.parameterRegistry.GetParameters())
             {
-                const auto& parameter = nameAndParameter.second;
                 if (parameter.isBuiltin)
                     continue;
 
-                broadcaster.BroadcastEvent([&parameter, &idGenerator](cucumber::messages::Envelope& envelope)
+                broadcaster.BroadcastEvent([&parameter = parameter, &idGenerator](cucumber::messages::Envelope& envelope)
                     {
                         cucumber::messages::Location location;
                         location.line = parameter.location.line();
