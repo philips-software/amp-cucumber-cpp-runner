@@ -79,7 +79,7 @@ namespace cucumber_cpp::library::support
         return registry;
     }
 
-    void StepRegistry::Register(std::string id, const std::string& matcher, StepType stepType, util::StepFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation)
+    void StepRegistry::Register(const std::string& id, const std::string& matcher, StepType stepType, util::StepFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation)
     {
         try
         {

@@ -110,7 +110,7 @@ namespace cucumber_cpp::library::support
         [[nodiscard]] const std::list<Definition>& StepDefinitions() const;
 
     private:
-        void Register(std::string id, const std::string& matcher, StepType stepType, util::StepFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation);
+        void Register(const std::string& id, const std::string& matcher, StepType stepType, util::StepFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation);
 
         cucumber::cucumber_expressions::ParameterRegistry& parameterRegistry;
         support::UndefinedParameters& undefinedParameters;

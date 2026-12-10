@@ -60,10 +60,10 @@ namespace cucumber_cpp::library::assemble
 
             AssembleSteps(supportCodeLibrary, pickleSource, testCase, idGenerator);
 
-            std::for_each(afterHooks.rbegin(), afterHooks.rend(), [&testCase, &idGenerator](const std::string& hookId)
+            std::for_each(afterHooks.rbegin(), afterHooks.rend(), [&testCase, &idGenerator](std::string_view hookId)
                 {
                     cucumber::messages::TestStep testStep;
-                    testStep.hookId = hookId;
+                    testStep.hookId = std::string{ hookId };
                     testStep.id = idGenerator.NextId();
                     testCase.testSteps.push_back(testStep);
                 });
