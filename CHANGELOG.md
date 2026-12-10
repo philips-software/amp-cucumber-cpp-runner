@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.6.0](https://github.com/philips-software/amp-cucumber-cpp-runner/compare/v4.5.0...v4.6.0) (2026-12-10)
+
+
+### Features
+
+* Lower the required C++ standard from C++20 to C++17 ([#442](https://github.com/philips-software/amp-cucumber-cpp-runner/issues/442)) ([28458ed](https://github.com/philips-software/amp-cucumber-cpp-runner/commit/28458ed30396d92a4ed9e3471a02fdc9cc7de8a3))
+
 ## [4.5.0](https://github.com/philips-software/amp-cucumber-cpp-runner/compare/v4.4.0...v4.5.0) (2026-12-01)
 
 
