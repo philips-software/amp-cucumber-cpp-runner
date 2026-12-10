@@ -48,7 +48,7 @@ namespace cucumber_cpp::library::support
     {
         ValidateKeys(keys);
 
-        std::ranges::stable_sort(keys, [](std::string_view lhs, std::string_view rhs)
+        std::stable_sort(keys.begin(), keys.end(), [](std::string_view lhs, std::string_view rhs)
             {
                 return lhs.size() > rhs.size();
             });

@@ -6,7 +6,6 @@
 #include "cucumber_cpp/library/support/Types.hpp"
 #include "cucumber_cpp/library/util/Broadcaster.hpp"
 #include <memory>
-#include <span>
 #include <string>
 
 namespace cucumber_cpp::library::runtime

@@ -48,9 +48,10 @@ namespace cucumber_cpp::library::api
                 cucumber::gherkin::PickleCompiler pc(idGenerator);
                 pc.Compile(*ast, uri, [&pickleSources, ast, &broadcaster](const cucumber::messages::Pickle& pickle)
                     {
-                        pickleSources.emplace_back(
+                        pickleSources.push_back(support::PickleSource{
                             std::make_shared<const cucumber::messages::Pickle>(pickle),
-                            ast);
+                            ast,
+                        });
 
                         broadcaster.BroadcastEvent([&pickle](cucumber::messages::Envelope& envelope)
                             {

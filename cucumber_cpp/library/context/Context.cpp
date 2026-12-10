@@ -86,7 +86,10 @@ namespace cucumber_cpp::library::context
 
         ContextStorageImpl::Entries::const_iterator ContextStorageImpl::Find(std::string_view key) const
         {
-            return std::ranges::find(entries, key, &Entry::key);
+            return std::find_if(entries.begin(), entries.end(), [key](const Entry& entry)
+                {
+                    return entry.key == key;
+                });
         }
 
         // Unlinks the newest entry before its value is released, so a destructor that calls back

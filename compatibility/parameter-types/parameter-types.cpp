@@ -10,7 +10,7 @@ struct Flight
 
 PARAMETER(Flight, ("flight", "([A-Z]{3})-([A-Z]{3})", true), (const std::string& from, const std::string& to))
 {
-    return Flight{ .from = from, .to = to };
+    return Flight{ from, to };
 }
 
 STEP(R"({flight} has been delayed)", (const Flight& flight))

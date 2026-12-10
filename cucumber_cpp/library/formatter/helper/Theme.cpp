@@ -47,6 +47,44 @@ namespace cucumber_cpp::library::formatter::helper
             return def;
         }
 
+        Theme MakeCucumberTheme()
+        {
+            Theme theme;
+            theme.attachment = fmt::fg(fmt::color::cyan);
+            theme.feature.keyword = fmt::emphasis::bold;
+            theme.location = fmt::fg(fmt::terminal_color::bright_black);
+            theme.rule.keyword = fmt::emphasis::bold;
+            theme.scenario.keyword = fmt::emphasis::bold;
+            theme.scenario.attempt = fmt::emphasis::italic;
+            theme.status.all = statusColors;
+            theme.status.icon = iconMap;
+            theme.status.progress = progressIcons;
+            theme.step.argument = fmt::emphasis::bold;
+            theme.step.keyword = fmt::emphasis::bold;
+            theme.symbol.bullet = "•";
+            theme.table.cornerTopLeft = "┌";
+            theme.table.cornerTopRight = "┐";
+            theme.table.cornerBottomLeft = "└";
+            theme.table.cornerBottomRight = "┘";
+            theme.table.edgeTopT = "┬";
+            theme.table.edgeBottomT = "┴";
+            theme.table.edgeLeftT = "├";
+            theme.table.edgeRightT = "┤";
+            theme.table.dash = "─";
+            theme.table.vertical = "│";
+            theme.table.cross = "┼";
+            return theme;
+        }
+
+        Theme MakePlainTheme()
+        {
+            Theme theme;
+            theme.status.icon = iconMap;
+            theme.status.progress = progressIcons;
+            theme.symbol.bullet = "-";
+            return theme;
+        }
+
         const std::regex ansiEscape{ "\033\\[[^m]+m" };
     }
 
@@ -57,57 +95,13 @@ namespace cucumber_cpp::library::formatter::helper
 
     Theme CreateCucumberTheme()
     {
-        static const Theme theme{
-            .attachment = fmt::fg(fmt::color::cyan),
-            .feature = {
-                .keyword = fmt::emphasis::bold,
-            },
-            .location = fmt::fg(fmt::terminal_color::bright_black),
-            .rule = {
-                .keyword = fmt::emphasis::bold,
-            },
-            .scenario = {
-                .keyword = fmt::emphasis::bold,
-                .attempt = fmt::emphasis::italic,
-            },
-            .status = {
-                .all = statusColors,
-                .icon = iconMap,
-                .progress = progressIcons,
-            },
-            .step = {
-                .argument = fmt::emphasis::bold,
-                .keyword = fmt::emphasis::bold,
-            },
-            .symbol = { .bullet = "•" },
-            .table{
-                .cornerTopLeft{ "┌" },
-                .cornerTopRight{ "┐" },
-                .cornerBottomLeft{ "└" },
-                .cornerBottomRight{ "┘" },
-                .edgeTopT{ "┬" },
-                .edgeBottomT{ "┴" },
-                .edgeLeftT{ "├" },
-                .edgeRightT{ "┤" },
-                .dash{ "─" },
-                .vertical{ "│" },
-                .cross{ "┼" },
-            },
-        };
-
+        static const Theme theme = MakeCucumberTheme();
         return theme;
     }
 
     Theme CreatePlainTheme()
     {
-        static const Theme theme{
-            .status = {
-                .icon = iconMap,
-                .progress = progressIcons,
-            },
-            .symbol = { .bullet = "-" },
-        };
-
+        static const Theme theme = MakePlainTheme();
         return theme;
     }
 

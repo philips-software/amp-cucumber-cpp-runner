@@ -34,10 +34,10 @@ Feature: Plugins loaded together
             PARAMETER(Color, ("color", "(red|green|blue)", false), (const std::string& name))
             {
             if (name == "red")
-                return Color{ .name = "red", .r = 255, .g = 0, .b = 0 };
+                return Color{ "red", 255, 0, 0 };
             if (name == "green")
-                return Color{ .name = "green", .r = 0, .g = 255, .b = 0 };
-            return Color{ .name = "blue", .r = 0, .g = 0, .b = 255 };
+                return Color{ "green", 0, 255, 0 };
+            return Color{ "blue", 0, 0, 255 };
             }
 
             THEN("plugin A can read the shared context")

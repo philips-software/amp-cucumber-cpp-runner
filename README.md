@@ -5,7 +5,7 @@
 ## Dependencies
 
 ### amp-cucumber-cpp-runner requires:
-- A recent C++ compiler that supports C++20. (Ranges library required)
+- A C++ compiler that supports C++17.
 - CMake 3.24 or higher
 
 ### amp-cucumber-cpp-runner is known to build using
@@ -174,7 +174,7 @@ struct Flight
 
 PARAMETER(Flight, ("flight", "([A-Z]{3})-([A-Z]{3})", true), (const std::string& from, const std::string& to))
 {
-    return Flight{ .from = from, .to = to };
+    return Flight{ from, to };
 }
 
 STEP(R"({flight} has been delayed)", (const Flight& flight))
@@ -288,11 +288,11 @@ API:
 // HOOK_BEFORE_ALL and HOOK_AFTER_ALL have optional name and order arguments
 // BEFORE_ALL hooks are executed before any test is executed
 HOOK_BEFORE_ALL(){}
-HOOK_BEFORE_ALL(.name = "Custom Name", .order = -1){}
+HOOK_BEFORE_ALL("Custom Name", -1){}
 
 // AFTER_ALL hooks are executed after all tests have executed
-HOOK_AFTER_ALL(.name = "Custom After All hook"){}
-HOOK_AFTER_ALL(.order = 10){}
+HOOK_AFTER_ALL("Custom After All hook"){}
+HOOK_AFTER_ALL("", 10){}
 
 // All other hooks have an additional optional (tag) expression argument
 // HOOK_BEFORE_FEATURE (non-standard) executes before the first scenario per feature file
@@ -300,8 +300,8 @@ HOOK_BEFORE_FEATURE(){}
 HOOK_BEFORE_FEATURE("@smoke", "custom name", 10){}
 
 // HOOK_AFTER_FEATURE (non-standard) executes after the last scenario per feature file
-HOOK_AFTER_FEATURE(.expression = "@dummy"){}
-HOOK_AFTER_FEATURE(.name = "after feature name"){}
+HOOK_AFTER_FEATURE("@dummy"){}
+HOOK_AFTER_FEATURE("", "after feature name"){}
 
 // HOOK_BEFORE_SCENARIO and HOOK_AFTER_SCENARIO are executed before and after every scenario.
 HOOK_BEFORE_SCENARIO(){}

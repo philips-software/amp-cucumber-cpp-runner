@@ -1,12 +1,12 @@
 #ifndef ENGINE_EXECUTION_CONTEXT_HPP
 #define ENGINE_EXECUTION_CONTEXT_HPP
 
+#include "cucumber/cucumber-expressions/SourceLocation.hpp"
 #include "cucumber_cpp/library/context/Context.hpp"
 #include "cucumber_cpp/library/util/Body.hpp"
 #include "cucumber_cpp/library/util/StepOrHookStarted.hpp"
 #include <istream>
 #include <optional>
-#include <source_location>
 #include <string>
 #include <variant>
 
@@ -38,8 +38,8 @@ namespace cucumber_cpp::library::engine
         void Log(std::string text) const;
         void Link(std::string url, std::optional<std::string> title = std::nullopt) const;
 
-        [[noreturn]] static void Skipped(const std::string& message = "", std::source_location current = std::source_location::current()) noexcept(false);
-        [[noreturn]] static void Pending(const std::string& message = "", std::source_location current = std::source_location::current()) noexcept(false);
+        [[noreturn]] static void Skipped(const std::string& message = "", cucumber::cucumber_expressions::SourceLocation current = cucumber::cucumber_expressions::SourceLocation::current()) noexcept(false);
+        [[noreturn]] static void Pending(const std::string& message = "", cucumber::cucumber_expressions::SourceLocation current = cucumber::cucumber_expressions::SourceLocation::current()) noexcept(false);
 
         context::Context& context;
 

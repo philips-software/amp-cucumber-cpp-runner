@@ -27,12 +27,11 @@
 #include "cucumber_cpp/library/util/TransformTestRunHookStarted.hpp"
 #include "cucumber_cpp/library/util/TransformTestStepResult.hpp"
 #include "fmt/format.h"
+#include <algorithm>
 #include <cstddef>
 #include <memory>
 #include <optional>
-#include <ranges>
 #include <set>
-#include <span>
 #include <stdexcept>
 #include <string>
 #include <string_view>
@@ -110,8 +109,10 @@ namespace cucumber_cpp::library::runtime
     {
         std::vector<cucumber::messages::TestStepResult> results;
         auto ids = supportCodeLibrary.hookRegistry.FindIds(util::HookType::afterAll);
-        for (const auto& id : ids | std::views::reverse)
-            results.emplace_back(RunTestHook(id, programContext));
+        std::for_each(ids.rbegin(), ids.rend(), [this, &results](const std::string& id)
+            {
+                results.emplace_back(RunTestHook(id, programContext));
+            });
 
         return results;
     }
@@ -256,6 +257,6 @@ namespace cucumber_cpp::library::runtime
             return true;
         }
 
-        return failingStatuses.contains(status);
+        return failingStatuses.count(status) != 0;
     }
 }

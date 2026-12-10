@@ -33,7 +33,7 @@ Submitting your first contribution (or Pull Request) can be scary, but we promis
 
 ### Full example
 
-Make sure you have all development dependencies installed. E.g. [CMake](https://cmake.org/) version >= 3.24.0. A modern C++ compiler that supports C++20.
+Make sure you have all development dependencies installed. E.g. [CMake](https://cmake.org/) version >= 3.24.0. A modern C++ compiler that supports C++17.
 
 #### Preparing your Fork
 

@@ -23,9 +23,8 @@
 #include <list>
 #include <memory>
 #include <optional>
-#include <ranges>
 #include <string>
-#include <utility>
+#include <vector>
 
 namespace cucumber_cpp::library::formatter
 {
@@ -73,8 +72,7 @@ namespace cucumber_cpp::library::formatter
 
             const auto* testStepResultStatus = result;
 
-            return std::optional<ReportFailure>{
-                std::in_place,
+            return ReportFailure{
                 testStepResultStatus->status == cucumber::messages::TestStepResultStatus::SKIPPED ? FailureKind::skipped : FailureKind::failure,
                 testStepResultStatus->exception ? std::make_optional(testStepResultStatus->exception->type) : std::nullopt,
                 testStepResultStatus->exception ? testStepResultStatus->exception->message : std::nullopt,
@@ -85,7 +83,7 @@ namespace cucumber_cpp::library::formatter
         std::string FormatStep(const cucumber::messages::Step& gherkinStep, const cucumber::messages::PickleStep& pickleStep, cucumber::messages::TestStepResultStatus status)
         {
             auto statusString = std::string{ cucumber::messages::to_string(status) };
-            std::ranges::transform(statusString, statusString.begin(), [](unsigned char c)
+            std::transform(statusString.begin(), statusString.end(), statusString.begin(), [](unsigned char c)
                 {
                     return std::tolower(c);
                 });
@@ -96,19 +94,19 @@ namespace cucumber_cpp::library::formatter
         std::string MakeOutput(const cucumber::query::Query& query, const cucumber::messages::TestCaseStarted& testCaseStarted)
         {
             const auto testStepFinishedAndTestStep = query.FindTestStepFinishedAndTestStepBy(testCaseStarted);
-            auto outputView = testStepFinishedAndTestStep |
-                              std::views::filter([](const cucumber::query::TestStepFinishedAndTestStep& pair)
-                                  {
-                                      return pair.testStep->pickleStepId.has_value();
-                                  }) |
-                              std::views::transform([&query](const cucumber::query::TestStepFinishedAndTestStep& pair)
-                                  {
-                                      const auto* pickleStep = query.FindPickleStepBy(*pair.testStep);
-                                      const auto* gherkinStep = query.FindStepBy(*pickleStep);
-                                      return FormatStep(*gherkinStep, *pickleStep, pair.testStepFinished->testStepResult.status);
-                                  });
 
-            return fmt::format("\n{}\n", fmt::join(outputView, "\n"));
+            std::vector<std::string> output;
+            for (const cucumber::query::TestStepFinishedAndTestStep& pair : testStepFinishedAndTestStep)
+            {
+                if (pair.testStep->pickleStepId.has_value())
+                {
+                    const auto* pickleStep = query.FindPickleStepBy(*pair.testStep);
+                    const auto* gherkinStep = query.FindStepBy(*pickleStep);
+                    output.push_back(FormatStep(*gherkinStep, *pickleStep, pair.testStepFinished->testStepResult.status));
+                }
+            }
+
+            return fmt::format("\n{}\n", fmt::join(output, "\n"));
         }
 
         std::list<ReportTestCase> MakeTestCases(const cucumber::query::Query& query, const std::optional<std::string>& testClassName)
@@ -125,11 +123,13 @@ namespace cucumber_cpp::library::formatter
                 const auto& lineage = *lineageAndPickle.lineage;
                 const auto durationOpt = query.FindTestCaseDurationBy(testCaseStarted);
 
-                testCases.emplace_back(testClassName.value_or((lineage.feature != nullptr) ? lineage.feature->name : pickle->uri),
+                testCases.push_back(ReportTestCase{
+                    testClassName.value_or((lineage.feature != nullptr) ? lineage.feature->name : pickle->uri),
                     namingStrategy->Reduce(lineage, *pickle),
                     util::DurationToMilliseconds(durationOpt.value_or(cucumber::messages::Duration{})).count(),
                     MakeFailure(query, testCaseStarted),
-                    MakeOutput(query, testCaseStarted));
+                    MakeOutput(query, testCaseStarted),
+                });
             }
 
             return testCases;
@@ -147,19 +147,19 @@ namespace cucumber_cpp::library::formatter
             const auto testRunDuration = query.FindTestRunDuration();
             const auto* testRunStarted = query.FindTestRunStarted();
 
-            return {
-                .time = util::DurationToMilliseconds(testRunDuration.value_or(cucumber::messages::Duration{})).count(),
-                .tests = query.CountTestCasesStarted(),
-                .skipped = count(cucumber::messages::TestStepResultStatus::SKIPPED),
-                .failures = count(cucumber::messages::TestStepResultStatus::UNKNOWN) +
-                            count(cucumber::messages::TestStepResultStatus::PENDING) +
-                            count(cucumber::messages::TestStepResultStatus::UNDEFINED) +
-                            count(cucumber::messages::TestStepResultStatus::AMBIGUOUS) +
-                            count(cucumber::messages::TestStepResultStatus::FAILED),
-                .errors = 0,
-                .testCases = MakeTestCases(query, testClassName),
-                .timestamp = testRunStarted != nullptr ? std::make_optional(util::MakeIso8601Timestamp(testRunStarted->timestamp)) : std::nullopt,
-            };
+            ReportSuite report{};
+            report.time = util::DurationToMilliseconds(testRunDuration.value_or(cucumber::messages::Duration{})).count();
+            report.tests = query.CountTestCasesStarted();
+            report.skipped = count(cucumber::messages::TestStepResultStatus::SKIPPED);
+            report.failures = count(cucumber::messages::TestStepResultStatus::UNKNOWN) +
+                              count(cucumber::messages::TestStepResultStatus::PENDING) +
+                              count(cucumber::messages::TestStepResultStatus::UNDEFINED) +
+                              count(cucumber::messages::TestStepResultStatus::AMBIGUOUS) +
+                              count(cucumber::messages::TestStepResultStatus::FAILED);
+            report.errors = 0;
+            report.testCases = MakeTestCases(query, testClassName);
+            report.timestamp = testRunStarted != nullptr ? std::make_optional(util::MakeIso8601Timestamp(testRunStarted->timestamp)) : std::nullopt;
+            return report;
         }
 
         void AddTestSuiteAttributes(const ReportSuite& report, const std::string& suiteName, pugi::xml_node& testSuiteNode)

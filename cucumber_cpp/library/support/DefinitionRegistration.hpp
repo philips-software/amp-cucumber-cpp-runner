@@ -13,9 +13,7 @@
 #include <cstddef>
 #include <functional>
 #include <map>
-#include <ranges>
 #include <set>
-#include <source_location>
 #include <string_view>
 #include <variant>
 #include <vector>
@@ -48,28 +46,28 @@ namespace cucumber_cpp::library::support
         [[nodiscard]] std::set<cucumber::cucumber_expressions::CustomParameterEntry, std::less<>> GetRegisteredParameters() const;
 
         template<class T>
-        static std::size_t Register(Hook hook, util::HookType hookType, std::source_location sourceLocation = std::source_location::current()) noexcept(true);
+        static std::size_t Register(Hook hook, util::HookType hookType, cucumber::cucumber_expressions::SourceLocation sourceLocation = cucumber::cucumber_expressions::SourceLocation::current()) noexcept(true);
 
         template<class T>
-        static std::size_t Register(GlobalHook hook, util::HookType hookType, std::source_location sourceLocation = std::source_location::current()) noexcept(true);
+        static std::size_t Register(GlobalHook hook, util::HookType hookType, cucumber::cucumber_expressions::SourceLocation sourceLocation = cucumber::cucumber_expressions::SourceLocation::current()) noexcept(true);
 
         template<class T>
-        static std::size_t Register(std::string_view matcher, StepType stepType, std::source_location sourceLocation = std::source_location::current()) noexcept(true);
+        static std::size_t Register(std::string_view matcher, StepType stepType, cucumber::cucumber_expressions::SourceLocation sourceLocation = cucumber::cucumber_expressions::SourceLocation::current()) noexcept(true);
 
         template<class Transformer, class TReturn>
         static std::size_t Register(cucumber::cucumber_expressions::CustomParameterEntryParams params, cucumber::cucumber_expressions::SourceLocation location = cucumber::cucumber_expressions::SourceLocation::current()) noexcept(true);
 
     private:
-        std::size_t Register(Hook hook, util::HookType hookType, util::HookFactory factory, std::source_location sourceLocation);
-        std::size_t Register(GlobalHook hook, util::HookType hookType, util::HookFactory factory, std::source_location sourceLocation);
-        std::size_t Register(std::string_view matcher, StepType stepType, util::StepFactory factory, std::source_location sourceLocation);
+        std::size_t Register(Hook hook, util::HookType hookType, util::HookFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation);
+        std::size_t Register(GlobalHook hook, util::HookType hookType, util::HookFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation);
+        std::size_t Register(std::string_view matcher, StepType stepType, util::StepFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation);
 
-        std::map<std::source_location, Entry, SourceLocationOrder> registry;
+        std::map<cucumber::cucumber_expressions::SourceLocation, Entry, SourceLocationOrder> registry;
         std::set<cucumber::cucumber_expressions::CustomParameterEntry, std::less<>> customParameters;
 
         std::vector<DefinitionRegistration*> plugins;
 
-        std::map<std::source_location, Entry, SourceLocationOrder> staticRegistry;
+        std::map<cucumber::cucumber_expressions::SourceLocation, Entry, SourceLocationOrder> staticRegistry;
         std::set<cucumber::cucumber_expressions::CustomParameterEntry, std::less<>> staticCustomParameters;
     };
 
@@ -82,19 +80,13 @@ namespace cucumber_cpp::library::support
     {
         auto forEachStep = [&func](auto& reg)
         {
-            auto allSteps = reg |
-                            std::views::values |
-                            std::views::filter([](const Entry& entry)
-                                {
-                                    return std::holds_alternative<StepStringRegistration::Entry>(entry);
-                                }) |
-                            std::views::transform([](const Entry& entry)
-                                {
-                                    return std::get<StepStringRegistration::Entry>(entry);
-                                });
-
-            for (const auto& step : allSteps)
-                func(step);
+            for (const auto& [key, entry] : reg)
+            {
+                if (std::holds_alternative<StepStringRegistration::Entry>(entry))
+                {
+                    func(std::get<StepStringRegistration::Entry>(entry));
+                }
+            }
         };
 
         forEachStep(staticRegistry);
@@ -109,8 +101,10 @@ namespace cucumber_cpp::library::support
     {
         auto forEachEntry = [&func](const auto& reg)
         {
-            for (const auto& entry : reg | std::views::values)
+            for (const auto& [key, entry] : reg)
+            {
                 func(entry);
+            }
         };
 
         forEachEntry(staticRegistry);
@@ -121,19 +115,19 @@ namespace cucumber_cpp::library::support
     }
 
     template<class T>
-    std::size_t DefinitionRegistration::Register(Hook hook, util::HookType hookType, std::source_location sourceLocation) noexcept(true)
+    std::size_t DefinitionRegistration::Register(Hook hook, util::HookType hookType, cucumber::cucumber_expressions::SourceLocation sourceLocation) noexcept(true)
     {
         return Instance().Register(hook, hookType, util::HookBodyFactory<T>, sourceLocation);
     }
 
     template<class T>
-    std::size_t DefinitionRegistration::Register(GlobalHook hook, util::HookType hookType, std::source_location sourceLocation) noexcept(true)
+    std::size_t DefinitionRegistration::Register(GlobalHook hook, util::HookType hookType, cucumber::cucumber_expressions::SourceLocation sourceLocation) noexcept(true)
     {
         return Instance().Register(hook, hookType, util::HookBodyFactory<T>, sourceLocation);
     }
 
     template<class T>
-    std::size_t DefinitionRegistration::Register(std::string_view matcher, StepType stepType, std::source_location sourceLocation) noexcept(true)
+    std::size_t DefinitionRegistration::Register(std::string_view matcher, StepType stepType, cucumber::cucumber_expressions::SourceLocation sourceLocation) noexcept(true)
     {
         return Instance().Register(matcher, stepType, util::StepBodyFactory<T>, sourceLocation);
     }

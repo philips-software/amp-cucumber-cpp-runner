@@ -1,5 +1,6 @@
 #include "cucumber_cpp/library/util/Broadcaster.hpp"
 #include "cucumber/messages/Envelope.hpp"
+#include <algorithm>
 #include <functional>
 #include <utility>
 #include <vector>
@@ -31,7 +32,7 @@ namespace cucumber_cpp::library::util
 
     void Broadcaster::RemoveListener(Listener* listener)
     {
-        std::erase(listeners, listener);
+        listeners.erase(std::remove(listeners.begin(), listeners.end(), listener), listeners.end());
     }
 
     void Broadcaster::Dispatch(cucumber::messages::Envelope&& envelope)

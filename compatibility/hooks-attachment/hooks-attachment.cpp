@@ -3,11 +3,10 @@
 #include <fstream>
 #include <gmock/gmock.h>
 #include <ios>
-#include <source_location>
 
 namespace
 {
-    const std::filesystem::path compatibilityPath = std::filesystem::path{ std::source_location::current().file_name() }.parent_path();
+    const std::filesystem::path compatibilityPath = std::filesystem::path{ __FILE__ }.parent_path();
 }
 
 HOOK_BEFORE_SCENARIO()

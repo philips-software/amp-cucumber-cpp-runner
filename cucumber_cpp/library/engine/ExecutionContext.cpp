@@ -1,5 +1,6 @@
 #include "cucumber_cpp/library/engine/ExecutionContext.hpp"
 #include "base64.hpp"
+#include "cucumber/cucumber-expressions/SourceLocation.hpp"
 #include "cucumber/messages/Attachment.hpp"
 #include "cucumber/messages/AttachmentContentEncoding.hpp"
 #include "cucumber/messages/Envelope.hpp"
@@ -12,7 +13,6 @@
 #include <istream>
 #include <iterator>
 #include <optional>
-#include <source_location>
 #include <string>
 #include <utility>
 #include <variant>
@@ -48,13 +48,13 @@ namespace cucumber_cpp::library::engine
         void BroadcastAttachment(util::Broadcaster& broadCaster, std::string data, cucumber::messages::AttachmentContentEncoding encoding, OptionsOrMediaType mediaType, const util::StepOrHookStarted& stepOrHookStarted)
         {
             auto options = std::holds_alternative<std::string>(mediaType)
-                               ? AttachOptions{ .mediaType = std::get<std::string>(mediaType) }
+                               ? AttachOptions{ std::get<std::string>(mediaType) }
                                : std::get<AttachOptions>(mediaType);
 
             auto [testCaseStartedId, testStepId] = ReadTestStepStartedIds(stepOrHookStarted);
             auto testRunHookStartedId = ReadTestRunHookStartedIds(stepOrHookStarted);
 
-            broadCaster.BroadcastEvent([&data, &encoding, &options, &testCaseStartedId, &testStepId, &testRunHookStartedId](cucumber::messages::Envelope& envelope)
+            broadCaster.BroadcastEvent([&data, &encoding, &options, &testCaseStartedId = testCaseStartedId, &testStepId = testStepId, &testRunHookStartedId](cucumber::messages::Envelope& envelope)
                 {
                     cucumber::messages::Attachment attachment;
                     attachment.body = std::move(data);
@@ -98,18 +98,15 @@ namespace cucumber_cpp::library::engine
 
     void ExecutionContext::Link(std::string url, std::optional<std::string> title) const
     {
-        Attach(std::move(url), AttachOptions{
-                                   .mediaType = linkMediaType,
-                                   .fileName = std::move(title),
-                               });
+        Attach(std::move(url), AttachOptions{ linkMediaType, std::move(title) });
     }
 
-    void ExecutionContext::Skipped(const std::string& message, std::source_location current) noexcept(false)
+    void ExecutionContext::Skipped(const std::string& message, cucumber::cucumber_expressions::SourceLocation current) noexcept(false)
     {
         throw StepSkipped{ message, current };
     }
 
-    void ExecutionContext::Pending(const std::string& message, std::source_location current) noexcept(false)
+    void ExecutionContext::Pending(const std::string& message, cucumber::cucumber_expressions::SourceLocation current) noexcept(false)
     {
         throw StepPending{ message, current };
     }

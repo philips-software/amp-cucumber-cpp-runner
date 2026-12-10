@@ -4,6 +4,7 @@
 #include "cucumber/messages/StepMatchArgumentsList.hpp"
 #include "cucumber/messages/TestCase.hpp"
 #include "cucumber/messages/TestStep.hpp"
+#include "cucumber_cpp/library/assemble/AssembledTestCase.hpp"
 #include "cucumber_cpp/library/assemble/AssembledTestSuite.hpp"
 #include "cucumber_cpp/library/support/HookRegistry.hpp"
 #include "cucumber_cpp/library/support/MatchStepDefinitions.hpp"
@@ -13,10 +14,10 @@
 #include "cucumber_cpp/library/util/Broadcaster.hpp"
 #include "cucumber_cpp/library/util/HookData.hpp"
 #include "cucumber_cpp/library/util/TransformPickleTag.hpp"
+#include <algorithm>
 #include <cucumber/messages/PickleStep.hpp>
 #include <list>
 #include <map>
-#include <ranges>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -59,13 +60,13 @@ namespace cucumber_cpp::library::assemble
 
             AssembleSteps(supportCodeLibrary, pickleSource, testCase, idGenerator);
 
-            for (const auto& hookId : afterHooks | std::views::reverse)
-            {
-                cucumber::messages::TestStep testStep;
-                testStep.hookId = hookId;
-                testStep.id = idGenerator.NextId();
-                testCase.testSteps.push_back(testStep);
-            }
+            std::for_each(afterHooks.rbegin(), afterHooks.rend(), [&testCase, &idGenerator](std::string_view hookId)
+                {
+                    cucumber::messages::TestStep testStep;
+                    testStep.hookId = std::string{ hookId };
+                    testStep.id = idGenerator.NextId();
+                    testCase.testSteps.push_back(testStep);
+                });
         }
     }
 
@@ -92,13 +93,13 @@ namespace cucumber_cpp::library::assemble
                     envelope.testCase = testCase;
                 });
 
-            if (!assembledTestSuiteMap.contains(pickleSource.gherkinDocument->uri.value()))
+            if (assembledTestSuiteMap.count(pickleSource.gherkinDocument->uri.value()) == 0)
             {
                 testUris.emplace_back(pickleSource.gherkinDocument->uri.value());
-                assembledTestSuiteMap.try_emplace(pickleSource.gherkinDocument->uri.value(), *pickleSource.gherkinDocument);
+                assembledTestSuiteMap.try_emplace(pickleSource.gherkinDocument->uri.value(), AssembledTestSuite{ *pickleSource.gherkinDocument, {} });
             }
 
-            assembledTestSuiteMap.at(pickleSource.gherkinDocument->uri.value()).testCases.emplace_back(*pickleSource.pickle, testCase);
+            assembledTestSuiteMap.at(pickleSource.gherkinDocument->uri.value()).testCases.push_back(AssembledTestCase{ *pickleSource.pickle, testCase });
         }
 
         std::vector<AssembledTestSuite> assembledTestSuites;

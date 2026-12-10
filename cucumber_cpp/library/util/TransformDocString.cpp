@@ -10,7 +10,7 @@ namespace cucumber_cpp::library::util
         if (!pickleDocString.has_value())
             return std::nullopt;
 
-        return DocString{ .mediaType = pickleDocString->mediaType, .content = pickleDocString->content };
+        return DocString{ pickleDocString->mediaType, pickleDocString->content };
     }
 
     std::optional<cucumber::messages::PickleDocString> TransformDocString(const std::optional<DocString>& docString)
@@ -18,6 +18,9 @@ namespace cucumber_cpp::library::util
         if (!docString.has_value())
             return std::nullopt;
 
-        return cucumber::messages::PickleDocString{ .mediaType = docString->mediaType, .content = docString->content };
+        cucumber::messages::PickleDocString pickleDocString{};
+        pickleDocString.mediaType = docString->mediaType;
+        pickleDocString.content = docString->content;
+        return pickleDocString;
     }
 }

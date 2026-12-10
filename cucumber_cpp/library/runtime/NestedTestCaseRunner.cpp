@@ -21,7 +21,6 @@
 #include <cstddef>
 #include <cucumber/messages/TestStepResult.hpp>
 #include <optional>
-#include <ranges>
 #include <string>
 #include <utility>
 #include <vector>
@@ -52,11 +51,6 @@ namespace cucumber_cpp::library::runtime
 
         void Run(std::size_t nesting, const std::string& step, const cucumber::messages::TestStep& testStep, const support::SupportCodeLibrary& supportCodeLibrary, util::Broadcaster& broadcaster, context::Context& testCaseContext, const util::TestStepStarted& testStepStarted, const std::optional<cucumber::messages::PickleTable>& dataTable, const std::optional<cucumber::messages::PickleDocString>& docString) // NOSONAR: cohesive step runner
         {
-            auto stepDefinitions = (*testStep.stepDefinitionIds) | std::views::transform([&supportCodeLibrary](const std::string& id) -> const support::StepRegistry::Definition&
-                                                                       {
-                                                                           return supportCodeLibrary.stepRegistry.GetDefinitionById(id);
-                                                                       });
-
             if (testStep.stepDefinitionIds->empty())
             {
                 cucumber::messages::TestStepResult status{};
@@ -72,7 +66,7 @@ namespace cucumber_cpp::library::runtime
             }
             else
             {
-                const auto& definition = stepDefinitions.front();
+                const auto& definition = supportCodeLibrary.stepRegistry.GetDefinitionById(testStep.stepDefinitionIds->front());
                 NestedTestCaseRunner nestedTestCaseRunner{ nesting, supportCodeLibrary, broadcaster, testCaseContext, testStepStarted };
                 const util::BodyFactory bodyFactory = [&nestedTestCaseRunner, &definition, &broadcaster, &testCaseContext, &testStepStarted, &dataTable, &docString](util::TestStepResult& testStepResult)
                 {

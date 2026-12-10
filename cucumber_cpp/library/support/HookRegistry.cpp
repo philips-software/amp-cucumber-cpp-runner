@@ -1,5 +1,6 @@
 
 #include "cucumber_cpp/library/support/HookRegistry.hpp"
+#include "cucumber/cucumber-expressions/SourceLocation.hpp"
 #include "cucumber/gherkin/IdGenerator.hpp"
 #include "cucumber/tag-expressions/Parser.hpp"
 #include "cucumber_cpp/library/support/DefinitionRegistration.hpp"
@@ -10,9 +11,7 @@
 #include <functional>
 #include <map>
 #include <optional>
-#include <ranges>
 #include <set>
-#include <source_location>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -39,14 +38,8 @@ namespace cucumber_cpp::library::support
         }
     }
 
-    HookRegistry::Definition::Definition(std::string id, util::HookType type, std::optional<std::string_view> expression, std::optional<std::string_view> name, util::HookFactory factory, std::source_location sourceLocation)
-        : data{
-            .id = std::move(id),
-            .type = type,
-            .expression = expression,
-            .name = name,
-            .sourceLocation = sourceLocation,
-        }
+    HookRegistry::Definition::Definition(std::string id, util::HookType type, std::optional<std::string_view> expression, std::optional<std::string_view> name, util::HookFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation)
+        : data{ std::move(id), type, expression, name, sourceLocation }
         , tagExpression{ cucumber::tag_expressions::Parse(expression.value_or("")) }
         , factory{ factory }
     {}
@@ -64,24 +57,33 @@ namespace cucumber_cpp::library::support
 
     std::vector<std::string> HookRegistry::FindIds(util::HookType hookType, const std::set<std::string, std::less<>>& tags) const
     {
-        auto ids = registry | std::views::filter(TypeFilter(hookType)) | std::views::filter(Matches(tags)) | std::views::keys;
-        return { ids.begin(), ids.end() };
+        const auto hasType = TypeFilter(hookType);
+        const auto matchesTags = Matches(tags);
+
+        std::vector<std::string> ids;
+        for (const auto& keyValue : registry)
+        {
+            if (hasType(keyValue) && matchesTags(keyValue))
+            {
+                ids.push_back(keyValue.first);
+            }
+        }
+
+        return ids;
     }
 
     [[nodiscard]] std::vector<util::HookData> HookRegistry::HooksByType(util::HookType hookType) const
     {
-        auto filtered = registry |
-                        std::views::values |
-                        std::views::filter([hookType](const Definition& definition)
-                            {
-                                return definition.data.type == hookType;
-                            }) |
-                        std::views::transform([](const Definition& definition)
-                            {
-                                return definition.data;
-                            });
+        std::vector<util::HookData> hooks;
+        for (const auto& [id, definition] : registry)
+        {
+            if (definition.data.type == hookType)
+            {
+                hooks.push_back(definition.data);
+            }
+        }
 
-        return { filtered.begin(), filtered.end() };
+        return hooks;
     }
 
     std::size_t HookRegistry::Size() const
@@ -99,7 +101,7 @@ namespace cucumber_cpp::library::support
         return registry.at(id);
     }
 
-    void HookRegistry::Register(const std::string& id, util::HookType type, std::optional<std::string_view> expression, std::optional<std::string_view> name, util::HookFactory factory, std::source_location sourceLocation)
+    void HookRegistry::Register(const std::string& id, util::HookType type, std::optional<std::string_view> expression, std::optional<std::string_view> name, util::HookFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation)
     {
         registry.try_emplace(id, id, type, expression, name, factory, sourceLocation);
     }

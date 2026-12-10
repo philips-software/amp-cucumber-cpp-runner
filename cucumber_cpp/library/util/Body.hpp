@@ -2,12 +2,12 @@
 #define UTIL_BODY_HPP
 
 #include "cucumber/cucumber-expressions/ParameterRegistry.hpp"
+#include "cucumber/cucumber-expressions/SourceLocation.hpp"
 #include "cucumber_cpp/library/util/TestStepResult.hpp"
 #include "gtest/gtest.h"
 #include <exception>
 #include <functional>
 #include <memory>
-#include <source_location>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -24,26 +24,26 @@ namespace cucumber_cpp::library::util
 
     struct StepSkipped : std::exception
     {
-        StepSkipped(std::string message, std::source_location sourceLocation)
+        StepSkipped(std::string message, cucumber::cucumber_expressions::SourceLocation sourceLocation)
             : message{ std::move(message) }
             , sourceLocation{ sourceLocation }
         {
         }
 
         std::string message;
-        std::source_location sourceLocation;
+        cucumber::cucumber_expressions::SourceLocation sourceLocation;
     };
 
     struct StepPending : std::exception
     {
-        StepPending(std::string message, std::source_location sourceLocation)
+        StepPending(std::string message, cucumber::cucumber_expressions::SourceLocation sourceLocation)
             : message{ std::move(message) }
             , sourceLocation{ sourceLocation }
         {
         }
 
         std::string message;
-        std::source_location sourceLocation;
+        cucumber::cucumber_expressions::SourceLocation sourceLocation;
     };
 
     struct Argument

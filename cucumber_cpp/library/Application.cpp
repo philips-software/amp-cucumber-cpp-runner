@@ -28,9 +28,9 @@
 #include <fstream>
 #include <functional>
 #include <iostream>
+#include <iterator>
 #include <map>
 #include <memory>
-#include <ranges>
 #include <set>
 #include <string>
 #include <utility>
@@ -93,11 +93,25 @@ namespace cucumber_cpp::library
         void CollectFilesFromDirectory(std::set<std::filesystem::path, std::less<>>& foundFiles, const std::filesystem::path& folder, const Application::Options& options)
         {
             if (options.recursive)
-                for (const auto& entry : std::filesystem::recursive_directory_iterator{ folder } | std::views::filter(IsFeatureFile))
-                    foundFiles.emplace(entry.path());
+            {
+                for (const auto& entry : std::filesystem::recursive_directory_iterator{ folder })
+                {
+                    if (IsFeatureFile(entry))
+                    {
+                        foundFiles.emplace(entry.path());
+                    }
+                }
+            }
             else
-                for (const auto& entry : std::filesystem::directory_iterator{ folder } | std::views::filter(IsFeatureFile))
-                    foundFiles.emplace(entry.path());
+            {
+                for (const auto& entry : std::filesystem::directory_iterator{ folder })
+                {
+                    if (IsFeatureFile(entry))
+                    {
+                        foundFiles.emplace(entry.path());
+                    }
+                }
+            }
         }
 
         std::set<std::filesystem::path, std::less<>> GetFeatureFiles(const Application::Options& options)
@@ -115,12 +129,12 @@ namespace cucumber_cpp::library
 
         support::RunOptions::Sources MakeSources(const Application::Options& options)
         {
-            return {
-                .paths = GetFeatureFiles(options),
-                .tagExpression = cucumber::tag_expressions::Parse(fmt::to_string(fmt::join(options.tags, " "))),
-                .nameRegexes = options.nameRegexes,
-                .ordering = options.ordering,
-            };
+            support::RunOptions::Sources sources{};
+            sources.paths = GetFeatureFiles(options);
+            sources.tagExpression = cucumber::tag_expressions::Parse(fmt::to_string(fmt::join(options.tags, " ")));
+            sources.nameRegexes = options.nameRegexes;
+            sources.ordering = options.ordering;
+            return sources;
         }
     }
 
@@ -143,19 +157,28 @@ namespace cucumber_cpp::library
     {
         const auto formattersSet = formatters.GetAvailableFormatterNames();
 
-        const auto formatterDescription = fmt::format("{{{}}}", fmt::join(formattersSet | std::views::transform([](const auto& pair)
-                                                                                              {
-                                                                                                  if (pair.second)
-                                                                                                      return fmt::format("{}<<:output>>", pair.first);
-                                                                                                  else
-                                                                                                      return pair.first;
-                                                                                              }),
-                                                                    ","));
+        std::vector<std::string> formatterNames;
+        std::transform(formattersSet.begin(), formattersSet.end(), std::back_inserter(formatterNames), [](const auto& pair)
+            {
+                if (pair.second)
+                {
+                    return fmt::format("{}<<:output>>", pair.first);
+                }
+                else
+                {
+                    return pair.first;
+                }
+            });
+
+        const auto formatterDescription = fmt::format("{{{}}}", fmt::join(formatterNames, ","));
 
         CLI::Validator formatValidator{ [&formattersSet](const std::string& str) -> std::string
             {
                 const api::FormatterOption option{ str };
-                const auto iter = std::ranges::find(formattersSet, option.name, &std::pair<std::string, bool>::first);
+                const auto iter = std::find_if(formattersSet.begin(), formattersSet.end(), [&option](const std::pair<std::string, bool>& formatter)
+                    {
+                        return formatter.first == option.name;
+                    });
 
                 if (iter == formattersSet.end())
                     return fmt::format("'{}' is not a valid formatter", option.name);
@@ -275,20 +298,17 @@ namespace cucumber_cpp::library
 
     int Application::RunFeatures()
     {
-        const auto runOptions = support::RunOptions{
-            .sources = MakeSources(options),
-            .runtime = {
-                .dryRun = options.dryRun,
-                .failFast = options.failFast,
-                .failGlobalHookFast = options.failGlobalHookFast,
-                .retry = options.retry,
-                .strict = options.strict,
-                .retryTagExpression = cucumber::tag_expressions::Parse(fmt::to_string(fmt::join(options.retryTagFilter, " "))),
-                .featureHooks = options.featureHooks,
-                .repeat = options.repeat,
-                .repeatTagExpression = cucumber::tag_expressions::Parse(fmt::to_string(fmt::join(options.repeatTagFilter, " "))),
-            },
-        };
+        support::RunOptions runOptions{};
+        runOptions.sources = MakeSources(options);
+        runOptions.runtime.dryRun = options.dryRun;
+        runOptions.runtime.failFast = options.failFast;
+        runOptions.runtime.failGlobalHookFast = options.failGlobalHookFast;
+        runOptions.runtime.retry = options.retry;
+        runOptions.runtime.strict = options.strict;
+        runOptions.runtime.retryTagExpression = cucumber::tag_expressions::Parse(fmt::to_string(fmt::join(options.retryTagFilter, " ")));
+        runOptions.runtime.featureHooks = options.featureHooks;
+        runOptions.runtime.repeat = options.repeat;
+        runOptions.runtime.repeatTagExpression = cucumber::tag_expressions::Parse(fmt::to_string(fmt::join(options.repeatTagFilter, " ")));
 
         const auto runPassed = api::RunCucumber(runOptions, parameterRegistry, *programContext, broadcaster, formatters, options.format, options.formatOptions);
         return runPassed ? EXIT_SUCCESS : EXIT_FAILURE;

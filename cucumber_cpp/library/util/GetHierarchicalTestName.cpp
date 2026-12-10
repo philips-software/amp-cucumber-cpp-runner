@@ -13,10 +13,10 @@ namespace cucumber_cpp::library::util
     {
         std::string SanitizeName(std::string name)
         {
-            std::ranges::replace(name, '\n', ' ');
-            std::ranges::replace(name, '\r', ' ');
-            std::ranges::replace(name, '\t', ' ');
-            std::ranges::replace(name, ';', ',');
+            std::replace(name.begin(), name.end(), '\n', ' ');
+            std::replace(name.begin(), name.end(), '\r', ' ');
+            std::replace(name.begin(), name.end(), '\t', ' ');
+            std::replace(name.begin(), name.end(), ';', ',');
             return Trim(name);
         }
     }

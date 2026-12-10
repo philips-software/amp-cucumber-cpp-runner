@@ -58,7 +58,7 @@ namespace compatibility
                 {
                     auto uri = value.get<std::string>();
 
-                    const auto& kitDir = uri.ends_with(".feature") ? featureDir : sourceDir;
+                    const auto& kitDir = std::filesystem::path{ uri }.extension() == ".feature" ? featureDir : sourceDir;
                     uri = std::regex_replace(uri, std::regex(R"(^samples\/[^\/]+)"), kitDir);
                     uri = std::regex_replace(uri, std::regex(R"(\.ts$)"), ".cpp");
 

@@ -20,7 +20,9 @@ namespace cucumber_cpp::library::util
             tableRow.cells.reserve(pickleTableRow.cells.size());
 
             for (const auto& cell : pickleTableRow.cells)
-                tableRow.cells.emplace_back(cell.value);
+            {
+                tableRow.cells.push_back(TableCell{ cell.value });
+            }
         }
 
         return table;

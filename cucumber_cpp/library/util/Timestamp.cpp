@@ -57,10 +57,10 @@ namespace cucumber_cpp::library::util
         const auto nowMillis = TimestampGenerator::Instance().Now().count();
         const auto seconds = nowMillis / millisecondsPerSecond;
         const auto nanos = (nowMillis % millisecondsPerSecond) * nanosecondsPerMillisecond;
-        return cucumber::messages::Timestamp{
-            .seconds = seconds,
-            .nanos = nanos,
-        };
+        cucumber::messages::Timestamp timestamp{};
+        timestamp.seconds = seconds;
+        timestamp.nanos = nanos;
+        return timestamp;
     }
 
     cucumber::messages::Duration operator-(const cucumber::messages::Timestamp& lhs, const cucumber::messages::Timestamp& rhs) // NOSONAR: cannot be a hidden friend of the generated messages::Timestamp type

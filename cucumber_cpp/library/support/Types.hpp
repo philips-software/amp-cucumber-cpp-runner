@@ -11,7 +11,7 @@
 #include <memory>
 #include <optional>
 #include <set>
-#include <span>
+#include <vector>
 
 namespace cucumber_cpp::library::support
 {
@@ -48,7 +48,7 @@ namespace cucumber_cpp::library::support
         struct RunEnvironment
         {
             std::optional<std::filesystem::path> cwd;
-            std::optional<std::span<const char*>> env;
+            std::optional<std::vector<const char*>> env;
         } runEnvironment;
     };
 

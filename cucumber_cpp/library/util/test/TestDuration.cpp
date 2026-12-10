@@ -14,12 +14,12 @@ namespace cucumber_cpp::library::util
         EXPECT_THAT(DurationToMilliseconds(duration).count(), Eq(1500));
         EXPECT_THAT(DurationToNanoSeconds(duration).count(), Eq(1'500'000'000));
 
-        cucumber::messages::Duration accumulator{ .seconds = 1, .nanos = 800'000'000 };
-        accumulator += cucumber::messages::Duration{ .seconds = 0, .nanos = 300'000'000 };
+        cucumber::messages::Duration accumulator{ 1, 800'000'000 };
+        accumulator += cucumber::messages::Duration{ 0, 300'000'000 };
         EXPECT_THAT(accumulator.seconds, Eq(2U));
         EXPECT_THAT(accumulator.nanos, Eq(100'000'000U));
 
-        const auto sum = cucumber::messages::Duration{ .seconds = 1, .nanos = 0 } + cucumber::messages::Duration{ .seconds = 2, .nanos = 0 };
+        const auto sum = cucumber::messages::Duration{ 1, 0 } + cucumber::messages::Duration{ 2, 0 };
         EXPECT_THAT(sum.seconds, Eq(3U));
     }
 }

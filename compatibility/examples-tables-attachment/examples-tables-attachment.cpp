@@ -3,12 +3,11 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
-#include <source_location>
 #include <string>
 
 namespace
 {
-    const std::filesystem::path compatibilityPath = std::filesystem::path{ std::source_location::current().file_name() }.parent_path();
+    const std::filesystem::path compatibilityPath = std::filesystem::path{ __FILE__ }.parent_path();
 }
 
 WHEN(R"(a JPEG image is attached)")

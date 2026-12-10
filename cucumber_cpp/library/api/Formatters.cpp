@@ -7,14 +7,15 @@
 #include "cucumber_cpp/library/util/Broadcaster.hpp"
 #include "nlohmann/json.hpp"
 #include "nlohmann/json_fwd.hpp"
+#include <algorithm>
 #include <filesystem>
 #include <fstream>
 #include <functional>
 #include <iostream>
+#include <iterator>
 #include <list>
 #include <memory>
 #include <ostream>
-#include <ranges>
 #include <set>
 #include <string>
 #include <string_view>
@@ -67,11 +68,12 @@ namespace cucumber_cpp::library::api
 
     std::set<std::pair<std::string, bool>> Formatters::GetAvailableFormatterNames() const
     {
-        auto view = availableFormatters | std::views::transform([](const auto& pair) -> std::pair<std::string, bool>
-                                              {
-                                                  return { pair.first, pair.second.hasOutput };
-                                              });
-        return { view.begin(), view.end() };
+        std::set<std::pair<std::string, bool>> names;
+        std::transform(availableFormatters.begin(), availableFormatters.end(), std::inserter(names, names.end()), [](const auto& pair) -> std::pair<std::string, bool>
+            {
+                return { pair.first, pair.second.hasOutput };
+            });
+        return names;
     }
 
     std::list<std::unique_ptr<util::Listener>> Formatters::EnableFormatters(const std::set<std::string, std::less<>>& format, const nlohmann::json& formatOptions, support::SupportCodeLibrary& supportCodeLibrary, util::Broadcaster& broadcaster, std::ostream& output)
@@ -87,8 +89,10 @@ namespace cucumber_cpp::library::api
             else
             {
                 const auto absolutePath = std::filesystem::absolute(std::filesystem::path{ option.output }).string();
-                if (!customOutputFiles.contains(absolutePath))
+                if (customOutputFiles.count(absolutePath) == 0)
+                {
                     customOutputFiles.try_emplace(absolutePath, std::make_unique<std::ofstream>(absolutePath));
+                }
 
                 activeFormatters.emplace_back(availableFormatters.at(option.name).factory(supportCodeLibrary, broadcaster, formatOptions, *customOutputFiles.at(absolutePath)));
             }

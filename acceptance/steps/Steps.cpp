@@ -263,7 +263,10 @@ namespace
         for (const auto& start : query.FindAllTestCaseStarted())
             collectAttempt(&start);
 
-        std::ranges::sort(attempts, {}, &cucumber::messages::TestCaseStarted::attempt);
+        std::sort(attempts.begin(), attempts.end(), [](const cucumber::messages::TestCaseStarted* lhs, const cucumber::messages::TestCaseStarted* rhs)
+            {
+                return lhs->attempt < rhs->attempt;
+            });
         return attempts;
     }
 }

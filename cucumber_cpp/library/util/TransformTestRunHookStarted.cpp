@@ -8,7 +8,7 @@ namespace cucumber_cpp::library::util
     TestRunHookStarted TransformTestRunHookStarted(const cucumber::messages::TestRunHookStarted& testRunHookStarted)
     {
         return {
-            .testRunStartedId = testRunHookStarted.id,
+            testRunHookStarted.id,
         };
     }
 }

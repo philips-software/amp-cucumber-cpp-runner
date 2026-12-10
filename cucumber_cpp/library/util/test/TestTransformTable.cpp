@@ -21,8 +21,8 @@ namespace cucumber_cpp::library::util
     {
         Table table;
         auto& row = table.rows.emplace_back();
-        row.cells.push_back(TableCell{ .value = "a" });
-        row.cells.push_back(TableCell{ .value = "b" });
+        row.cells.push_back(TableCell{ "a" });
+        row.cells.push_back(TableCell{ "b" });
 
         const std::optional<cucumber::messages::PickleTable> pickle = TransformTable(std::optional<Table>{ table });
 

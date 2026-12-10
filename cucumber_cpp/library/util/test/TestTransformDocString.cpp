@@ -33,7 +33,7 @@ namespace cucumber_cpp::library::util
 
         const std::optional<std::string> mediaType{ "text/plain" };
         const std::string content{ "hello" };
-        const std::optional<DocString> docOpt{ DocString{ .mediaType = mediaType, .content = content } };
+        const std::optional<DocString> docOpt{ DocString{ mediaType, content } };
 
         const auto back = TransformDocString(docOpt);
 

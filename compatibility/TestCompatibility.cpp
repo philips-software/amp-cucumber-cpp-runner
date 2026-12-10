@@ -46,26 +46,29 @@ namespace compatibility
                         extraArgs.push_back(arg);
                 }
 
-                kits.push_back(KitInfo{
-                    .name = name,
-                    .sourceDir = kitSourceDir,
-                    .featureDir = entry.path(),
-                    .buildDir = buildDir / "compatibility" / name,
-                    .ndjsonFile = ndjsonFile,
-                    .pluginPath = pluginPath,
-                    .extraArgs = std::move(extraArgs),
-                    .hasPlugin = std::filesystem::exists(kitSourceDir / (name + ".cpp")),
-                });
+                KitInfo kit{};
+                kit.name = name;
+                kit.sourceDir = kitSourceDir;
+                kit.featureDir = entry.path();
+                kit.buildDir = buildDir / "compatibility" / name;
+                kit.ndjsonFile = ndjsonFile;
+                kit.pluginPath = pluginPath;
+                kit.extraArgs = std::move(extraArgs);
+                kit.hasPlugin = std::filesystem::exists(kitSourceDir / (name + ".cpp"));
+                kits.push_back(std::move(kit));
             }
 
-            std::ranges::sort(kits, {}, &KitInfo::name);
+            std::sort(kits.begin(), kits.end(), [](const KitInfo& lhs, const KitInfo& rhs)
+                {
+                    return lhs.name < rhs.name;
+                });
             return kits;
         }
 
         std::string KitInfoToName(const testing::TestParamInfo<KitInfo>& info)
         {
             auto name = info.param.name;
-            std::ranges::replace(name, '-', '_');
+            std::replace(name.begin(), name.end(), '-', '_');
             return name;
         }
 

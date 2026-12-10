@@ -25,7 +25,10 @@ namespace
         int major{};
         int minor{};
 
-        bool operator==(const TestVersion&) const = default;
+        friend bool operator==(const TestVersion& lhs, const TestVersion& rhs)
+        {
+            return lhs.major == rhs.major && lhs.minor == rhs.minor;
+        }
     };
 
     constexpr int entries = 7;
@@ -51,7 +54,7 @@ namespace cucumber_cpp::library
         std::optional<cucumber::cucumber_expressions::CustomParameterEntry> FindParameter(const std::string& name)
         {
             const auto parameters = support::DefinitionRegistration::Instance().GetRegisteredParameters();
-            const auto iter = std::ranges::find_if(parameters, [&name](const auto& entry)
+            const auto iter = std::find_if(parameters.begin(), parameters.end(), [&name](const auto& entry)
                 {
                     return entry.params.name == name;
                 });

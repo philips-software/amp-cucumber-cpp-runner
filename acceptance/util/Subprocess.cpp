@@ -153,7 +153,7 @@ namespace acceptance::util
             if (pipe(fds) != 0)
                 ThrowRuntimeError("Failed to create pipe: " + std::system_category().message(errno));
 
-            return Pipe{ .readFd = fds[0], .writeFd = fds[1] };
+            return Pipe{ fds[0], fds[1] };
         }
 
         void SetNonBlockingOrThrow(int fd)
