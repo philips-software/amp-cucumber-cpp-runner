@@ -62,8 +62,12 @@ namespace cucumber_cpp::library::support
 
         std::vector<std::string> ids;
         for (const auto& keyValue : registry)
+        {
             if (hasType(keyValue) && matchesTags(keyValue))
+            {
                 ids.push_back(keyValue.first);
+            }
+        }
 
         return ids;
     }
@@ -72,8 +76,12 @@ namespace cucumber_cpp::library::support
     {
         std::vector<util::HookData> hooks;
         for (const auto& [id, definition] : registry)
+        {
             if (definition.data.type == hookType)
+            {
                 hooks.push_back(definition.data);
+            }
+        }
 
         return hooks;
     }

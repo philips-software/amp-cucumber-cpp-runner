@@ -154,7 +154,9 @@ namespace cucumber_cpp::library::formatter
         void FinalizeMappingWithMeanDurations(std::map<std::string, Usage, std::less<>>& mapping)
         {
             for (auto& [stepDefinitionId, usage] : mapping)
+            {
                 usage.meanDuration = CalculateMeanDuration(usage.matches);
+            }
         }
 
         std::map<std::string, Usage, std::less<>> BuildMapping(const cucumber::query::Query& query)
@@ -171,8 +173,12 @@ namespace cucumber_cpp::library::formatter
 
             std::list<Usage> usageList;
             for (const auto& [stepDefinitionId, usage] : mapping)
+            {
                 if (!unusedOnly || usage.matches.empty())
+                {
                     usageList.push_back(usage);
+                }
+            }
 
             usageList.sort([](const Usage& lhs, const Usage& rhs)
                 {

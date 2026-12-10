@@ -202,7 +202,9 @@ namespace cucumber_cpp::library::api
         std::list<support::PickleSource> OrderPickles(const support::RunOptions::Sources& sources, std::list<support::PickleSource> pickles)
         {
             if (sources.ordering != support::RunOptions::Ordering::defined)
+            {
                 pickles.reverse();
+            }
 
             return pickles;
         }

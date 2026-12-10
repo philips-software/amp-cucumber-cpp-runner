@@ -81,8 +81,12 @@ namespace cucumber_cpp::library::support
         auto forEachStep = [&func](auto& reg)
         {
             for (const auto& [key, entry] : reg)
+            {
                 if (std::holds_alternative<StepStringRegistration::Entry>(entry))
+                {
                     func(std::get<StepStringRegistration::Entry>(entry));
+                }
+            }
         };
 
         forEachStep(staticRegistry);
@@ -98,7 +102,9 @@ namespace cucumber_cpp::library::support
         auto forEachEntry = [&func](const auto& reg)
         {
             for (const auto& [key, entry] : reg)
+            {
                 func(entry);
+            }
         };
 
         forEachEntry(staticRegistry);

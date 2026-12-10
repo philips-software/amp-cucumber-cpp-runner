@@ -95,14 +95,22 @@ namespace cucumber_cpp::library
             if (options.recursive)
             {
                 for (const auto& entry : std::filesystem::recursive_directory_iterator{ folder })
+                {
                     if (IsFeatureFile(entry))
+                    {
                         foundFiles.emplace(entry.path());
+                    }
+                }
             }
             else
             {
                 for (const auto& entry : std::filesystem::directory_iterator{ folder })
+                {
                     if (IsFeatureFile(entry))
+                    {
                         foundFiles.emplace(entry.path());
+                    }
+                }
             }
         }
 
@@ -153,9 +161,13 @@ namespace cucumber_cpp::library
         std::transform(formattersSet.begin(), formattersSet.end(), std::back_inserter(formatterNames), [](const auto& pair)
             {
                 if (pair.second)
+                {
                     return fmt::format("{}<<:output>>", pair.first);
+                }
                 else
+                {
                     return pair.first;
+                }
             });
 
         const auto formatterDescription = fmt::format("{{{}}}", fmt::join(formatterNames, ","));

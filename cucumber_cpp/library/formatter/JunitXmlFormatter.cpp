@@ -97,12 +97,14 @@ namespace cucumber_cpp::library::formatter
 
             std::vector<std::string> output;
             for (const cucumber::query::TestStepFinishedAndTestStep& pair : testStepFinishedAndTestStep)
+            {
                 if (pair.testStep->pickleStepId.has_value())
                 {
                     const auto* pickleStep = query.FindPickleStepBy(*pair.testStep);
                     const auto* gherkinStep = query.FindStepBy(*pickleStep);
                     output.push_back(FormatStep(*gherkinStep, *pickleStep, pair.testStepFinished->testStepResult.status));
                 }
+            }
 
             return fmt::format("\n{}\n", fmt::join(output, "\n"));
         }

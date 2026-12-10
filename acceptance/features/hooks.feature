@@ -103,14 +103,18 @@ Feature: Test scenario and step hook bindings
                 {
                 const auto& scenarioInfo = ScenarioInfo();
                 if (scenarioInfo.tags.count("@store_scenario_info") != 0)
+                {
                 context.InsertAt("ScenarioInfoHook", scenarioInfo);
+                }
                 }
 
                 HOOK_BEFORE_STEP("@expose_scenario_info")
                 {
                 const auto& scenarioInfo = ScenarioInfo();
                 if (scenarioInfo.tags.count("@store_scenario_info") != 0)
+                {
                 context.InsertAt("StepHookInfo", scenarioInfo);
+                }
                 }
 
                 THEN("the {string} has the name {string} or {string}", (const std::string& hookType, const std::string& expectedName1, const std::string& expectedName2))

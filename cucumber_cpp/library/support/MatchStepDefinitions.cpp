@@ -16,7 +16,9 @@ namespace cucumber_cpp::library::support
         {
             const auto match = std::visit(cucumber::cucumber_expressions::MatchVisitor{ text }, definition.regex);
             if (!match.has_value())
+            {
                 continue;
+            }
 
             testStep.stepDefinitionIds.value().push_back(definition.id);
             auto& argumentList = testStep.stepMatchArgumentsLists.value().emplace_back();

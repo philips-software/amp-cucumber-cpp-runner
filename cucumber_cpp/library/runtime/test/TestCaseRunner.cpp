@@ -78,11 +78,17 @@ namespace cucumber_cpp::library::runtime
 
             const auto status = outcomes.statuses.at(outcomes.executed++);
             if (status == Status::FAILED)
+            {
                 throw std::runtime_error{ "controlled failure" };
+            }
             if (status == Status::PENDING)
+            {
                 throw util::StepPending{ "controlled pending", cucumber::cucumber_expressions::SourceLocation::current() };
+            }
             if (status == Status::SKIPPED)
+            {
                 throw util::StepSkipped{ "controlled skip", cucumber::cucumber_expressions::SourceLocation::current() };
+            }
         }
 
         HOOK_AFTER_SCENARIO()
@@ -105,9 +111,13 @@ namespace cucumber_cpp::library::runtime
                 support::DefinitionRegistration::Instance().LoadIds(idGenerator);
                 hookRegistry.LoadHooks();
                 for (const auto& id : hookRegistry.FindIds(util::HookType::before))
+                {
                     testCase.testSteps.push_back(MakeHookTestStep(id, idGenerator->NextId()));
+                }
                 for (const auto& id : hookRegistry.FindIds(util::HookType::after))
+                {
                     testCase.testSteps.push_back(MakeHookTestStep(id, idGenerator->NextId()));
+                }
                 stepRegistry.LoadSteps();
             }
 

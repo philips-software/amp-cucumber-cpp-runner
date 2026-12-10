@@ -63,21 +63,27 @@ namespace cucumber_cpp::library::formatter::helper
             fmt::text_style All(cucumber::messages::TestStepResultStatus status, fmt::text_style defaultStyle = {}) const
             {
                 if (all && all->count(status) != 0)
+                {
                     return all->at(status);
+                }
                 return defaultStyle;
             }
 
             std::string Icon(cucumber::messages::TestStepResultStatus status, std::string defaultIcon = {}) const
             {
                 if (icon && icon->count(status) != 0)
+                {
                     return icon->at(status);
+                }
                 return defaultIcon;
             }
 
             std::string Progress(cucumber::messages::TestStepResultStatus status, std::string defaultProgress = {}) const
             {
                 if (progress && progress->count(status) != 0)
+                {
                     return progress->at(status);
+                }
                 return defaultProgress;
             }
         } status{};

@@ -90,7 +90,9 @@ namespace cucumber_cpp::library::api
             {
                 const auto absolutePath = std::filesystem::absolute(std::filesystem::path{ option.output }).string();
                 if (customOutputFiles.count(absolutePath) == 0)
+                {
                     customOutputFiles.try_emplace(absolutePath, std::make_unique<std::ofstream>(absolutePath));
+                }
 
                 activeFormatters.emplace_back(availableFormatters.at(option.name).factory(supportCodeLibrary, broadcaster, formatOptions, *customOutputFiles.at(absolutePath)));
             }

@@ -20,7 +20,9 @@ namespace cucumber_cpp::library::api
             auto uniqueName = testName;
             std::size_t counter = 1;
             while (seenNames.count(uniqueName) != 0)
+            {
                 uniqueName = fmt::format("{}.#{}", testName, ++counter);
+            }
 
             seenNames.insert(uniqueName);
             return uniqueName;

@@ -39,7 +39,9 @@ namespace cucumber_cpp::library::support
             return;
 
         if (std::find(plugins.begin(), plugins.end(), &plugin) != plugins.end())
+        {
             return;
+        }
 
         plugins.push_back(&plugin);
     }
