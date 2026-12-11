@@ -12,9 +12,41 @@
 #include <exception>
 #include <optional>
 #include <string>
+#include <utility>
 
 namespace cucumber_cpp::library::util
 {
+    // A skip or pending after a failure, e.g. from TearDown, must not hide that failure
+    inline void SetStatusUnlessFailed(TestStepResult& testStepResult, TestStepResultStatus status, const std::string& message)
+    {
+        if (testStepResult.status != TestStepResultStatus::FAILED)
+        {
+            testStepResult.status = status;
+            if (!message.empty())
+                testStepResult.message = message;
+        }
+        else if (!message.empty())
+        {
+            if (testStepResult.message)
+                testStepResult.message = fmt::format("{}\n{}", testStepResult.message.value(), message);
+            else
+                testStepResult.message = message;
+        }
+    }
+
+    inline void SetOrChainException(TestStepResult& testStepResult, TestException exception)
+    {
+        // Formatters show the exception message instead of the step message when both exist
+        auto& failure = testStepResult.exception ? testStepResult.exception->message : testStepResult.message;
+
+        if (testStepResult.status == TestStepResultStatus::FAILED && failure)
+            failure = fmt::format("{}\n\nDuring handling of the above exception, another exception occurred:\n\n{}: {}", failure.value(), exception.type, exception.message.value_or(""));
+        else
+            testStepResult.exception = std::move(exception);
+
+        testStepResult.status = TestStepResultStatus::FAILED;
+    }
+
     inline void HandleErrors(TestStepResult& testStepResult)
     {
         try
@@ -45,15 +77,11 @@ namespace cucumber_cpp::library::util
         }
         catch (const cucumber_cpp::library::util::StepSkipped& e)
         {
-            testStepResult.status = TestStepResultStatus::SKIPPED;
-            if (!e.message.empty())
-                testStepResult.message = e.message;
+            SetStatusUnlessFailed(testStepResult, TestStepResultStatus::SKIPPED, e.message);
         }
         catch (const StepPending& e)
         {
-            testStepResult.status = TestStepResultStatus::PENDING;
-            if (!e.message.empty())
-                testStepResult.message = e.message;
+            SetStatusUnlessFailed(testStepResult, TestStepResultStatus::PENDING, e.message);
         }
         catch ([[maybe_unused]] const FatalError& error)
         {
@@ -61,19 +89,11 @@ namespace cucumber_cpp::library::util
         }
         catch (const std::exception& e)
         {
-            testStepResult.status = TestStepResultStatus::FAILED;
-            testStepResult.exception = TestException{
-                cucumber::gherkin::detail::Demangle(typeid(e).name()).get(),
-                e.what(),
-            };
+            SetOrChainException(testStepResult, TestException{ cucumber::gherkin::detail::Demangle(typeid(e).name()).get(), e.what() });
         }
         catch (...)
         {
-            testStepResult.status = TestStepResultStatus::FAILED;
-            testStepResult.exception = TestException{
-                "unknown",
-                "unknown exception",
-            };
+            SetOrChainException(testStepResult, TestException{ "unknown", "unknown exception" });
         }
     }
 }
