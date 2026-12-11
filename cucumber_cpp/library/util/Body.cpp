@@ -1,6 +1,6 @@
 #include "cucumber_cpp/library/util/Body.hpp"
 #include "cucumber_cpp/library/util/Duration.hpp"
-#include "cucumber_cpp/library/util/ExecuteAndCatchExceptions.hpp"
+#include "cucumber_cpp/library/util/HandleErrors.hpp"
 #include "cucumber_cpp/library/util/TestStepResult.hpp"
 #include "cucumber_cpp/library/util/TestStepResultStatus.hpp"
 #include "fmt/format.h"
@@ -8,7 +8,6 @@
 #include "gtest/gtest.h"
 #include <cstddef>
 #include <filesystem>
-#include <functional>
 #include <memory>
 
 namespace cucumber_cpp::library::util

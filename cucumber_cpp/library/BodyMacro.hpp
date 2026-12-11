@@ -4,11 +4,12 @@
 #include "cucumber/cucumber-expressions/Argument.hpp"
 #include "cucumber/cucumber-expressions/ParameterRegistry.hpp"
 #include "cucumber_cpp/library/util/Body.hpp"
-#include "cucumber_cpp/library/util/ExecuteAndCatchExceptions.hpp"
+#include "cucumber_cpp/library/util/HandleErrors.hpp"
 #include "cucumber_cpp/library/util/TestStepResult.hpp"
 #include "cucumber_cpp/library/util/TestStepResultStatus.hpp"
 #include "gtest/gtest.h"
 #include <cstddef>
+#include <functional>
 #include <string>
 #include <type_traits>
 #include <utility>
