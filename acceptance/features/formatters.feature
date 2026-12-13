@@ -110,5 +110,11 @@ Feature: Junit report
         And the output contains "Given a passing step........................................................passed"
         And the output contains "Given a failing step........................................................failed"
         And the output contains "Given a skipped step........................................................skipped"
-        And the output contains "<failure>"
-        And the output contains "<![CDATA[not applicable here]]>"
+        And the output contains:
+            """
+            <failure type="non-exception"
+            """
+        And the output contains:
+            """
+            <skipped message="not applicable here"><![CDATA[not applicable here]]></skipped>
+            """

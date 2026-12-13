@@ -36,10 +36,7 @@ namespace cucumber_cpp::library::util
 
             auto fileName = std::filesystem::relative(testPartResult.file_name(), std::filesystem::current_path()).string();
 
-            if (testStepResult.message)
-                testStepResult.message = fmt::format("{}\n{}:{}: Failure\n{}", testStepResult.message.value(), fileName, testPartResult.line_number(), testPartResult.message());
-            else
-                testStepResult.message = fmt::format("{}:{}: Failure\n{}", fileName, testPartResult.line_number(), testPartResult.message());
+            AppendError(testStepResult, nonExceptionErrorType, fmt::format("{}:{}: Failure\n{}", fileName, testPartResult.line_number(), testPartResult.message()));
         }
 
         if (testPartResult.fatally_failed())

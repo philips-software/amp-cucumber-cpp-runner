@@ -7,44 +7,59 @@
 #include "cucumber_cpp/library/util/TestStepResult.hpp"
 #include "cucumber_cpp/library/util/TestStepResultStatus.hpp"
 #include "fmt/format.h"
+#include <algorithm>
 #include <exception>
 #include <string>
-#include <utility>
+#include <string_view>
+#include <typeinfo>
 
 namespace cucumber_cpp::library::util
 {
     namespace
     {
-        // A skip or pending after a failure, e.g. from TearDown, must not hide that failure
-        void SetStatusUnlessFailed(TestStepResult& testStepResult, TestStepResultStatus status, const std::string& message)
+        std::string TypeName(const std::exception& e)
         {
-            if (testStepResult.status != TestStepResultStatus::FAILED)
+            return cucumber::gherkin::detail::Demangle(typeid(e).name()).get();
+        }
+
+        // A skip or pending after a failure, e.g. from TearDown, must not hide that failure
+        void SetStatusUnlessFailed(TestStepResult& testStepResult, TestStepResultStatus status, std::string_view type, std::string_view message)
+        {
+            testStepResult.status = std::max(testStepResult.status, status);
+
+            if (!message.empty())
             {
-                testStepResult.status = status;
-                if (!message.empty())
-                    testStepResult.message = message;
-            }
-            else if (!message.empty())
-            {
-                if (testStepResult.message)
-                    testStepResult.message = fmt::format("{}\n{}", testStepResult.message.value(), message);
-                else
-                    testStepResult.message = message;
+                AppendError(testStepResult, type, message);
             }
         }
 
-        void SetOrChainException(TestStepResult& testStepResult, TestException exception)
+        void AppendException(TestStepResult& testStepResult, std::string_view type, std::string_view message)
         {
-            // Formatters show the exception message instead of the step message when both exist
-            auto& failure = testStepResult.exception ? testStepResult.exception->message : testStepResult.message;
-
-            if (testStepResult.status == TestStepResultStatus::FAILED && failure)
-                failure = fmt::format("{}\n\nDuring handling of the above exception, another exception occurred:\n\n{}: {}", failure.value(), exception.type, exception.message.value_or(""));
+            if (testStepResult.exception)
+            {
+                AppendError(testStepResult, type, fmt::format("\nDuring handling of the above exception, another exception occurred:\n\n{}: {}", type, message));
+            }
             else
-                testStepResult.exception = std::move(exception);
+            {
+                AppendError(testStepResult, type, message);
+            }
 
             testStepResult.status = TestStepResultStatus::FAILED;
         }
+    }
+
+    void AppendError(TestStepResult& testStepResult, std::string_view type, std::string_view message)
+    {
+        if (testStepResult.exception)
+        {
+            testStepResult.exception->message = fmt::format("{}\n{}", testStepResult.exception->message.value_or(""), message);
+        }
+        else
+        {
+            testStepResult.exception = TestException{ std::string{ type }, std::string{ message } };
+        }
+
+        testStepResult.message = testStepResult.exception->message;
     }
 
     void HandleErrors(TestStepResult& testStepResult)
@@ -60,28 +75,26 @@ namespace cucumber_cpp::library::util
             if (e.status.status != cucumber::messages::TestStepResultStatus::PASSED)
             {
                 const auto offset = std::string(e.nesting, ' ');
+                const std::string_view type = e.status.exception ? e.status.exception->type : nonExceptionErrorType;
+                const auto nestedStep = fmt::format(R"({0} {1} nested step: "* {2}")", offset, cucumber::messages::to_string(e.status.status), e.text);
 
                 if (e.status.message.has_value())
-                    testStepResult.message = fmt::format(R"({0} {1} nested step: "* {2}")"
-                                                         "\n{0} {3}",
-                        offset,
-                        cucumber::messages::to_string(e.status.status),
-                        e.text,
-                        e.status.message.value());
+                {
+                    AppendError(testStepResult, type, fmt::format("{}\n{} {}", nestedStep, offset, e.status.message.value()));
+                }
                 else
-                    testStepResult.message = fmt::format(R"({0} {1} nested step: "* {2}")",
-                        offset,
-                        cucumber::messages::to_string(e.status.status),
-                        e.text);
+                {
+                    AppendError(testStepResult, type, nestedStep);
+                }
             }
         }
         catch (const cucumber_cpp::library::util::StepSkipped& e)
         {
-            SetStatusUnlessFailed(testStepResult, TestStepResultStatus::SKIPPED, e.message);
+            SetStatusUnlessFailed(testStepResult, TestStepResultStatus::SKIPPED, TypeName(e), e.message);
         }
         catch (const StepPending& e)
         {
-            SetStatusUnlessFailed(testStepResult, TestStepResultStatus::PENDING, e.message);
+            SetStatusUnlessFailed(testStepResult, TestStepResultStatus::PENDING, TypeName(e), e.message);
         }
         catch ([[maybe_unused]] const FatalError& error)
         {
@@ -89,11 +102,11 @@ namespace cucumber_cpp::library::util
         }
         catch (const std::exception& e)
         {
-            SetOrChainException(testStepResult, TestException{ cucumber::gherkin::detail::Demangle(typeid(e).name()).get(), e.what() });
+            AppendException(testStepResult, TypeName(e), e.what());
         }
         catch (...)
         {
-            SetOrChainException(testStepResult, TestException{ "unknown", "unknown exception" });
+            AppendException(testStepResult, "unknown", "unknown exception");
         }
     }
 }

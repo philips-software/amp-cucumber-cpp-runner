@@ -14,10 +14,12 @@
 #include <cstdint>
 #include <cucumber/messages/TestCaseFinished.hpp>
 #include <cucumber/messages/TestCaseStarted.hpp>
+#include <cucumber/messages/TestStepFinished.hpp>
 #include <cucumber/query/EnvelopeArchive.hpp>
 #include <filesystem>
 #include <fstream>
 #include <ios>
+#include <optional>
 #include <set>
 #include <sstream>
 #include <stdexcept>
@@ -464,5 +466,19 @@ THEN("the message file {string} contains {int} attempts for scenario {string}", 
         EXPECT_THAT(start.attempt, testing::Eq(attempt));
         EXPECT_THAT(start.testCaseId, testing::Eq(attempts.front()->testCaseId));
         EXPECT_THAT(finish->willBeRetried, testing::Eq(attempt + 1 < attempts.size()));
+    }
+}
+
+THEN("the message file {string} mirrors each step message in its exception", (const std::string& filename))
+{
+    const auto workspace = context.Get<std::filesystem::path>(scenarioWorkspace);
+    const auto query = LoadQueryFromMessageFile(workspace / ValidateRelativePath(filename), *context.Emplace<cucumber::query::EnvelopeArchive>());
+
+    for (const auto& testStepFinished : query.FindAllTestStepFinished())
+    {
+        const auto& result = testStepFinished.testStepResult;
+        const auto exceptionMessage = result.exception ? result.exception->message : std::nullopt;
+
+        EXPECT_THAT(result.message, testing::Eq(exceptionMessage));
     }
 }
