@@ -1,6 +1,6 @@
 #include "cucumber_cpp/library/util/Body.hpp"
 #include "cucumber_cpp/library/util/Duration.hpp"
-#include "cucumber_cpp/library/util/ExecuteAndCatchExceptions.hpp"
+#include "cucumber_cpp/library/util/HandleErrors.hpp"
 #include "cucumber_cpp/library/util/TestStepResult.hpp"
 #include "cucumber_cpp/library/util/TestStepResultStatus.hpp"
 #include "fmt/format.h"
@@ -8,7 +8,6 @@
 #include "gtest/gtest.h"
 #include <cstddef>
 #include <filesystem>
-#include <functional>
 #include <memory>
 
 namespace cucumber_cpp::library::util
@@ -37,10 +36,7 @@ namespace cucumber_cpp::library::util
 
             auto fileName = std::filesystem::relative(testPartResult.file_name(), std::filesystem::current_path()).string();
 
-            if (testStepResult.message)
-                testStepResult.message = fmt::format("{}\n{}:{}: Failure\n{}", testStepResult.message.value(), fileName, testPartResult.line_number(), testPartResult.message());
-            else
-                testStepResult.message = fmt::format("{}:{}: Failure\n{}", fileName, testPartResult.line_number(), testPartResult.message());
+            AppendError(testStepResult, nonExceptionErrorType, fmt::format("{}:{}: Failure\n{}", fileName, testPartResult.line_number(), testPartResult.message()));
         }
 
         if (testPartResult.fatally_failed())

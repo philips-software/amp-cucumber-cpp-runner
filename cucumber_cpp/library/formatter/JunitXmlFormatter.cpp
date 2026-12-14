@@ -76,7 +76,7 @@ namespace cucumber_cpp::library::formatter
                 testStepResultStatus->status == cucumber::messages::TestStepResultStatus::SKIPPED ? FailureKind::skipped : FailureKind::failure,
                 testStepResultStatus->exception ? std::make_optional(testStepResultStatus->exception->type) : std::nullopt,
                 testStepResultStatus->exception ? testStepResultStatus->exception->message : std::nullopt,
-                testStepResultStatus->exception ? testStepResultStatus->exception->stackTrace : testStepResultStatus->message,
+                testStepResultStatus->exception && testStepResultStatus->exception->stackTrace ? testStepResultStatus->exception->stackTrace : testStepResultStatus->message,
             };
         }
 

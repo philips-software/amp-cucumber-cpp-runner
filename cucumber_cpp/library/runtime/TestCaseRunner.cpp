@@ -243,7 +243,6 @@ namespace cucumber_cpp::library::runtime
         else if (count > 1 && !followsSkippedStep)
         {
             cucumber::messages::TestStepResult testStepResult{};
-            testStepResult.message = "Ambiguous step definitions";
             testStepResult.status = cucumber::messages::TestStepResultStatus::AMBIGUOUS;
             return testStepResult;
         }

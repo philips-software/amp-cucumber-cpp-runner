@@ -3,17 +3,32 @@
 
 #include "cucumber/cucumber-expressions/Argument.hpp"
 #include "cucumber/cucumber-expressions/ParameterRegistry.hpp"
-#include "cucumber_cpp/library/support/Body.hpp"
 #include "cucumber_cpp/library/util/Body.hpp"
+#include "cucumber_cpp/library/util/HandleErrors.hpp"
 #include "cucumber_cpp/library/util/TestStepResult.hpp"
+#include "cucumber_cpp/library/util/TestStepResultStatus.hpp"
 #include "gtest/gtest.h"
 #include <cstddef>
+#include <functional>
 #include <string>
 #include <type_traits>
 #include <utility>
 
 namespace cucumber_cpp::library::detail
 {
+    template<typename Obj, typename Func, typename... Args>
+    void HandleExceptions(util::TestStepResult& testStepResult, Obj& obj, Func func, Args&&... args)
+    {
+        try
+        {
+            std::invoke(func, obj, std::forward<Args>(args)...);
+        }
+        catch (...)
+        {
+            util::HandleErrors(testStepResult);
+        }
+    }
+
     template<class T>
     T TransformArg(const std::string& parameterName, const cucumber::cucumber_expressions::ConvertFunctionArg& parameterArgs)
     {
@@ -26,6 +41,7 @@ namespace cucumber_cpp::library::detail
     private:
         explicit BodyCrtp(util::TestStepResult& testStepResult)
             : util::Body{ testStepResult }
+            , testStepResult{ testStepResult }
         {
         }
 
@@ -34,12 +50,20 @@ namespace cucumber_cpp::library::detail
     public:
         void Execute(const util::ExecuteArgs& args) override
         {
-            cucumber_cpp::library::support::SetUpTearDownWrapper wrapper{ *static_cast<Base*>(this) };
+            HandleExceptions(testStepResult, *static_cast<Base*>(this), &Base::SetUp);
 
-            ExecuteImpl(&Base::ExecuteImpl, args);
+            if (testStepResult.status == util::TestStepResultStatus::PASSED)
+                HandleExceptions(testStepResult, *this, &BodyCrtp::ExecuteWithArgs, args);
+
+            HandleExceptions(testStepResult, *static_cast<Base*>(this), &Base::TearDown);
         }
 
     private:
+        void ExecuteWithArgs(const util::ExecuteArgs& args)
+        {
+            ExecuteImpl(&Base::ExecuteImpl, args);
+        }
+
         template<class... TArgs>
         void ExecuteImpl(void (Base::* /*unused*/)(TArgs...), const util::ExecuteArgs& args)
         {
@@ -51,6 +75,8 @@ namespace cucumber_cpp::library::detail
         {
             static_cast<Base*>(this)->ExecuteImpl(TransformArg<std::decay_t<TArgs>>(args[I].converterName, args[I].converterArgs)...);
         }
+
+        util::TestStepResult& testStepResult;
     };
 }
 

@@ -14,6 +14,8 @@ target_sources(cucumber_cpp.library.util PRIVATE
     GetHierarchicalTestName.hpp
     GetWorstTestStepResult.cpp
     GetWorstTestStepResult.hpp
+    HandleErrors.cpp
+    HandleErrors.hpp
     HookData.hpp
     HookFactory.hpp
     Immoveable.hpp
