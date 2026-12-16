@@ -1,5 +1,18 @@
 # Changelog
 
+## [4.6.0](https://github.com/philips-software/amp-cucumber-cpp-runner/compare/v4.5.0...v4.6.0) (2026-12-16)
+
+
+### Features
+
+* Lower the required C++ standard from C++20 to C++17 ([#442](https://github.com/philips-software/amp-cucumber-cpp-runner/issues/442)) ([28458ed](https://github.com/philips-software/amp-cucumber-cpp-runner/commit/28458ed30396d92a4ed9e3471a02fdc9cc7de8a3))
+
+
+### Bug Fixes
+
+* Cascading errors could overwrite previous reported errors ([#444](https://github.com/philips-software/amp-cucumber-cpp-runner/issues/444)) ([9d814c1](https://github.com/philips-software/amp-cucumber-cpp-runner/commit/9d814c16826b2dd34873b87c914e815b7643839d))
+* Std::terminate being called when throwing from a step fixture TearDown while handling a step failure ([#444](https://github.com/philips-software/amp-cucumber-cpp-runner/issues/444)) ([9d814c1](https://github.com/philips-software/amp-cucumber-cpp-runner/commit/9d814c16826b2dd34873b87c914e815b7643839d))
+
 ## [4.5.0](https://github.com/philips-software/amp-cucumber-cpp-runner/compare/v4.4.0...v4.5.0) (2026-12-01)
 
 
