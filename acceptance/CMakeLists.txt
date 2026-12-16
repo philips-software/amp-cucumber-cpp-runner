@@ -52,3 +52,5 @@ if (CCR_BUILD_TESTS)
         PROPERTIES LABELS acceptance
     )
 endif()
+
+add_subdirectory(features/data)

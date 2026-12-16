@@ -24,4 +24,5 @@ target_compile_definitions(acceptance.steps PRIVATE
     CCR_ACCEPTANCE_HOST_SUFFIX="$<TARGET_FILE_SUFFIX:acceptance.sandbox_host>"
     CCR_ACCEPTANCE_HOST_RUNTIME_DLLS="$<JOIN:$<TARGET_RUNTIME_DLLS:acceptance.sandbox_host>,|>"
     CCR_ACCEPTANCE_CLI="$<TARGET_FILE:cucumber_cpp.cli>"
+    CCR_ACCEPTANCE_FEATURES_DIR="${PROJECT_SOURCE_DIR}/acceptance/features"
 )
