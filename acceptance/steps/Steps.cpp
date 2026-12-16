@@ -325,6 +325,26 @@ GIVEN(R"(a library named {string} with:)", (const std::string& libraryName))
         << FormatProcessResult(buildResult);
 }
 
+GIVEN(R"(a library named {string} with source file {string})", (const std::string& libraryName, const std::string& sourceFile))
+{
+    const auto sourcePath = std::filesystem::path{ CCR_ACCEPTANCE_FEATURES_DIR } / ValidateRelativePath(sourceFile);
+
+    ASSERT_THAT(std::filesystem::is_regular_file(sourcePath), testing::IsTrue())
+        << "Expected source file at: " << sourcePath;
+
+    const auto workspace = context.Get<std::filesystem::path>(scenarioWorkspace);
+    const auto outputPath = LibraryPathFor(workspace, libraryName);
+
+    // The sandbox build script copies the source into the shared sandbox, so it can be used in place
+    const auto buildResult = BuildInSandbox(pluginSandbox, sourcePath, outputPath, workspace);
+
+    context.InsertAt<ProcessResult>(lastBuildResult, buildResult);
+
+    ASSERT_THAT(buildResult.exitCode, testing::Eq(0))
+        << "Sandbox build failed\n"
+        << FormatProcessResult(buildResult);
+}
+
 GIVEN(R"(an executable named {string} with:)", (const std::string& executableName))
 {
     if (!docString.has_value())

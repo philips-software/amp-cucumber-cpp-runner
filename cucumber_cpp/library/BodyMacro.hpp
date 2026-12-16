@@ -32,7 +32,7 @@ namespace cucumber_cpp::library::detail
     template<class T>
     T TransformArg(const std::string& parameterName, const cucumber::cucumber_expressions::ConvertFunctionArg& parameterArgs)
     {
-        return cucumber::cucumber_expressions::TransformArg(T{}, parameterName, parameterArgs);
+        return cucumber::cucumber_expressions::TransformArg<T>(parameterName, parameterArgs);
     }
 
     template<class Base>
