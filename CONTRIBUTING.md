@@ -14,10 +14,10 @@ amp-cucumber-cpp-runner is a young open source project and we love to receive co
 * As amp-cucumber-cpp-runner core-team we have spent considerate effort to make our components testable; please make sure that you have test coverage for your changes as well. Inspiration can be drawn from existing components.
 * One of the unique selling points of amp-cucumber-cpp-runner is not using any heap; don't use the heap in your changes. This excludes using most components from the standard template library, for which we provide heap-less alternatives.
 * Ensure cross-platform compatibility for your changes.
-* Adhere to the [Coding Standard C++ Embedded Projects]; when in doubt, look at the surrounding code that you are changing and stick to the local style.
+* Adhere to the [Coding Standard C++ Embedded Projects](https://philips-software.github.io/amp-embedded-infra-lib/); when in doubt, look at the surrounding code that you are changing and stick to the local style.
 * Create issues for any major changes and enhancements that you wish to make. Discuss things transparently and get core-team feedback.
 
-### Test are not optional
+### Tests are not optional
 
 We can't stress this enough. Any bugfix that doesn’t include a test proving the existence of the bug being fixed, may be suspect. Ditto for new features that can’t prove they actually work. We’ve found that test-first development really helps make features better architected and identifies potential edge cases earlier instead of later. Writing tests before the implementation is strongly encouraged.
 
