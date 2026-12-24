@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.6.1](https://github.com/philips-software/amp-cucumber-cpp-runner/compare/v4.6.0...v4.6.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* Cross compiled filenames being stripped ([#453](https://github.com/philips-software/amp-cucumber-cpp-runner/issues/453)) ([38827d0](https://github.com/philips-software/amp-cucumber-cpp-runner/commit/38827d01c879b1bd206a770438959cc3420b76d9))
+
 ## [4.6.0](https://github.com/philips-software/amp-cucumber-cpp-runner/compare/v4.5.0...v4.6.0) (2026-12-16)
 
 
