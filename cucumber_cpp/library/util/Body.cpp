@@ -9,9 +9,26 @@
 #include <cstddef>
 #include <filesystem>
 #include <memory>
+#include <string>
 
 namespace cucumber_cpp::library::util
 {
+    namespace
+    {
+        std::string RelativeFileName(const char* fileName)
+        {
+            if (fileName == nullptr)
+                return {};
+
+            // relative() is empty when no relative path exists, e.g. a Linux __FILE__ against a Windows working directory
+            auto relativeFileName = std::filesystem::relative(fileName, std::filesystem::current_path());
+            if (relativeFileName.empty())
+                return fileName;
+
+            return relativeFileName.string();
+        }
+    }
+
     struct CucumberResultReporter : public testing::ScopedFakeTestPartResultReporter
     {
         explicit CucumberResultReporter(util::TestStepResult& testStepResult);
@@ -34,9 +51,7 @@ namespace cucumber_cpp::library::util
         {
             testStepResult.status = util::TestStepResultStatus::FAILED;
 
-            auto fileName = std::filesystem::relative(testPartResult.file_name(), std::filesystem::current_path()).string();
-
-            AppendError(testStepResult, nonExceptionErrorType, fmt::format("{}:{}: Failure\n{}", fileName, testPartResult.line_number(), testPartResult.message()));
+            AppendError(testStepResult, nonExceptionErrorType, fmt::format("{}:{}: Failure\n{}", RelativeFileName(testPartResult.file_name()), testPartResult.line_number(), testPartResult.message()));
         }
 
         if (testPartResult.fatally_failed())
