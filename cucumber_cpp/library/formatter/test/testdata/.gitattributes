@@ -1,0 +1,4 @@
+# Inputs are parsed line by line and the expected output is compared
+# byte-for-byte, so git must not convert line endings on Windows.
+*.ndjson eol=lf
+*.xml eol=lf

@@ -8,5 +8,9 @@ target_link_libraries(cucumber_cpp.library.formatter.test PUBLIC
 )
 
 target_sources(cucumber_cpp.library.formatter.test PRIVATE
-    TestDummy.cpp
+    TestJunitXmlFormatter.cpp
+)
+
+target_compile_definitions(cucumber_cpp.library.formatter.test PRIVATE
+    TESTDATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/testdata"
 )

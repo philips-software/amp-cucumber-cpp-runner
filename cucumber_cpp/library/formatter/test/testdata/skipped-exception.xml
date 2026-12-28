@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<testsuite name="Cucumber" time="0.00499999989" tests="1" skipped="1" failures="0" errors="0" timestamp="1970-01-01T00:00:00Z">
+	<testcase classname="Skipping scenarios via exception" name="Skipping scenarios via exception - Skipping via an exception" time="0.00300000003">
+		<skipped message="skipping"><![CDATA[SkippedException: skipping
+samples/skipped-exception/skipped-exception.feature:7]]></skipped>
+		<system-out><![CDATA[
+Given I skip a step.........................................................skipped
+]]></system-out>
+	</testcase>
+</testsuite>

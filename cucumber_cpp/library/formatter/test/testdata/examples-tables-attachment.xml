@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<testsuite name="Cucumber" time="0.0109999999" tests="2" skipped="0" failures="0" errors="0" timestamp="1970-01-01T00:00:00Z">
+	<testcase classname="Examples Tables - With attachments" name="Examples Tables - With attachments - Attaching images in an examples table - #1.1" time="0.00400000019">
+		<system-out><![CDATA[
+When a JPEG image is attached...............................................passed
+]]></system-out>
+	</testcase>
+	<testcase classname="Examples Tables - With attachments" name="Examples Tables - With attachments - Attaching images in an examples table - #1.2" time="0.00400000019">
+		<system-out><![CDATA[
+When a PNG image is attached................................................passed
+]]></system-out>
+	</testcase>
+</testsuite>

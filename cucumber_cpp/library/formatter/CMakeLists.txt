@@ -27,9 +27,9 @@ target_link_libraries(cucumber_cpp.library.formatter PUBLIC
     cucumber::query
     cucumber_cpp.library.support
     cucumber_cpp.library.util
+    cucumber_cpp.library.xml
     fmt::fmt
     nlohmann_json::nlohmann_json
-    pugixml::pugixml
 )
 
 add_subdirectory(helper)

@@ -47,6 +47,7 @@ add_subdirectory(plugin)
 add_subdirectory(runtime)
 add_subdirectory(support)
 add_subdirectory(util)
+add_subdirectory(xml)
 
 if (CCR_BUILD_TESTS)
     add_subdirectory(test)

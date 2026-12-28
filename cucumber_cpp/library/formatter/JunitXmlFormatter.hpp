@@ -4,7 +4,7 @@
 #include "cucumber/messages/Envelope.hpp"
 #include "cucumber_cpp/library/formatter/Formatter.hpp"
 #include "nlohmann/json.hpp"
-#include "pugixml.hpp"
+#include "nlohmann/json_fwd.hpp"
 #include <optional>
 #include <string>
 
@@ -30,9 +30,6 @@ namespace cucumber_cpp::library::formatter
         void HandleTestRunFinished();
 
         Options options{ formatOptions.contains(name) ? formatOptions.at(name) : nlohmann::json::object() };
-
-        pugi::xml_document doc;
-        pugi::xml_node testSuiteNode{ doc.append_child("testsuite") };
     };
 }
 

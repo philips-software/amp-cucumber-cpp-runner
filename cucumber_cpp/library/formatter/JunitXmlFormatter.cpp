@@ -1,4 +1,3 @@
-
 #include "cucumber_cpp/library/formatter/JunitXmlFormatter.hpp"
 #include "cucumber/messages/Duration.hpp"
 #include "cucumber/messages/Envelope.hpp"
@@ -11,11 +10,11 @@
 #include "cucumber_cpp/library/util/Duration.hpp"
 #include "cucumber_cpp/library/util/Timestamp.hpp"
 #include "cucumber_cpp/library/util/Trim.hpp"
+#include "cucumber_cpp/library/xml/XmlElement.hpp"
 #include "fmt/format.h"
 #include "fmt/ranges.h"
 #include "nlohmann/json.hpp"
 #include "nlohmann/json_fwd.hpp"
-#include "pugixml.hpp"
 #include <algorithm>
 #include <cctype>
 #include <cstddef>
@@ -30,10 +29,10 @@ namespace cucumber_cpp::library::formatter
 {
     namespace
     {
-        enum class FailureKind
+        enum class FailureKind : std::uint8_t
         {
             failure,
-            skipped
+            skipped,
         };
 
         struct ReportFailure
@@ -68,7 +67,9 @@ namespace cucumber_cpp::library::formatter
         {
             const auto* result = query.FindMostSevereTestStepResultBy(testCaseStarted);
             if (result == nullptr || result->status == cucumber::messages::TestStepResultStatus::PASSED)
+            {
                 return std::nullopt;
+            }
 
             const auto* testStepResultStatus = result;
 
@@ -119,8 +120,13 @@ namespace cucumber_cpp::library::formatter
             for (const auto& testCaseStarted : allTestCaseStarted)
             {
                 const auto* pickle = query.FindPickleBy(testCaseStarted);
-                const auto lineageAndPickle = query.FindLineageBy(testCaseStarted).value();
-                const auto& lineage = *lineageAndPickle.lineage;
+                const auto lineageAndPickle = query.FindLineageBy(testCaseStarted);
+                if (!lineageAndPickle.has_value())
+                {
+                    throw std::bad_optional_access{};
+                }
+
+                const auto& lineage = *lineageAndPickle->lineage;
                 const auto durationOpt = query.FindTestCaseDurationBy(testCaseStarted);
 
                 testCases.push_back(ReportTestCase{
@@ -162,58 +168,68 @@ namespace cucumber_cpp::library::formatter
             return report;
         }
 
-        void AddTestSuiteAttributes(const ReportSuite& report, const std::string& suiteName, pugi::xml_node& testSuiteNode)
+        void AddTestSuiteAttributes(const ReportSuite& report, const std::string& suiteName, xml::XmlElement& testSuiteElement)
         {
-            testSuiteNode.append_attribute("name").set_value(suiteName.c_str());
-            testSuiteNode.append_attribute("time").set_value(report.time / 1000.0f);
-            testSuiteNode.append_attribute("tests").set_value(static_cast<unsigned int>(report.tests));
-            testSuiteNode.append_attribute("skipped").set_value(static_cast<unsigned int>(report.skipped));
-            testSuiteNode.append_attribute("failures").set_value(static_cast<unsigned int>(report.failures));
-            testSuiteNode.append_attribute("errors").set_value(static_cast<unsigned int>(report.errors));
+            testSuiteElement
+                .Attribute("name", suiteName)
+                .Attribute("time", static_cast<float>(report.time) / 1000.0F)
+                .Attribute("tests", static_cast<std::uint64_t>(report.tests))
+                .Attribute("skipped", static_cast<std::uint64_t>(report.skipped))
+                .Attribute("failures", static_cast<std::uint64_t>(report.failures))
+                .Attribute("errors", static_cast<std::uint64_t>(report.errors));
         }
 
-        void AddTimestamp(const ReportSuite& report, pugi::xml_node& testSuiteNode)
+        void AddTimestamp(const ReportSuite& report, xml::XmlElement& testSuiteElement)
         {
             if (report.timestamp)
-                testSuiteNode.append_attribute("timestamp").set_value(report.timestamp->c_str());
-        }
-
-        void AddFailure(const ReportTestCase& testCase, pugi::xml_node& testCaseNode)
-        {
-            if (testCase.failure)
             {
-                auto failureNode = testCaseNode.append_child(testCase.failure->kind == FailureKind::failure ? "failure" : "skipped");
-
-                if (testCase.failure->kind == FailureKind::failure && testCase.failure->type)
-                    failureNode.append_attribute("type").set_value(testCase.failure->type->c_str());
-
-                if (testCase.failure->message)
-                    failureNode.append_attribute("message").set_value(testCase.failure->message->c_str());
-
-                if (testCase.failure->stack)
-                    failureNode.append_child(pugi::node_cdata).set_value(testCase.failure->stack->c_str());
+                testSuiteElement.Attribute("timestamp", *report.timestamp);
             }
         }
 
-        void AddSystemOut(const ReportTestCase& testCase, pugi::xml_node& testCaseNode)
+        void AddFailure(const ReportTestCase& testCase, xml::XmlElement& testCaseElement)
         {
-            if (!testCase.output.empty())
-                testCaseNode.append_child("system-out")
-                    .append_child(pugi::node_cdata)
-                    .set_value(testCase.output.c_str());
+            if (testCase.failure)
+            {
+                xml::XmlElement failureElement{ testCaseElement, testCase.failure->kind == FailureKind::failure ? "failure" : "skipped" };
+
+                if (testCase.failure->kind == FailureKind::failure && testCase.failure->type)
+                {
+                    failureElement.Attribute("type", *testCase.failure->type);
+                }
+
+                if (testCase.failure->message)
+                {
+                    failureElement.Attribute("message", *testCase.failure->message);
+                }
+
+                if (testCase.failure->stack)
+                {
+                    failureElement.CData(*testCase.failure->stack);
+                }
+            }
         }
 
-        void AddTestCases(const ReportSuite& report, pugi::xml_node& testSuiteNode)
+        void AddSystemOut(const ReportTestCase& testCase, xml::XmlElement& testCaseElement)
+        {
+            if (!testCase.output.empty())
+            {
+                xml::XmlElement{ testCaseElement, "system-out" }.CData(testCase.output);
+            }
+        }
+
+        void AddTestCases(const ReportSuite& report, xml::XmlElement& testSuiteElement)
         {
             for (const auto& testCase : report.testCases)
             {
-                auto testCaseNode = testSuiteNode.append_child("testcase");
-                testCaseNode.append_attribute("classname").set_value(testCase.classname.c_str());
-                testCaseNode.append_attribute("name").set_value(testCase.name.c_str());
-                testCaseNode.append_attribute("time").set_value(testCase.time / 1000.0f);
+                xml::XmlElement testCaseElement{ testSuiteElement, "testcase" };
+                testCaseElement
+                    .Attribute("classname", testCase.classname)
+                    .Attribute("name", testCase.name)
+                    .Attribute("time", static_cast<float>(testCase.time) / 1000.0F);
 
-                AddFailure(testCase, testCaseNode);
-                AddSystemOut(testCase, testCaseNode);
+                AddFailure(testCase, testCaseElement);
+                AddSystemOut(testCase, testCaseElement);
             }
         }
     }
@@ -227,19 +243,21 @@ namespace cucumber_cpp::library::formatter
     void JunitXmlFormatter::OnEnvelope(const cucumber::messages::Envelope& envelope)
     {
         if (envelope.testRunFinished)
+        {
             HandleTestRunFinished();
+        }
     }
 
     void JunitXmlFormatter::HandleTestRunFinished()
     {
         const auto& report = MakeReport(query, options.testClassName);
 
-        AddTestSuiteAttributes(report, options.suiteName, testSuiteNode);
+        xml::XmlElement testSuiteElement{ outputStream, "testsuite" };
 
-        AddTimestamp(report, testSuiteNode);
+        AddTestSuiteAttributes(report, options.suiteName, testSuiteElement);
 
-        AddTestCases(report, testSuiteNode);
+        AddTimestamp(report, testSuiteElement);
 
-        doc.save(outputStream);
+        AddTestCases(report, testSuiteElement);
     }
 }
