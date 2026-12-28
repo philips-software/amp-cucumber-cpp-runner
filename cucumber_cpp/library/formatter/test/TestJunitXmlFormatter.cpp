@@ -13,14 +13,18 @@
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
 #include <algorithm>
+#include <array>
 #include <cctype>
+#include <cstddef>
 #include <filesystem>
 #include <fstream>
 #include <ios>
 #include <istream>
 #include <iterator>
 #include <memory>
+#include <ostream>
 #include <sstream>
+#include <streambuf>
 #include <string>
 #include <vector>
 
@@ -63,7 +67,20 @@ namespace cucumber_cpp::library::formatter
             return { std::istreambuf_iterator<char>{ stream }, std::istreambuf_iterator<char>{} };
         }
 
-        std::string Format(std::istream& input, const nlohmann::json& formatOptions)
+        // Accepts only the first bytes written to it, enough for the XML declaration; every write after that fails
+        struct FixedSizeStreamBuffer : std::streambuf
+        {
+            FixedSizeStreamBuffer()
+            {
+                setp(storage.data(), std::next(storage.data(), capacity));
+            }
+
+        private:
+            static constexpr std::ptrdiff_t capacity{ 32 };
+            std::array<char, capacity> storage{};
+        };
+
+        void Format(std::istream& input, const nlohmann::json& formatOptions, std::ostream& output)
         {
             cucumber::cucumber_expressions::ParameterRegistry parameterRegistry{ {} };
             const auto idGenerator = std::make_shared<cucumber::gherkin::IdGenerator>();
@@ -73,7 +90,6 @@ namespace cucumber_cpp::library::formatter
             support::SupportCodeLibrary supportCodeLibrary{ hookRegistry, stepRegistry, parameterRegistry, undefinedParameters };
 
             util::Broadcaster broadcaster;
-            std::ostringstream output;
             const JunitXmlFormatter formatter{ supportCodeLibrary, broadcaster, formatOptions, output };
 
             cucumber::query::EnvelopeArchive archive;
@@ -84,7 +100,12 @@ namespace cucumber_cpp::library::formatter
                             target = envelope;
                         });
                 });
+        }
 
+        std::string Format(std::istream& input, const nlohmann::json& formatOptions)
+        {
+            std::ostringstream output;
+            Format(input, formatOptions, output);
             return output.str();
         }
 
@@ -142,5 +163,20 @@ namespace cucumber_cpp::library::formatter
         ASSERT_THAT(input.str(), testing::Not(testing::IsEmpty()));
 
         EXPECT_THAT(Format(input, nlohmann::json::object()), testing::IsEmpty());
+    }
+
+    TEST(TestJunitXmlFormatterOutput, PassesOutputStreamFailureToCaller)
+    {
+        std::ifstream input{ testdataDirectory / "minimal.ndjson" };
+        FixedSizeStreamBuffer buffer;
+        std::ostream output{ &buffer };
+        output.exceptions(std::ios_base::badbit);
+
+        const auto format = [&input, &output]
+        {
+            Format(input, nlohmann::json::object(), output);
+        };
+
+        EXPECT_THAT(format, testing::Throws<std::ios_base::failure>());
     }
 }

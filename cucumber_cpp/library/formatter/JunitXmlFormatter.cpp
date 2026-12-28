@@ -191,7 +191,7 @@ namespace cucumber_cpp::library::formatter
         {
             if (testCase.failure)
             {
-                xml::XmlElement failureElement{ testCaseElement, testCase.failure->kind == FailureKind::failure ? "failure" : "skipped" };
+                auto& failureElement = testCaseElement.Child(testCase.failure->kind == FailureKind::failure ? "failure" : "skipped");
 
                 if (testCase.failure->kind == FailureKind::failure && testCase.failure->type)
                 {
@@ -214,7 +214,7 @@ namespace cucumber_cpp::library::formatter
         {
             if (!testCase.output.empty())
             {
-                xml::XmlElement{ testCaseElement, "system-out" }.CData(testCase.output);
+                testCaseElement.Child("system-out").CData(testCase.output);
             }
         }
 
@@ -222,7 +222,7 @@ namespace cucumber_cpp::library::formatter
         {
             for (const auto& testCase : report.testCases)
             {
-                xml::XmlElement testCaseElement{ testSuiteElement, "testcase" };
+                auto& testCaseElement = testSuiteElement.Child("testcase");
                 testCaseElement
                     .Attribute("classname", testCase.classname)
                     .Attribute("name", testCase.name)
@@ -252,12 +252,14 @@ namespace cucumber_cpp::library::formatter
     {
         const auto& report = MakeReport(query, options.testClassName);
 
-        xml::XmlElement testSuiteElement{ outputStream, "testsuite" };
+        xml::XmlElement testSuiteElement{ "testsuite" };
 
         AddTestSuiteAttributes(report, options.suiteName, testSuiteElement);
 
         AddTimestamp(report, testSuiteElement);
 
         AddTestCases(report, testSuiteElement);
+
+        outputStream << testSuiteElement;
     }
 }

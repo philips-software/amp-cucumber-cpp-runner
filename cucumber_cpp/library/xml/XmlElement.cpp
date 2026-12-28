@@ -1,5 +1,6 @@
 #include "cucumber_cpp/library/xml/XmlElement.hpp"
 #include "fmt/format.h"
+#include "fmt/ostream.h"
 #include <cstdint>
 #include <ostream>
 #include <string>
@@ -9,6 +10,7 @@ namespace cucumber_cpp::library::xml
 {
     namespace
     {
+        constexpr std::string_view declaration{ "<?xml version=\"1.0\"?>\n" };
         constexpr std::string_view cdataStart{ "<![CDATA[" };
         constexpr std::string_view cdataEnd{ "]]>" };
         constexpr unsigned char firstPrintableCharacter{ 32 };
@@ -19,8 +21,10 @@ namespace cucumber_cpp::library::xml
             return byte < firstPrintableCharacter && byte != '\t' && byte != '\n' && byte != '\r';
         }
 
-        void AppendEscapedAttributeValue(std::string& destination, std::string_view value)
+        std::string EscapeAttributeValue(std::string_view value)
         {
+            std::string destination;
+
             for (const char c : value)
             {
                 const auto byte = static_cast<unsigned char>(c);
@@ -50,6 +54,8 @@ namespace cucumber_cpp::library::xml
                     destination += c;
                 }
             }
+
+            return destination;
         }
 
         void AppendCDataContent(std::string& destination, std::string_view content)
@@ -70,53 +76,53 @@ namespace cucumber_cpp::library::xml
         }
     }
 
-    XmlElement::XmlElement(std::ostream& stream, std::string_view name)
-        : output{ stream }
-        , name{ name }
-        , depth{ 0 }
-    {
-        output << "<?xml version=\"1.0\"?>\n";
-    }
-
-    XmlElement::XmlElement(XmlElement& parent, std::string_view name)
-        : output{ parent.children }
-        , name{ name }
-        , depth{ parent.depth + 1 }
+    XmlElement::XmlElement(std::string_view name)
+        : name{ name }
     {
     }
 
-    XmlElement::~XmlElement()
+    std::ostream& operator<<(std::ostream& stream, const XmlElement& element)
     {
-        const std::string indent(depth, '\t');
-        const auto childLines = children.str();
+        fmt::print(stream, "{}", declaration);
+        element.Write(stream, "");
+        return stream;
+    }
 
-        output << indent << '<' << name << attributes;
-
-        if (text.empty() && childLines.empty())
+    void XmlElement::Write(std::ostream& stream, const std::string& indent) const
+    {
+        if (text.empty() && children.empty())
         {
-            output << " />\n";
+            fmt::print(stream, "{}<{}{} />\n", indent, name, attributes);
         }
         else
         {
-            output << '>' << text;
+            fmt::print(stream, "{}<{}{}>{}", indent, name, attributes, text);
 
-            if (!childLines.empty())
+            if (!children.empty())
             {
-                output << '\n'
-                       << childLines << indent;
+                fmt::print(stream, "\n");
+
+                const auto childIndent = indent + '\t';
+                for (const auto& child : children)
+                {
+                    child.Write(stream, childIndent);
+                }
+
+                fmt::print(stream, "{}", indent);
             }
 
-            output << "</" << name << ">\n";
+            fmt::print(stream, "</{}>\n", name);
         }
+    }
+
+    XmlElement& XmlElement::Child(std::string_view name)
+    {
+        return children.emplace_back(name);
     }
 
     XmlElement& XmlElement::Attribute(std::string_view name, std::string_view value)
     {
-        attributes += ' ';
-        attributes += name;
-        attributes += "=\"";
-        AppendEscapedAttributeValue(attributes, value);
-        attributes += '"';
+        attributes += fmt::format(" {}=\"{}\"", name, EscapeAttributeValue(value));
         return *this;
     }
 
