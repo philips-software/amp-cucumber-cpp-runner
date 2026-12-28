@@ -42,10 +42,10 @@ namespace cucumber_cpp::library::xml
     {
         {
             XmlElement root{ stream, "root" };
-            root.Attribute("value", std::string{ "&<>\"'\t\n\r\x01\x1f\xc3\xa9", 12 });
+            root.Attribute("value", std::string{ "&<>\"'\t\n\r\0\x01\x1b\x1f\xc3\xa9", 14 });
         }
 
-        EXPECT_THAT(stream.str(), testing::HasSubstr(R"(value="&amp;&lt;>&quot;'&#09;&#10;&#13;&#01;&#31;)"
+        EXPECT_THAT(stream.str(), testing::HasSubstr(R"(value="&amp;&lt;>&quot;'&#09;&#10;&#13;&amp;#0;&amp;#1;&amp;#27;&amp;#31;)"
                                                      "\xc3\xa9\""));
     }
 
@@ -112,5 +112,15 @@ namespace cucumber_cpp::library::xml
         }
 
         EXPECT_THAT(stream.str(), testing::HasSubstr("<root><![CDATA[a]]]]><![CDATA[>b]]]]><![CDATA[>]]></root>"));
+    }
+
+    TEST_F(TestXmlElement, WritesForbiddenCharactersInCDataAsVisibleText)
+    {
+        {
+            XmlElement root{ stream, "root" };
+            root.CData(std::string{ "\t\n\r\0\x1b[31m]]>\x01", 13 });
+        }
+
+        EXPECT_THAT(stream.str(), testing::HasSubstr("<root><![CDATA[\t\n\r&#0;&#27;[31m]]]]><![CDATA[>&#1;]]></root>"));
     }
 }

@@ -15,6 +15,8 @@ namespace cucumber_cpp::library::xml
     // `<?xml version="1.0"?>` declaration; a child element writes into its parent.
     // Output is tab-indented, an element without content is written as `<name />`.
     // An element is meant to hold either CDATA or child elements.
+    // Characters that XML 1.0 forbids (control characters other than tab, line feed and
+    // carriage return) are written as the visible text `&#N;`.
     struct XmlElement
     {
         XmlElement(std::ostream& stream, std::string_view name);

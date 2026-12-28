@@ -13,6 +13,12 @@ namespace cucumber_cpp::library::xml
         constexpr std::string_view cdataEnd{ "]]>" };
         constexpr unsigned char firstPrintableCharacter{ 32 };
 
+        // see https://www.w3.org/TR/xml/#charsets
+        bool IsForbidden(unsigned char byte)
+        {
+            return byte < firstPrintableCharacter && byte != '\t' && byte != '\n' && byte != '\r';
+        }
+
         void AppendEscapedAttributeValue(std::string& destination, std::string_view value)
         {
             for (const char c : value)
@@ -31,9 +37,30 @@ namespace cucumber_cpp::library::xml
                 {
                     destination += "&quot;";
                 }
+                else if (IsForbidden(byte))
+                {
+                    destination += fmt::format("&amp;#{};", byte);
+                }
                 else if (byte < firstPrintableCharacter)
                 {
                     destination += fmt::format("&#{:02};", byte);
+                }
+                else
+                {
+                    destination += c;
+                }
+            }
+        }
+
+        void AppendCDataContent(std::string& destination, std::string_view content)
+        {
+            for (const char c : content)
+            {
+                const auto byte = static_cast<unsigned char>(c);
+
+                if (IsForbidden(byte))
+                {
+                    destination += fmt::format("&#{};", byte);
                 }
                 else
                 {
@@ -109,13 +136,13 @@ namespace cucumber_cpp::library::xml
         for (auto pos = text.find(cdataEnd); pos != std::string_view::npos; pos = text.find(cdataEnd))
         {
             this->text += cdataStart;
-            this->text += text.substr(0, pos + 2);
+            AppendCDataContent(this->text, text.substr(0, pos + 2));
             this->text += cdataEnd;
             text.remove_prefix(pos + 2);
         }
 
         this->text += cdataStart;
-        this->text += text;
+        AppendCDataContent(this->text, text);
         this->text += cdataEnd;
         return *this;
     }
