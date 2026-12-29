@@ -1,0 +1,11 @@
+{{!--
+    A members table. The wrapper scrolls instead of the table, so that the cells still fill
+    the width of the page.
+--}}
+
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+{{#if headers}}<thead><tr>{{#each headers}}<th>{{this}}</th>{{/each}}</tr></thead>{{/if}}
+<tbody>
+{{#each items as | row |}}<tr>{{#each ../columns as | col |}}<td>{{> markup/cell (lookup row col)}}</td>{{/each}}</tr>
+{{/each}}</tbody>
+</table></div>

@@ -1,0 +1,10 @@
+# Markdown pages for ProperDocs, written by the HTML generator's templates. Every template
+# missing below falls back to the html generator; the ones here turn its markup into Markdown
+# where ProperDocs needs it: page titles, headings, lists and links.
+# Adapted from mp-units (https://github.com/mpusz/mp-units), Copyright (c) 2016 Mateusz Pusz,
+# MIT license.
+extends: html
+escape:
+  "&": "&amp;"
+  "<": "&lt;"
+  ">": "&gt;"

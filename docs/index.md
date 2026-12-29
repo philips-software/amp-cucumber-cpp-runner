@@ -27,8 +27,7 @@ GIVEN("there are {int} cucumbers", (std::int32_t count))
 - Guide: how to write [steps](guide/steps.md), [parameter types](guide/parameters.md),
   [hooks](guide/hooks.md), use the [context and fixtures](guide/context.md), [run your
   tests](guide/running.md) and load [plugins](guide/plugins.md).
-- [API reference](reference/api_reference/mrdocs/index.html): generated from the public headers.
-- [Writing documentation](contributing/documentation.md): how this site is built.
+- [API reference](reference/api_reference/mrdocs/index.md): generated from the public headers.
 
 ## Requirements
 

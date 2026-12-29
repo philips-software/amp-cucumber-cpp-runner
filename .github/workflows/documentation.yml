@@ -66,6 +66,10 @@ jobs:
       - name: Generate the API reference
         run: python3 scripts/mrdocs/run.py
 
+      # After the generation, which downloads the Mr.Docs that test_addon.py runs.
+      - name: Test the documentation scripts
+        run: python3 -m unittest discover -s scripts/mrdocs -v
+
       - name: Build the site
         run: properdocs build --strict
 

@@ -1,0 +1,122 @@
+/* Styling of the API reference, which scripts/mrdocs/run.py generates.
+ *
+ * The pages carry the markup of the HTML generator of Mr.Docs: members tables and synopsis
+ * blocks. These rules style it with the colors of the Material theme, so that it follows the
+ * light and dark palette. Adapted from mp-units (https://github.com/mpusz/mp-units),
+ * Copyright (c) 2016 Mateusz Pusz, MIT license.
+ */
+
+/* Members tables. The wrapper scrolls, so that the cells of the table still fill the width. */
+.mrdocs-table-wrap {
+  overflow-x: auto;
+  margin: 0.6rem 0 1.6rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.6rem;
+}
+
+.md-typeset .mrdocs-table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+
+.md-typeset .mrdocs-table thead th {
+  text-align: left;
+  font-weight: 600;
+  background: var(--md-default-fg-color--lightest);
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  padding: 0.6rem 0.9rem;
+}
+
+.md-typeset .mrdocs-table td {
+  padding: 0.55rem 0.9rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  background: transparent;
+}
+
+.md-typeset .mrdocs-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Names are not broken across lines; the wrapper scrolls instead. */
+.md-typeset .mrdocs-table td:first-child,
+.md-typeset .mrdocs-table th:first-child {
+  white-space: nowrap;
+}
+
+/* The name column is only as wide as needed when a description is next to it. */
+.md-typeset .mrdocs-table td:first-child:not(:only-child),
+.md-typeset .mrdocs-table th:first-child:not(:only-child) {
+  width: 1%;
+}
+
+.md-typeset .mrdocs-table td:nth-child(2) {
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .mrdocs-table code {
+  background: color-mix(in srgb, var(--md-primary-fg-color) 6%, transparent);
+  border: 0;
+  border-radius: 0.2rem;
+  padding: 0.1em 0.4em;
+  box-shadow: none;
+}
+
+.md-typeset .mrdocs-table a:hover code {
+  background: color-mix(in srgb, var(--md-primary-fg-color) 12%, transparent);
+}
+
+/* `[constructor]`, `[destructor]` and the like. */
+.md-typeset .mrdocs-table .small {
+  font-size: 0.85em;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Synopsis. The names of types in it are links, so it is no code block that Pygments
+ * highlights. */
+.md-typeset pre.mrdocs-synopsis {
+  padding: 0.9rem 1.1rem;
+  margin: 0.4rem 0 1.4rem;
+  overflow-x: auto;
+  background: var(--md-code-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.6rem;
+  line-height: 1.55;
+}
+
+.md-typeset pre.mrdocs-synopsis > code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+.md-typeset pre.mrdocs-synopsis a {
+  color: var(--md-typeset-a-color);
+  text-decoration: none;
+}
+
+.md-typeset pre.mrdocs-synopsis a:hover {
+  text-decoration: underline;
+}
+
+.md-typeset .mrdocs-table-wrap + h2,
+.md-typeset pre.mrdocs-synopsis + h2 {
+  margin-top: 2rem;
+}
+
+/* The page title is a code span only so that Markdown leaves the name alone; it reads as a
+ * heading. */
+.md-typeset h1 > code {
+  background: none;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+  color: inherit;
+  font-size: inherit;
+  font-weight: 700;
+}

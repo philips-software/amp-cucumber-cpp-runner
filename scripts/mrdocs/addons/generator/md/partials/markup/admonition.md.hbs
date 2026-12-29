@@ -1,0 +1,9 @@
+{{!--
+    An admonition, as the HTML the admonition extension of Python-Markdown produces, so that
+    the Material theme styles it. The `!!! note` syntax needs an indented body, which a
+    partial block spanning several lines does not have.
+--}}
+
+<div class="admonition {{kind}}"><p class="admonition-title">{{titlecase kind}}</p>
+<p>{{~> @partial-block ~}}</p>
+</div>

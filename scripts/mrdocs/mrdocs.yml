@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://mrdocs.com/docs/mrdocs/develop/_attachments/schemas/config/mrdocs.schema.json
 
-# Generates the API reference as standalone HTML into the ProperDocs source tree,
-# which publishes it as static files next to the handwritten pages.
+# Generates the API reference as Markdown pages into the ProperDocs source tree, so that
+# they get the theme and navigation of the handwritten pages.
 # Paths are relative to this file; run.py invokes it.
 source-root: ../..
 compilation-database: ../../.build/docs/compile_commands.json
@@ -13,8 +13,14 @@ file-patterns:
 include-symbols:
   - "cucumber_cpp::**"
 
-generator: html
+# Mr.Docs has no Markdown generator of its own; addons/generator/md adds one on top of the
+# html generator.
+addons-supplemental:
+  - ./addons
+generator: md
 multipage: true
+# Page names after the symbol (`Context.md`) instead of a hash of it.
+legible-names: true
 output: ../../docs/reference/api_reference/mrdocs
 
 # Source links. run.py overrides this with the tag or commit being documented; the value
