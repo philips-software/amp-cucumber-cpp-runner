@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.7.0](https://github.com/philips-software/amp-cucumber-cpp-runner/compare/v4.6.1...v4.7.0) (2026-12-29)
+
+
+### Features
+
+* Remove pugixml dependency ([#457](https://github.com/philips-software/amp-cucumber-cpp-runner/issues/457)) ([6844998](https://github.com/philips-software/amp-cucumber-cpp-runner/commit/684499811a6e840c3edf5b5cb7a4419e88f61a58))
+
+
+### Chores
+
+* Add copilot instructions ([#455](https://github.com/philips-software/amp-cucumber-cpp-runner/issues/455)) ([1abfada](https://github.com/philips-software/amp-cucumber-cpp-runner/commit/1abfada0d40519afa536aed1b96414d2a5ac5721))
+
 ## [4.6.1](https://github.com/philips-software/amp-cucumber-cpp-runner/compare/v4.6.0...v4.6.1) (2026-12-24)
 
 
