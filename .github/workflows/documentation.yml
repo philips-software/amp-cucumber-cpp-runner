@@ -60,14 +60,15 @@ jobs:
           .build/docs/venv/bin/python -m pip install --require-virtualenv -r requirements.txt
           echo "${GITHUB_WORKSPACE}/.build/docs/venv/bin" >> "${GITHUB_PATH}"
 
-      - name: Test the documentation scripts
-        run: python3 -m unittest discover -s scripts/mrdocs -v
-
       - name: Configure
         run: cmake --preset host-fetch-deps
 
       - name: Generate the API reference
         run: python3 scripts/mrdocs/run.py
+
+      # After the generation, which downloads the Mr.Docs that test_addon.py runs.
+      - name: Test the documentation scripts
+        run: python3 -m unittest discover -s scripts/mrdocs -v
 
       - name: Build the site
         run: properdocs build --strict

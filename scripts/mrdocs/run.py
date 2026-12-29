@@ -100,26 +100,37 @@ def extract(archive: Path, destination: Path) -> None:
     shutil.move(str(top), str(destination))
 
 
-def mrdocs_binary() -> Path:
-    """Return the pinned Mr.Docs binary, downloading it on first use."""
+def executable() -> str:
+    return "mrdocs.exe" if target_platform() == "win64" else "mrdocs"
+
+
+def installed_binary() -> Path | None:
+    """Return the pinned Mr.Docs binary if it is already there, without downloading it."""
     override = os.environ.get("MRDOCS")
     if override:
         return Path(override)
 
-    target = target_platform()
-    suffix, expected = RELEASES[target]
-    executable = "mrdocs.exe" if target == "win64" else "mrdocs"
-
-    prefix = cache_root() / VERSION
-    binary = prefix / "bin" / executable
+    binary = cache_root() / VERSION / "bin" / executable()
     if binary.is_file():
         return binary
 
     # An installed Mr.Docs is only used at the pinned version; any other version would make
     # the published site depend on whoever runs the build.
-    found = shutil.which(executable)
+    found = shutil.which(executable())
     if found and installed_version(found) == VERSION:
         return Path(found)
+    return None
+
+
+def mrdocs_binary() -> Path:
+    """Return the pinned Mr.Docs binary, downloading it on first use."""
+    installed = installed_binary()
+    if installed is not None:
+        return installed
+
+    target = target_platform()
+    suffix, expected = RELEASES[target]
+    prefix = cache_root() / VERSION
 
     archive_name = f"MrDocs-{VERSION}-{target}.{suffix}"
     url = f"{DOWNLOAD_URL}/{VERSION}/{archive_name}"
@@ -143,7 +154,7 @@ def mrdocs_binary() -> Path:
         shutil.move(str(unpacked), str(prefix))
 
     print(f"Installed to {prefix}", file=sys.stderr)
-    return binary
+    return prefix / "bin" / executable()
 
 
 def git(*arguments: str) -> str:

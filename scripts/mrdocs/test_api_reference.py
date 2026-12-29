@@ -128,6 +128,37 @@ class NavigationTest(unittest.TestCase):
             },
         )
 
+    def test_puts_the_unlisted_pages_of_a_scope_without_members_into_its_section(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            docs_dir = Path(directory)
+            write(
+                docs_dir,
+                "index.md",
+                "Global namespace",
+                """\
+                ## Namespaces
+
+                <tr><td><a href="ns/"><code>ns</code></a></td></tr>
+                <tr><td><a href="other/"><code>other</code></a></td></tr>
+                """,
+            )
+            write(docs_dir, "ns/index.md", "ns")
+            write(docs_dir, "ns/hidden.md", "ns::hidden")
+            write(docs_dir, "other/index.md", "other")
+
+            navigation = api_reference.Reference(docs_dir).navigation("API reference")
+
+        self.assertEqual(
+            navigation,
+            {
+                "API reference": [
+                    f"{API}/index.md",
+                    {"ns": [f"{API}/ns/index.md", {"hidden": f"{API}/ns/hidden.md"}]},
+                    {"other": f"{API}/other/index.md"},
+                ]
+            },
+        )
+
 
 class SignatureTest(unittest.TestCase):
     def test_keeps_the_parameters_and_qualifiers_of_the_declaration(self) -> None:
@@ -176,6 +207,17 @@ class OnConfigTest(unittest.TestCase):
 
         with self.assertRaises(PluginError):
             api_reference.on_config({"nav": [{"Home": "index.md"}], "docs_dir": "docs"})
+
+
+class OnFilesTest(unittest.TestCase):
+    def test_removes_the_edit_button_of_the_reference_pages(self) -> None:
+        files = [
+            SimpleNamespace(src_uri=f"{API}/ns/Klass/index.md", edit_uri=f"edit/main/docs/{API}/ns/Klass/index.md"),
+            SimpleNamespace(src_uri="guide/steps.md", edit_uri="edit/main/docs/guide/steps.md"),
+        ]
+
+        self.assertIs(api_reference.on_files(files), files)
+        self.assertEqual([file.edit_uri for file in files], [None, "edit/main/docs/guide/steps.md"])
 
 
 def page(src_uri: str) -> SimpleNamespace:

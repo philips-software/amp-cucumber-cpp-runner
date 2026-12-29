@@ -35,6 +35,7 @@ generated reference is not committed and is ignored by git. Because of that,
 | `scripts/mrdocs/api_reference.py`         | ProperDocs hook: puts the API reference into the navigation.      |
 | `scripts/mrdocs/test_run.py`              | Tests of `run.py`.                                                |
 | `scripts/mrdocs/test_api_reference.py`    | Tests of `api_reference.py`.                                      |
+| `scripts/mrdocs/test_addon.py`            | Tests of the add-on, run through Mr.Docs.                         |
 | `.github/workflows/documentation.yml`     | Checks every change and publishes `main` and the releases.        |
 
 ## Install the tools
@@ -215,7 +216,8 @@ Mr.Docs has no Markdown generator of its own, so `scripts/mrdocs/addons/generato
 adapted from the one of mp-units. It extends the HTML generator and only replaces the layout of a
 page and the markup partials, so a page of the reference is Markdown with the member tables and
 declarations of the HTML generator in it. Those stay HTML, because Markdown cannot put links into
-code. Every page gets the qualified name of its symbol as title.
+code. So do the paragraphs, because Markdown makes none inside the HTML of a note or a list. Every
+page gets the qualified name of its symbol as title.
 
 ProperDocs does not rewrite the links inside HTML, so the helper `properdocs_url.js` writes them
 relative to the URL that ProperDocs serves the page from: `Context.md` is served as `Context/`.
@@ -232,6 +234,9 @@ which they list their members:
 - A page that no other page lists still gets an entry, in the section of its folder, so every page
   of the reference is in the navigation.
 
+The hook also removes the edit button from the pages of the reference, which are generated and not
+in git.
+
 `navigation.prune` limits the navigation of a page to the sections that lead to it. That is still
 many entries, so the hook also removes the indentation from the navigation of the reference pages,
 which halves the size of the site.
@@ -242,8 +247,11 @@ working with new releases of Mr.Docs. After upgrading Mr.Docs, check that the pa
 generator that the add-on replaces still exist under the same names.
 
 `scripts/mrdocs/test_run.py` and `scripts/mrdocs/test_api_reference.py` test the moving of the
-pages and the navigation on a small made-up reference. Run them after changing either script:
+pages and the navigation on a small made-up reference; `scripts/mrdocs/test_addon.py` generates the
+reference of a made-up header with the add-on. Run them after changing a script or the add-on:
 
 ```sh
 .build/docs/venv/bin/python -m unittest discover -s scripts/mrdocs
 ```
+
+`test_addon.py` uses the Mr.Docs that `run.py` downloads, and is skipped until then.

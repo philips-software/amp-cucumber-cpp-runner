@@ -3,7 +3,8 @@
 `scripts/mrdocs/run.py` generates the reference as Markdown pages below `API_DIR`. This hook
 replaces the entry of `nav` in `properdocs.yml` that points at `INDEX` by a tree of those pages:
 every scope (namespace, class, enum) is a section with its members, and every overload set a
-section with its overloads, in the order in which their pages list them.
+section with its overloads, in the order in which their pages list them. Being generated, the
+pages get no edit button.
 """
 
 from __future__ import annotations
@@ -144,7 +145,9 @@ class Reference:
 
     def entry(self, uri: PurePosixPath, title: str) -> NavEntry:
         members, overloads = self.members(uri)
-        if not members:
+        # The page of a scope heads a section even without members, as `navigation` may still
+        # put the unlisted pages of its directory into it.
+        if not members and (overloads or uri.name != "index.md"):
             return {title: str(uri)}
 
         name = self.title(uri)
@@ -219,7 +222,20 @@ class Reference:
             section = self.sections[directory]
             section_title = self.title(PurePosixPath(section[0]))
             section.append(self.entry(page, relative_name(self.title(page), section_title)))
+        collapse(root[title])
         return root
+
+
+def collapse(children: list[NavEntry | str]) -> None:
+    """Turn every section below `children` that has nothing but its own page into that page."""
+    for child in children:
+        if isinstance(child, dict):
+            ((title, value),) = child.items()
+            if isinstance(value, list):
+                if len(value) == 1 and isinstance(value[0], str):
+                    child[title] = value[0]
+                else:
+                    collapse(value)
 
 
 def splice(nav: list[Any], entry: NavEntry) -> bool:
@@ -249,8 +265,12 @@ def nav_title(nav: list[Any]) -> str | None:
     return None
 
 
+def is_reference_file(file: Any) -> bool:
+    return PurePosixPath(file.src_uri).is_relative_to(API_DIR)
+
+
 def is_reference(page: Any) -> bool:
-    return PurePosixPath(page.file.src_uri).is_relative_to(API_DIR)
+    return is_reference_file(page.file)
 
 
 def compact(text: str) -> str:
@@ -273,6 +293,14 @@ def on_config(config: Any, **_: object) -> Any:
     if (docs_dir / INDEX).is_file():
         splice(nav, Reference(docs_dir).navigation(title))
     return config
+
+
+def on_files(files: Any, **_: object) -> Any:
+    # The pages of the reference are generated and not in git, so they get no edit button.
+    for file in files:
+        if is_reference_file(file):
+            file.edit_uri = None
+    return files
 
 
 def on_page_markdown(markdown: str, page: Any, **_: object) -> str:
