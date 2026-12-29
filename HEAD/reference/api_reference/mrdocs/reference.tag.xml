@@ -1,0 +1,3863 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<tagfile>
+<compound kind="namespace">
+  <name/>
+  <filename>index.md</filename>
+  <class kind="class">GIVEN</class>
+  <class kind="class">GIVEN_F</class>
+  <class kind="class">HOOK_AFTER_ALL</class>
+  <class kind="class">HOOK_AFTER_FEATURE</class>
+  <class kind="class">HOOK_AFTER_SCENARIO</class>
+  <class kind="class">HOOK_AFTER_STEP</class>
+  <class kind="class">HOOK_BEFORE_ALL</class>
+  <class kind="class">HOOK_BEFORE_FEATURE</class>
+  <class kind="class">HOOK_BEFORE_SCENARIO</class>
+  <class kind="class">HOOK_BEFORE_STEP</class>
+  <class kind="class">PARAMETER</class>
+  <class kind="class">PARAMETER_MAP</class>
+  <class kind="class">STEP</class>
+  <class kind="class">STEP_F</class>
+  <class kind="class">THEN</class>
+  <class kind="class">THEN_F</class>
+  <class kind="class">WHEN</class>
+  <class kind="class">WHEN_F</class>
+</compound>
+<compound kind="namespace">
+  <name>cucumber_cpp</name>
+  <filename>cucumber_cpp.md</filename>
+  <class kind="class">cucumber_cpp::Application</class>
+  <class kind="class">cucumber_cpp::AttachOptions</class>
+  <class kind="class">cucumber_cpp::Context</class>
+  <class kind="class">cucumber_cpp::DocString</class>
+  <class kind="class">cucumber_cpp::HookBase</class>
+  <class kind="class">cucumber_cpp::StepBase</class>
+  <class kind="class">cucumber_cpp::StringTo</class>
+  <class kind="class">cucumber_cpp::Table</class>
+</compound>
+<compound kind="namespace">
+  <name>cucumber_cpp::library</name>
+  <filename>cucumber_cpp/library.md</filename>
+  <class kind="class">cucumber_cpp::library::Application</class>
+  <class kind="class">cucumber_cpp::library::InternalError</class>
+  <class kind="class">cucumber_cpp::library::PluginSession</class>
+</compound>
+<compound kind="namespace">
+  <name>cucumber_cpp::library::api</name>
+  <filename>cucumber_cpp/library/api.md</filename>
+  <class kind="class">cucumber_cpp::library::api::FormatterOption</class>
+  <class kind="class">cucumber_cpp::library::api::Formatters</class>
+  <class kind="class">cucumber_cpp::library::api::RegisteredFormatter</class>
+  <member kind="function">
+    <type>std::list&lt;support::PickleSource&gt;</type>
+    <name>CollectPickles</name>
+    <anchorfile>cucumber_cpp/library/api/CollectPickles.md</anchorfile>
+    <anchor/>
+    <arglist>(const support::RunOptions::Sources&amp; sources, cucumber::gherkin::IdGeneratorPtr idGenerator, util::Broadcaster&amp; broadcaster)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::optional&lt;std::vector&lt;std::string&gt;&gt;</type>
+    <name>ListScenarios</name>
+    <anchorfile>cucumber_cpp/library/api/ListScenarios.md</anchorfile>
+    <anchor/>
+    <arglist>(const support::RunOptions::Sources&amp; sources, util::Broadcaster&amp; broadcaster)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::optional&lt;std::list&lt;support::PickleSource&gt;&gt;</type>
+    <name>LoadPickles</name>
+    <anchorfile>cucumber_cpp/library/api/LoadPickles.md</anchorfile>
+    <anchor/>
+    <arglist>(const support::RunOptions::Sources&amp; sources, const cucumber::gherkin::IdGeneratorPtr&amp; idGenerator, util::Broadcaster&amp; broadcaster)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::map&lt;std::string, std::string, std::less&lt;&gt;&gt;</type>
+    <name>MakeUniqueTestNames</name>
+    <anchorfile>cucumber_cpp/library/api/MakeUniqueTestNames.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::query::Query&amp; query, const std::list&lt;support::PickleSource&gt;&amp; pickleSources)</arglist>
+  </member>
+  <member kind="function">
+    <type>bool</type>
+    <name>RunCucumber</name>
+    <anchorfile>cucumber_cpp/library/api/RunCucumber.md</anchorfile>
+    <anchor/>
+    <arglist>(const support::RunOptions&amp; options, cucumber::cucumber_expressions::ParameterRegistry&amp; parameterRegistry, context::Context&amp; programContext, util::Broadcaster&amp; broadcaster, Formatters&amp; formatters, const std::set&lt;std::string, std::less&lt;&gt;&gt;&amp; format, const std::string&amp; formatOptions)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::api::FormatterOption</name>
+  <filename>cucumber_cpp/library/api/FormatterOption.md</filename>
+  <class kind="class">cucumber_cpp::library::api::FormatterOption::name</class>
+  <class kind="class">cucumber_cpp::library::api::FormatterOption::output</class>
+  <member kind="function">
+    <type>void</type>
+    <name>FormatterOption</name>
+    <anchorfile>cucumber_cpp/library/api/FormatterOption/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string_view str)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::api::FormatterOption::name</name>
+  <filename>cucumber_cpp/library/api/FormatterOption/name.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::api::FormatterOption::output</name>
+  <filename>cucumber_cpp/library/api/FormatterOption/output.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::api::Formatters</name>
+  <filename>cucumber_cpp/library/api/Formatters.md</filename>
+  <class kind="class">cucumber_cpp::library::api::Formatters::RegisterFormatter</class>
+  <member kind="function">
+    <type>void</type>
+    <name>Formatters</name>
+    <anchorfile>cucumber_cpp/library/api/Formatters/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>std::list&lt;std::unique_ptr&lt;util::Listener&gt;&gt;</type>
+    <name>EnableFormatters</name>
+    <anchorfile>cucumber_cpp/library/api/Formatters/EnableFormatters.md</anchorfile>
+    <anchor/>
+    <arglist>(const std::set&lt;std::string, std::less&lt;&gt;&gt;&amp; format, const nlohmann::json&amp; formatOptions, support::SupportCodeLibrary&amp; supportCodeLibrary, util::Broadcaster&amp; broadcaster, std::ostream&amp; output)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::set&lt;std::pair&lt;std::string, bool&gt;&gt;</type>
+    <name>GetAvailableFormatterNames</name>
+    <anchorfile>cucumber_cpp/library/api/Formatters/GetAvailableFormatterNames.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::api::Formatters::RegisterFormatter</name>
+  <filename>cucumber_cpp/library/api/Formatters/RegisterFormatter-09.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::api::RegisteredFormatter</name>
+  <filename>cucumber_cpp/library/api/RegisteredFormatter.md</filename>
+  <class kind="class">cucumber_cpp::library::api::RegisteredFormatter::factory</class>
+  <class kind="class">cucumber_cpp::library::api::RegisteredFormatter::hasOutput</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::api::RegisteredFormatter::factory</name>
+  <filename>cucumber_cpp/library/api/RegisteredFormatter/factory.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::api::RegisteredFormatter::hasOutput</name>
+  <filename>cucumber_cpp/library/api/RegisteredFormatter/hasOutput.md</filename>
+</compound>
+<compound kind="namespace">
+  <name>cucumber_cpp::library::assemble</name>
+  <filename>cucumber_cpp/library/assemble.md</filename>
+  <class kind="class">cucumber_cpp::library::assemble::AssembledTestCase</class>
+  <class kind="class">cucumber_cpp::library::assemble::AssembledTestSuite</class>
+  <member kind="function">
+    <type>std::vector&lt;AssembledTestSuite&gt;</type>
+    <name>AssembleTestSuites</name>
+    <anchorfile>cucumber_cpp/library/assemble/AssembleTestSuites.md</anchorfile>
+    <anchor/>
+    <arglist>(const support::SupportCodeLibrary&amp; supportCodeLibrary, std::string_view testRunStartedId, util::Broadcaster&amp; broadcaster, const std::list&lt;support::PickleSource&gt;&amp; sourcedPickles, cucumber::gherkin::IdGeneratorBase&amp; idGenerator)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::assemble::AssembledTestCase</name>
+  <filename>cucumber_cpp/library/assemble/AssembledTestCase.md</filename>
+  <class kind="class">cucumber_cpp::library::assemble::AssembledTestCase::pickle</class>
+  <class kind="class">cucumber_cpp::library::assemble::AssembledTestCase::testCase</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::assemble::AssembledTestCase::pickle</name>
+  <filename>cucumber_cpp/library/assemble/AssembledTestCase/pickle.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::assemble::AssembledTestCase::testCase</name>
+  <filename>cucumber_cpp/library/assemble/AssembledTestCase/testCase.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::assemble::AssembledTestSuite</name>
+  <filename>cucumber_cpp/library/assemble/AssembledTestSuite.md</filename>
+  <class kind="class">cucumber_cpp::library::assemble::AssembledTestSuite::gherkinDocument</class>
+  <class kind="class">cucumber_cpp::library::assemble::AssembledTestSuite::testCases</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::assemble::AssembledTestSuite::gherkinDocument</name>
+  <filename>cucumber_cpp/library/assemble/AssembledTestSuite/gherkinDocument.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::assemble::AssembledTestSuite::testCases</name>
+  <filename>cucumber_cpp/library/assemble/AssembledTestSuite/testCases.md</filename>
+</compound>
+<compound kind="namespace">
+  <name>cucumber_cpp::library::context</name>
+  <filename>cucumber_cpp/library/context.md</filename>
+  <class kind="class">cucumber_cpp::library::context::Context</class>
+  <class kind="class">cucumber_cpp::library::context::ContextStorageFactory</class>
+  <class kind="class">cucumber_cpp::library::context::ContextStorageFactoryImpl</class>
+  <class kind="class">cucumber_cpp::library::context::ContextStorageFactoryThreadSafe</class>
+</compound>
+<compound kind="namespace">
+  <name>cucumber_cpp::library::context::detail</name>
+  <filename>cucumber_cpp/library/context/detail.md</filename>
+  <class kind="class">cucumber_cpp::library::context::detail::ContextStorage</class>
+  <class kind="class">cucumber_cpp::library::context::detail::ContextStorageDecorator</class>
+  <class kind="class">cucumber_cpp::library::context::detail::ContextStorageImpl</class>
+  <class kind="class">cucumber_cpp::library::context::detail::ThreadSafeContextStorage</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::context::detail::ContextStorage</name>
+  <filename>cucumber_cpp/library/context/detail/ContextStorage.md</filename>
+  <class kind="class">cucumber_cpp::library::context::detail::ContextStorage::KeyNotFound</class>
+  <member kind="function">
+    <type>void</type>
+    <name>~ContextStorage</name>
+    <anchorfile>cucumber_cpp/library/context/detail/ContextStorage/2destructor.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>std::shared_ptr&lt;void&gt;</type>
+    <name>Assign</name>
+    <anchorfile>cucumber_cpp/library/context/detail/ContextStorage/Assign.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string key, std::shared_ptr&lt;void&gt; value)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Clear</name>
+    <anchorfile>cucumber_cpp/library/context/detail/ContextStorage/Clear.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>bool</type>
+    <name>Contains</name>
+    <anchorfile>cucumber_cpp/library/context/detail/ContextStorage/Contains.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string_view key)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Erase</name>
+    <anchorfile>cucumber_cpp/library/context/detail/ContextStorage/Erase.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string_view key)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::shared_ptr&lt;void&gt;</type>
+    <name>Get</name>
+    <anchorfile>cucumber_cpp/library/context/detail/ContextStorage/Get.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string_view key)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::context::detail::ContextStorage::KeyNotFound</name>
+  <filename>cucumber_cpp/library/context/detail/ContextStorage/KeyNotFound.md</filename>
+  <class kind="class">cucumber_cpp::library::context::detail::ContextStorage::KeyNotFound::operator=</class>
+  <class kind="class">cucumber_cpp::library::context::detail::ContextStorage::KeyNotFound::KeyNotFound</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::context::detail::ContextStorage::KeyNotFound::operator=</name>
+  <filename>cucumber_cpp/library/context/detail/ContextStorage/KeyNotFound/operator_assign-03.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::context::detail::ContextStorage::KeyNotFound::KeyNotFound</name>
+  <filename>cucumber_cpp/library/context/detail/ContextStorage/KeyNotFound/KeyNotFound.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::context::detail::ContextStorageDecorator</name>
+  <filename>cucumber_cpp/library/context/detail/ContextStorageDecorator.md</filename>
+  <class kind="class">cucumber_cpp::library::context::detail::ContextStorage::KeyNotFound</class>
+  <member kind="function">
+    <type>void</type>
+    <name>ContextStorageDecorator</name>
+    <anchorfile>cucumber_cpp/library/context/detail/ContextStorageDecorator/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(std::unique_ptr&lt;ContextStorage&gt; contextStorage)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::shared_ptr&lt;void&gt;</type>
+    <name>Assign</name>
+    <anchorfile>cucumber_cpp/library/context/detail/ContextStorageDecorator/Assign.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string key, std::shared_ptr&lt;void&gt; value)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Clear</name>
+    <anchorfile>cucumber_cpp/library/context/detail/ContextStorageDecorator/Clear.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>bool</type>
+    <name>Contains</name>
+    <anchorfile>cucumber_cpp/library/context/detail/ContextStorageDecorator/Contains.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string_view key)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Erase</name>
+    <anchorfile>cucumber_cpp/library/context/detail/ContextStorageDecorator/Erase.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string_view key)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::shared_ptr&lt;void&gt;</type>
+    <name>Get</name>
+    <anchorfile>cucumber_cpp/library/context/detail/ContextStorageDecorator/Get.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string_view key)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::context::detail::ContextStorageImpl</name>
+  <filename>cucumber_cpp/library/context/detail/ContextStorageImpl.md</filename>
+  <class kind="class">cucumber_cpp::library::context::detail::ContextStorage::KeyNotFound</class>
+  <class kind="class">cucumber_cpp::library::context::detail::ContextStorageImpl::ContextStorageImpl</class>
+  <member kind="function">
+    <type>void</type>
+    <name>~ContextStorageImpl</name>
+    <anchorfile>cucumber_cpp/library/context/detail/ContextStorageImpl/2destructor.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>ContextStorageImpl&amp;</type>
+    <name>operator=</name>
+    <anchorfile>cucumber_cpp/library/context/detail/ContextStorageImpl/operator_assign.md</anchorfile>
+    <anchor/>
+    <arglist>(const ContextStorageImpl&amp; other)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::shared_ptr&lt;void&gt;</type>
+    <name>Assign</name>
+    <anchorfile>cucumber_cpp/library/context/detail/ContextStorageImpl/Assign.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string key, std::shared_ptr&lt;void&gt; value)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Clear</name>
+    <anchorfile>cucumber_cpp/library/context/detail/ContextStorageImpl/Clear.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>bool</type>
+    <name>Contains</name>
+    <anchorfile>cucumber_cpp/library/context/detail/ContextStorageImpl/Contains.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string_view key)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Erase</name>
+    <anchorfile>cucumber_cpp/library/context/detail/ContextStorageImpl/Erase.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string_view key)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::shared_ptr&lt;void&gt;</type>
+    <name>Get</name>
+    <anchorfile>cucumber_cpp/library/context/detail/ContextStorageImpl/Get.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string_view key)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::context::detail::ContextStorageImpl::ContextStorageImpl</name>
+  <filename>cucumber_cpp/library/context/detail/ContextStorageImpl/2constructor-0f.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::context::detail::ThreadSafeContextStorage</name>
+  <filename>cucumber_cpp/library/context/detail/ThreadSafeContextStorage.md</filename>
+  <class kind="class">cucumber_cpp::library::context::detail::ContextStorage::KeyNotFound</class>
+  <member kind="function">
+    <type>void</type>
+    <name>ThreadSafeContextStorage</name>
+    <anchorfile>cucumber_cpp/library/context/detail/ThreadSafeContextStorage/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(std::unique_ptr&lt;ContextStorage&gt; contextStorage)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::shared_ptr&lt;void&gt;</type>
+    <name>Assign</name>
+    <anchorfile>cucumber_cpp/library/context/detail/ThreadSafeContextStorage/Assign.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string key, std::shared_ptr&lt;void&gt; value)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Clear</name>
+    <anchorfile>cucumber_cpp/library/context/detail/ThreadSafeContextStorage/Clear.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>bool</type>
+    <name>Contains</name>
+    <anchorfile>cucumber_cpp/library/context/detail/ThreadSafeContextStorage/Contains.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string_view key)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Erase</name>
+    <anchorfile>cucumber_cpp/library/context/detail/ThreadSafeContextStorage/Erase.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string_view key)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::shared_ptr&lt;void&gt;</type>
+    <name>Get</name>
+    <anchorfile>cucumber_cpp/library/context/detail/ThreadSafeContextStorage/Get.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string_view key)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::context::Context</name>
+  <filename>cucumber_cpp/library/context/Context.md</filename>
+  <class kind="class">cucumber_cpp::library::context::Context::Context</class>
+  <class kind="class">cucumber_cpp::library::context::Context::operator=</class>
+  <class kind="class">cucumber_cpp::library::context::Context::Clear</class>
+  <class kind="class">cucumber_cpp::library::context::Context::Contains</class>
+  <class kind="class">cucumber_cpp::library::context::Context::EmplaceAt</class>
+  <class kind="class">cucumber_cpp::library::context::Context::Get</class>
+  <class kind="class">cucumber_cpp::library::context::Context::GetShared</class>
+  <class kind="class">cucumber_cpp::library::context::Context::InsertAt</class>
+  <class kind="class">cucumber_cpp::library::context::Context::InsertRefAt</class>
+  <class kind="class">cucumber_cpp::library::context::Context::SetShared</class>
+  <member kind="function">
+    <type>void</type>
+    <name>~Context</name>
+    <anchorfile>cucumber_cpp/library/context/Context/2destructor.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>std::shared_ptr&lt;T&gt;</type>
+    <name>Emplace</name>
+    <anchorfile>cucumber_cpp/library/context/Context/Emplace.md</anchorfile>
+    <anchor/>
+    <arglist>(Args...&amp;&amp; args)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::shared_ptr&lt;T&gt;</type>
+    <name>EmplaceAs</name>
+    <anchorfile>cucumber_cpp/library/context/Context/EmplaceAs.md</anchorfile>
+    <anchor/>
+    <arglist>(Args...&amp;&amp; args)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Insert</name>
+    <anchorfile>cucumber_cpp/library/context/Context/Insert.md</anchorfile>
+    <anchor/>
+    <arglist>(const T&amp; value)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>InsertAs</name>
+    <anchorfile>cucumber_cpp/library/context/Context/InsertAs.md</anchorfile>
+    <anchor/>
+    <arglist>(const U&amp; value)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>InsertRef</name>
+    <anchorfile>cucumber_cpp/library/context/Context/InsertRef.md</anchorfile>
+    <anchor/>
+    <arglist>(T&amp; ref)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>InsertRefAs</name>
+    <anchorfile>cucumber_cpp/library/context/Context/InsertRefAs.md</anchorfile>
+    <anchor/>
+    <arglist>(U&amp; ref)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::context::Context::Context</name>
+  <filename>cucumber_cpp/library/context/Context/2constructor-0a.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::context::Context::operator=</name>
+  <filename>cucumber_cpp/library/context/Context/operator_assign-05.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::context::Context::Clear</name>
+  <filename>cucumber_cpp/library/context/Context/Clear-04.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::context::Context::Contains</name>
+  <filename>cucumber_cpp/library/context/Context/Contains-05.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::context::Context::EmplaceAt</name>
+  <filename>cucumber_cpp/library/context/Context/EmplaceAt-04.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::context::Context::Get</name>
+  <filename>cucumber_cpp/library/context/Context/Get-06.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::context::Context::GetShared</name>
+  <filename>cucumber_cpp/library/context/Context/GetShared-0e.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::context::Context::InsertAt</name>
+  <filename>cucumber_cpp/library/context/Context/InsertAt-0e.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::context::Context::InsertRefAt</name>
+  <filename>cucumber_cpp/library/context/Context/InsertRefAt-06.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::context::Context::SetShared</name>
+  <filename>cucumber_cpp/library/context/Context/SetShared-040.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::context::ContextStorageFactory</name>
+  <filename>cucumber_cpp/library/context/ContextStorageFactory.md</filename>
+  <class kind="class">cucumber_cpp::library::context::ContextStorageFactory::Create</class>
+  <member kind="function">
+    <type>void</type>
+    <name>~ContextStorageFactory</name>
+    <anchorfile>cucumber_cpp/library/context/ContextStorageFactory/2destructor.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::context::ContextStorageFactory::Create</name>
+  <filename>cucumber_cpp/library/context/ContextStorageFactory/Create-0d.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::context::ContextStorageFactoryImpl</name>
+  <filename>cucumber_cpp/library/context/ContextStorageFactoryImpl.md</filename>
+  <class kind="class">cucumber_cpp::library::context::ContextStorageFactoryImpl::Create</class>
+  <member kind="function">
+    <type>void</type>
+    <name>~ContextStorageFactoryImpl</name>
+    <anchorfile>cucumber_cpp/library/context/ContextStorageFactoryImpl/2destructor.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::context::ContextStorageFactoryImpl::Create</name>
+  <filename>cucumber_cpp/library/context/ContextStorageFactoryImpl/Create-04.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::context::ContextStorageFactoryThreadSafe</name>
+  <filename>cucumber_cpp/library/context/ContextStorageFactoryThreadSafe.md</filename>
+  <class kind="class">cucumber_cpp::library::context::ContextStorageFactoryThreadSafe::Create</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::context::ContextStorageFactoryThreadSafe::Create</name>
+  <filename>cucumber_cpp/library/context/ContextStorageFactoryThreadSafe/Create-0d.md</filename>
+</compound>
+<compound kind="namespace">
+  <name>cucumber_cpp::library::detail</name>
+  <filename>cucumber_cpp/library/detail.md</filename>
+  <class kind="class">cucumber_cpp::library::detail::BodyCrtp</class>
+  <class kind="class">cucumber_cpp::library::detail::ParameterMapEntries</class>
+  <class kind="class">cucumber_cpp::library::detail::TransformParameterArg</class>
+  <member kind="function">
+    <type>void</type>
+    <name>HandleExceptions</name>
+    <anchorfile>cucumber_cpp/library/detail/HandleExceptions.md</anchorfile>
+    <anchor/>
+    <arglist>(util::TestStepResult&amp; testStepResult, Obj&amp; obj, Func func, Args...&amp;&amp; args)</arglist>
+  </member>
+  <member kind="function">
+    <type>T</type>
+    <name>TransformArg</name>
+    <anchorfile>cucumber_cpp/library/detail/TransformArg.md</anchorfile>
+    <anchor/>
+    <arglist>(const std::string&amp; parameterName, const cucumber::cucumber_expressions::ConvertFunctionArg&amp; parameterArgs)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::detail::BodyCrtp</name>
+  <filename>cucumber_cpp/library/detail/BodyCrtp.md</filename>
+  <member kind="function">
+    <type>void</type>
+    <name>Execute</name>
+    <anchorfile>cucumber_cpp/library/detail/BodyCrtp/Execute.md</anchorfile>
+    <anchor/>
+    <arglist>(const util::ExecuteArgs&amp; args)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::detail::ParameterMapEntries</name>
+  <filename>cucumber_cpp/library/detail/ParameterMapEntries.md</filename>
+  <member kind="function">
+    <type>void</type>
+    <name>ParameterMapEntries</name>
+    <anchorfile>cucumber_cpp/library/detail/ParameterMapEntries/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(std::initializer_list&lt;std::pair&lt;std::string_view, T&gt;&gt; entries)</arglist>
+  </member>
+  <member kind="function">
+    <type>const T&amp;</type>
+    <name>Lookup</name>
+    <anchorfile>cucumber_cpp/library/detail/ParameterMapEntries/Lookup.md</anchorfile>
+    <anchor/>
+    <arglist>(const std::string&amp; key)</arglist>
+  </member>
+  <member kind="function">
+    <type>const std::string&amp;</type>
+    <name>Regex</name>
+    <anchorfile>cucumber_cpp/library/detail/ParameterMapEntries/Regex.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::detail::TransformParameterArg</name>
+  <filename>cucumber_cpp/library/detail/TransformParameterArg-02.md</filename>
+</compound>
+<compound kind="namespace">
+  <name>cucumber_cpp::library::engine</name>
+  <filename>cucumber_cpp/library/engine.md</filename>
+  <class kind="class">cucumber_cpp::library::engine::OptionsOrMediaType</class>
+  <class kind="class">cucumber_cpp::library::engine::AttachOptions</class>
+  <class kind="class">cucumber_cpp::library::engine::ExecutionContext</class>
+  <class kind="class">cucumber_cpp::library::engine::GlobalHookImpl</class>
+  <class kind="class">cucumber_cpp::library::engine::HookBase</class>
+  <class kind="class">cucumber_cpp::library::engine::HookImpl</class>
+  <class kind="class">cucumber_cpp::library::engine::StepBase</class>
+  <class kind="class">cucumber_cpp::library::engine::StepPending</class>
+  <class kind="class">cucumber_cpp::library::engine::StepSkipped</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::engine::OptionsOrMediaType</name>
+  <filename>cucumber_cpp/library/engine/OptionsOrMediaType.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::engine::AttachOptions</name>
+  <filename>cucumber_cpp/library/engine/AttachOptions.md</filename>
+  <class kind="class">cucumber_cpp::library::engine::AttachOptions::fileName</class>
+  <class kind="class">cucumber_cpp::library::engine::AttachOptions::mediaType</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::engine::AttachOptions::fileName</name>
+  <filename>cucumber_cpp/library/engine/AttachOptions/fileName.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::engine::AttachOptions::mediaType</name>
+  <filename>cucumber_cpp/library/engine/AttachOptions/mediaType.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::engine::ExecutionContext</name>
+  <filename>cucumber_cpp/library/engine/ExecutionContext.md</filename>
+  <class kind="class">cucumber_cpp::library::engine::ExecutionContext::Attach</class>
+  <class kind="class">cucumber_cpp::library::engine::ExecutionContext::context</class>
+  <member kind="function">
+    <type>void</type>
+    <name>ExecutionContext</name>
+    <anchorfile>cucumber_cpp/library/engine/ExecutionContext/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(util::Broadcaster&amp; broadCaster, context::Context&amp; context, util::StepOrHookStarted stepOrHookStarted)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Link</name>
+    <anchorfile>cucumber_cpp/library/engine/ExecutionContext/Link.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string url, std::optional&lt;std::string&gt; title)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Log</name>
+    <anchorfile>cucumber_cpp/library/engine/ExecutionContext/Log.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string text)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Pending</name>
+    <anchorfile>cucumber_cpp/library/engine/ExecutionContext/Pending.md</anchorfile>
+    <anchor/>
+    <arglist>(const std::string&amp; message, cucumber::cucumber_expressions::SourceLocation current)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Skipped</name>
+    <anchorfile>cucumber_cpp/library/engine/ExecutionContext/Skipped.md</anchorfile>
+    <anchor/>
+    <arglist>(const std::string&amp; message, cucumber::cucumber_expressions::SourceLocation current)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::engine::ExecutionContext::Attach</name>
+  <filename>cucumber_cpp/library/engine/ExecutionContext/Attach-0d.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::engine::ExecutionContext::context</name>
+  <filename>cucumber_cpp/library/engine/ExecutionContext/context.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::engine::GlobalHookImpl</name>
+  <filename>cucumber_cpp/library/engine/GlobalHookImpl.md</filename>
+  <class kind="class">cucumber_cpp::library::engine::ExecutionContext::Attach</class>
+  <class kind="class">cucumber_cpp::library::engine::ExecutionContext::context</class>
+  <class kind="class">cucumber_cpp::library::engine::HookBase::hasError</class>
+  <member kind="function">
+    <type>void</type>
+    <name>GlobalHookImpl</name>
+    <anchorfile>cucumber_cpp/library/engine/GlobalHookImpl/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(util::Broadcaster&amp; broadCaster, context::Context&amp; context, util::StepOrHookStarted stepOrHookStarted, const std::optional&lt;util::ScenarioInfo&gt;&amp; scenarioInfo, bool hasError)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>SetUp</name>
+    <anchorfile>cucumber_cpp/library/engine/HookBase/SetUp.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>TearDown</name>
+    <anchorfile>cucumber_cpp/library/engine/HookBase/TearDown.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Link</name>
+    <anchorfile>cucumber_cpp/library/engine/ExecutionContext/Link.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string url, std::optional&lt;std::string&gt; title)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Log</name>
+    <anchorfile>cucumber_cpp/library/engine/ExecutionContext/Log.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string text)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Pending</name>
+    <anchorfile>cucumber_cpp/library/engine/ExecutionContext/Pending.md</anchorfile>
+    <anchor/>
+    <arglist>(const std::string&amp; message, cucumber::cucumber_expressions::SourceLocation current)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Skipped</name>
+    <anchorfile>cucumber_cpp/library/engine/ExecutionContext/Skipped.md</anchorfile>
+    <anchor/>
+    <arglist>(const std::string&amp; message, cucumber::cucumber_expressions::SourceLocation current)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::engine::HookBase</name>
+  <filename>cucumber_cpp/library/engine/HookBase.md</filename>
+  <class kind="class">cucumber_cpp::library::engine::ExecutionContext::Attach</class>
+  <class kind="class">cucumber_cpp::library::engine::ExecutionContext::context</class>
+  <class kind="class">cucumber_cpp::library::engine::HookBase::hasError</class>
+  <member kind="function">
+    <type>void</type>
+    <name>HookBase</name>
+    <anchorfile>cucumber_cpp/library/engine/HookBase/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(util::Broadcaster&amp; broadCaster, context::Context&amp; context, util::StepOrHookStarted stepOrHookStarted, bool hasError)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>~HookBase</name>
+    <anchorfile>cucumber_cpp/library/engine/HookBase/2destructor.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>SetUp</name>
+    <anchorfile>cucumber_cpp/library/engine/HookBase/SetUp.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>TearDown</name>
+    <anchorfile>cucumber_cpp/library/engine/HookBase/TearDown.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Link</name>
+    <anchorfile>cucumber_cpp/library/engine/ExecutionContext/Link.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string url, std::optional&lt;std::string&gt; title)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Log</name>
+    <anchorfile>cucumber_cpp/library/engine/ExecutionContext/Log.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string text)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Pending</name>
+    <anchorfile>cucumber_cpp/library/engine/ExecutionContext/Pending.md</anchorfile>
+    <anchor/>
+    <arglist>(const std::string&amp; message, cucumber::cucumber_expressions::SourceLocation current)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Skipped</name>
+    <anchorfile>cucumber_cpp/library/engine/ExecutionContext/Skipped.md</anchorfile>
+    <anchor/>
+    <arglist>(const std::string&amp; message, cucumber::cucumber_expressions::SourceLocation current)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::engine::HookBase::hasError</name>
+  <filename>cucumber_cpp/library/engine/HookBase/hasError.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::engine::HookImpl</name>
+  <filename>cucumber_cpp/library/engine/HookImpl.md</filename>
+  <class kind="class">cucumber_cpp::library::engine::ExecutionContext::Attach</class>
+  <class kind="class">cucumber_cpp::library::engine::ExecutionContext::context</class>
+  <class kind="class">cucumber_cpp::library::engine::HookBase::hasError</class>
+  <member kind="function">
+    <type>void</type>
+    <name>HookImpl</name>
+    <anchorfile>cucumber_cpp/library/engine/HookImpl/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(util::Broadcaster&amp; broadCaster, context::Context&amp; context, util::StepOrHookStarted stepOrHookStarted, std::optional&lt;util::ScenarioInfo&gt; scenarioInfo, bool hasError)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>SetUp</name>
+    <anchorfile>cucumber_cpp/library/engine/HookBase/SetUp.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>TearDown</name>
+    <anchorfile>cucumber_cpp/library/engine/HookBase/TearDown.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Link</name>
+    <anchorfile>cucumber_cpp/library/engine/ExecutionContext/Link.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string url, std::optional&lt;std::string&gt; title)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Log</name>
+    <anchorfile>cucumber_cpp/library/engine/ExecutionContext/Log.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string text)</arglist>
+  </member>
+  <member kind="function">
+    <type>const util::ScenarioInfo&amp;</type>
+    <name>ScenarioInfo</name>
+    <anchorfile>cucumber_cpp/library/engine/HookImpl/ScenarioInfo.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Pending</name>
+    <anchorfile>cucumber_cpp/library/engine/ExecutionContext/Pending.md</anchorfile>
+    <anchor/>
+    <arglist>(const std::string&amp; message, cucumber::cucumber_expressions::SourceLocation current)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Skipped</name>
+    <anchorfile>cucumber_cpp/library/engine/ExecutionContext/Skipped.md</anchorfile>
+    <anchor/>
+    <arglist>(const std::string&amp; message, cucumber::cucumber_expressions::SourceLocation current)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::engine::StepBase</name>
+  <filename>cucumber_cpp/library/engine/StepBase.md</filename>
+  <class kind="class">cucumber_cpp::library::engine::ExecutionContext::Attach</class>
+  <class kind="class">cucumber_cpp::library::engine::StepBase::Step</class>
+  <class kind="class">cucumber_cpp::library::engine::ExecutionContext::context</class>
+  <class kind="class">cucumber_cpp::library::engine::StepBase::dataTable</class>
+  <class kind="class">cucumber_cpp::library::engine::StepBase::docString</class>
+  <class kind="class">cucumber_cpp::library::engine::StepBase::nestedTestCaseRunner</class>
+  <member kind="function">
+    <type>void</type>
+    <name>StepBase</name>
+    <anchorfile>cucumber_cpp/library/engine/StepBase/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(const runtime::NestedTestCaseRunner&amp; nestedTestCaseRunner, util::Broadcaster&amp; broadCaster, context::Context&amp; context, util::StepOrHookStarted stepOrHookStarted, const std::optional&lt;util::Table&gt;&amp; dataTable, const std::optional&lt;util::DocString&gt;&amp; docString)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>~StepBase</name>
+    <anchorfile>cucumber_cpp/library/engine/StepBase/2destructor.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>SetUp</name>
+    <anchorfile>cucumber_cpp/library/engine/StepBase/SetUp.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>TearDown</name>
+    <anchorfile>cucumber_cpp/library/engine/StepBase/TearDown.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Link</name>
+    <anchorfile>cucumber_cpp/library/engine/ExecutionContext/Link.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string url, std::optional&lt;std::string&gt; title)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Log</name>
+    <anchorfile>cucumber_cpp/library/engine/ExecutionContext/Log.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string text)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Pending</name>
+    <anchorfile>cucumber_cpp/library/engine/ExecutionContext/Pending.md</anchorfile>
+    <anchor/>
+    <arglist>(const std::string&amp; message, cucumber::cucumber_expressions::SourceLocation current)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Skipped</name>
+    <anchorfile>cucumber_cpp/library/engine/ExecutionContext/Skipped.md</anchorfile>
+    <anchor/>
+    <arglist>(const std::string&amp; message, cucumber::cucumber_expressions::SourceLocation current)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::engine::StepBase::Step</name>
+  <filename>cucumber_cpp/library/engine/StepBase/Step-0c.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::engine::StepBase::dataTable</name>
+  <filename>cucumber_cpp/library/engine/StepBase/dataTable.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::engine::StepBase::docString</name>
+  <filename>cucumber_cpp/library/engine/StepBase/docString.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::engine::StepBase::nestedTestCaseRunner</name>
+  <filename>cucumber_cpp/library/engine/StepBase/nestedTestCaseRunner.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::engine::StepPending</name>
+  <filename>cucumber_cpp/library/engine/StepPending.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::engine::StepSkipped</name>
+  <filename>cucumber_cpp/library/engine/StepSkipped.md</filename>
+</compound>
+<compound kind="namespace">
+  <name>cucumber_cpp::library::formatter</name>
+  <filename>cucumber_cpp/library/formatter.md</filename>
+  <class kind="class">cucumber_cpp::library::formatter::ExternalFormatter</class>
+  <class kind="class">cucumber_cpp::library::formatter::Formatter</class>
+  <class kind="class">cucumber_cpp::library::formatter::JunitXmlFormatter</class>
+  <class kind="class">cucumber_cpp::library::formatter::MessageFormatter</class>
+  <class kind="class">cucumber_cpp::library::formatter::UsageFormatter</class>
+  <member kind="function">
+    <type>std::unique_ptr&lt;cucumber::pretty_formatter::Formatter&gt;</type>
+    <name>MakePrettyPrinter</name>
+    <anchorfile>cucumber_cpp/library/formatter/MakePrettyPrinter.md</anchorfile>
+    <anchor/>
+    <arglist>(const nlohmann::json&amp; options, std::ostream&amp; output)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::unique_ptr&lt;cucumber::pretty_formatter::Formatter&gt;</type>
+    <name>MakeProgressBarPrinter</name>
+    <anchorfile>cucumber_cpp/library/formatter/MakeProgressBarPrinter.md</anchorfile>
+    <anchor/>
+    <arglist>(const nlohmann::json&amp; options, std::ostream&amp; output)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::unique_ptr&lt;cucumber::pretty_formatter::Formatter&gt;</type>
+    <name>MakeProgressPrinter</name>
+    <anchorfile>cucumber_cpp/library/formatter/MakeProgressPrinter.md</anchorfile>
+    <anchor/>
+    <arglist>(const nlohmann::json&amp; options, std::ostream&amp; output)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::unique_ptr&lt;cucumber::pretty_formatter::Formatter&gt;</type>
+    <name>MakeSummaryPrinter</name>
+    <anchorfile>cucumber_cpp/library/formatter/MakeSummaryPrinter.md</anchorfile>
+    <anchor/>
+    <arglist>(const nlohmann::json&amp; options, std::ostream&amp; output)</arglist>
+  </member>
+</compound>
+<compound kind="namespace">
+  <name>cucumber_cpp::library::formatter::helper</name>
+  <filename>cucumber_cpp/library/formatter/helper.md</filename>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme</class>
+  <member kind="function">
+    <type>Theme</type>
+    <name>CreateCucumberTheme</name>
+    <anchorfile>cucumber_cpp/library/formatter/helper/CreateCucumberTheme.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>Theme</type>
+    <name>CreateEmptyTheme</name>
+    <anchorfile>cucumber_cpp/library/formatter/helper/CreateEmptyTheme.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>Theme</type>
+    <name>CreatePlainTheme</name>
+    <anchorfile>cucumber_cpp/library/formatter/helper/CreatePlainTheme.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>Theme</type>
+    <name>CreateTheme</name>
+    <anchorfile>cucumber_cpp/library/formatter/helper/CreateTheme.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string_view name)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::string</type>
+    <name>Unstyled</name>
+    <anchorfile>cucumber_cpp/library/formatter/helper/Unstyled.md</anchorfile>
+    <anchor/>
+    <arglist>(const std::string&amp; str)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme.md</filename>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::attachment</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::dataTable</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::docString</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::feature</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::location</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::rule</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::scenario</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::status</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::step</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::symbol</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::table</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::tag</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-0e.md</filename>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::all</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::border</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::content</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::all</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-0e/all.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::border</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-0e/border.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::content</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-0e/content.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-0ff.md</filename>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::all</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::content</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::delimiter</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::mediaType</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::all</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-0ff/all.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::content</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-0ff/content.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::delimiter</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-0ff/delimiter.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::mediaType</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-0ff/mediaType.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-05.md</filename>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::all</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::keyword</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::name</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::all</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-05/all.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::keyword</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-05/keyword.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::name</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-05/name.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-0c52.md</filename>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::all</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::keyword</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::name</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::all</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-0c52/all.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::keyword</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-0c52/keyword.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::name</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-0c52/name.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-03.md</filename>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::all</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::attempt</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::keyword</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::name</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::all</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-03/all.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::attempt</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-03/attempt.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::keyword</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-03/keyword.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::name</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-03/name.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-0c54.md</filename>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::all</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::icon</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::progress</class>
+  <member kind="function">
+    <type>fmt::text_style</type>
+    <name>All</name>
+    <anchorfile>cucumber_cpp/library/formatter/helper/Theme/_01record-0c54/All-02.md</anchorfile>
+    <anchor/>
+    <arglist>(cucumber::messages::TestStepResultStatus status, fmt::text_style defaultStyle)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::string</type>
+    <name>Icon</name>
+    <anchorfile>cucumber_cpp/library/formatter/helper/Theme/_01record-0c54/Icon-04.md</anchorfile>
+    <anchor/>
+    <arglist>(cucumber::messages::TestStepResultStatus status, std::string defaultIcon)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::string</type>
+    <name>Progress</name>
+    <anchorfile>cucumber_cpp/library/formatter/helper/Theme/_01record-0c54/Progress-03.md</anchorfile>
+    <anchor/>
+    <arglist>(cucumber::messages::TestStepResultStatus status, std::string defaultProgress)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::all</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-0c54/all-0c.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::icon</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-0c54/icon-05.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::progress</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-0c54/progress-0b.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-08.md</filename>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::argument</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::keyword</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::text</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::argument</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-08/argument.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::keyword</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-08/keyword.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::text</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-08/text.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-0fb.md</filename>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::bullet</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::bullet</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-0fb/bullet.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-04.md</filename>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::cornerBottomLeft</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::cornerBottomRight</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::cornerTopLeft</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::cornerTopRight</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::cross</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::dash</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::edgeBottomT</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::edgeLeftT</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::edgeRightT</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::edgeTopT</class>
+  <class kind="class">cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::vertical</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::cornerBottomLeft</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-04/cornerBottomLeft.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::cornerBottomRight</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-04/cornerBottomRight.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::cornerTopLeft</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-04/cornerTopLeft.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::cornerTopRight</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-04/cornerTopRight.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::cross</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-04/cross.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::dash</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-04/dash.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::edgeBottomT</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-04/edgeBottomT.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::edgeLeftT</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-04/edgeLeftT.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::edgeRightT</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-04/edgeRightT.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::edgeTopT</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-04/edgeTopT.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::&lt;unnamed record&gt;::vertical</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/_01record-04/vertical.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::attachment</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/attachment.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::dataTable</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/dataTable.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::docString</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/docString.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::feature</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/feature.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::location</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/location.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::rule</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/rule.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::scenario</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/scenario.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::status</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/status.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::step</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/step.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::symbol</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/symbol.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::table</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/table.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::helper::Theme::tag</name>
+  <filename>cucumber_cpp/library/formatter/helper/Theme/tag.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::ExternalFormatter</name>
+  <filename>cucumber_cpp/library/formatter/ExternalFormatter.md</filename>
+  <class kind="class">cucumber_cpp::library::util::Listener::operator=</class>
+  <member kind="function">
+    <type>void</type>
+    <name>ExternalFormatter</name>
+    <anchorfile>cucumber_cpp/library/formatter/ExternalFormatter/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(util::Broadcaster&amp; broadcaster, std::unique_ptr&lt;cucumber::pretty_formatter::Formatter&gt; formatter)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Invoke</name>
+    <anchorfile>cucumber_cpp/library/util/Listener/Invoke.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::messages::Envelope&amp; envelope)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::Formatter</name>
+  <filename>cucumber_cpp/library/formatter/Formatter.md</filename>
+  <class kind="class">cucumber_cpp::library::formatter::Formatter::Formatter</class>
+  <class kind="class">cucumber_cpp::library::util::Listener::operator=</class>
+  <class kind="class">cucumber_cpp::library::formatter::Formatter::formatOptions</class>
+  <class kind="class">cucumber_cpp::library::formatter::Formatter::outputStream</class>
+  <class kind="class">cucumber_cpp::library::formatter::Formatter::query</class>
+  <class kind="class">cucumber_cpp::library::formatter::Formatter::supportCodeLibrary</class>
+  <member kind="function">
+    <type>void</type>
+    <name>~Formatter</name>
+    <anchorfile>cucumber_cpp/library/formatter/Formatter/2destructor.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Invoke</name>
+    <anchorfile>cucumber_cpp/library/util/Listener/Invoke.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::messages::Envelope&amp; envelope)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>OnEnvelope</name>
+    <anchorfile>cucumber_cpp/library/formatter/Formatter/OnEnvelope.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::messages::Envelope&amp; envelope)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::Formatter::Formatter</name>
+  <filename>cucumber_cpp/library/formatter/Formatter/2constructor-07.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::Formatter::formatOptions</name>
+  <filename>cucumber_cpp/library/formatter/Formatter/formatOptions.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::Formatter::outputStream</name>
+  <filename>cucumber_cpp/library/formatter/Formatter/outputStream.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::Formatter::query</name>
+  <filename>cucumber_cpp/library/formatter/Formatter/query.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::Formatter::supportCodeLibrary</name>
+  <filename>cucumber_cpp/library/formatter/Formatter/supportCodeLibrary.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::JunitXmlFormatter</name>
+  <filename>cucumber_cpp/library/formatter/JunitXmlFormatter.md</filename>
+  <class kind="class">cucumber_cpp::library::util::Listener::operator=</class>
+  <class kind="class">cucumber_cpp::library::formatter::JunitXmlFormatter::name</class>
+  <class kind="class">cucumber_cpp::library::formatter::JunitXmlFormatter::JunitXmlFormatter</class>
+  <class kind="class">cucumber_cpp::library::formatter::Formatter::formatOptions</class>
+  <class kind="class">cucumber_cpp::library::formatter::Formatter::outputStream</class>
+  <class kind="class">cucumber_cpp::library::formatter::Formatter::query</class>
+  <class kind="class">cucumber_cpp::library::formatter::Formatter::supportCodeLibrary</class>
+  <member kind="function">
+    <type>void</type>
+    <name>Invoke</name>
+    <anchorfile>cucumber_cpp/library/util/Listener/Invoke.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::messages::Envelope&amp; envelope)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>OnEnvelope</name>
+    <anchorfile>cucumber_cpp/library/formatter/Formatter/OnEnvelope.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::messages::Envelope&amp; envelope)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::JunitXmlFormatter::name</name>
+  <filename>cucumber_cpp/library/formatter/JunitXmlFormatter/name.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::JunitXmlFormatter::JunitXmlFormatter</name>
+  <filename>cucumber_cpp/library/formatter/JunitXmlFormatter/2constructor.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::MessageFormatter</name>
+  <filename>cucumber_cpp/library/formatter/MessageFormatter.md</filename>
+  <class kind="class">cucumber_cpp::library::util::Listener::operator=</class>
+  <class kind="class">cucumber_cpp::library::formatter::MessageFormatter::name</class>
+  <class kind="class">cucumber_cpp::library::formatter::MessageFormatter::MessageFormatter</class>
+  <class kind="class">cucumber_cpp::library::formatter::Formatter::formatOptions</class>
+  <class kind="class">cucumber_cpp::library::formatter::Formatter::outputStream</class>
+  <class kind="class">cucumber_cpp::library::formatter::Formatter::query</class>
+  <class kind="class">cucumber_cpp::library::formatter::Formatter::supportCodeLibrary</class>
+  <member kind="function">
+    <type>void</type>
+    <name>Invoke</name>
+    <anchorfile>cucumber_cpp/library/util/Listener/Invoke.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::messages::Envelope&amp; envelope)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>OnEnvelope</name>
+    <anchorfile>cucumber_cpp/library/formatter/Formatter/OnEnvelope.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::messages::Envelope&amp; envelope)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::MessageFormatter::name</name>
+  <filename>cucumber_cpp/library/formatter/MessageFormatter/name.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::MessageFormatter::MessageFormatter</name>
+  <filename>cucumber_cpp/library/formatter/MessageFormatter/2constructor.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::UsageFormatter</name>
+  <filename>cucumber_cpp/library/formatter/UsageFormatter.md</filename>
+  <class kind="class">cucumber_cpp::library::util::Listener::operator=</class>
+  <class kind="class">cucumber_cpp::library::formatter::UsageFormatter::name</class>
+  <class kind="class">cucumber_cpp::library::formatter::UsageFormatter::UsageFormatter</class>
+  <class kind="class">cucumber_cpp::library::formatter::Formatter::formatOptions</class>
+  <class kind="class">cucumber_cpp::library::formatter::Formatter::outputStream</class>
+  <class kind="class">cucumber_cpp::library::formatter::Formatter::query</class>
+  <class kind="class">cucumber_cpp::library::formatter::Formatter::supportCodeLibrary</class>
+  <member kind="function">
+    <type>void</type>
+    <name>Invoke</name>
+    <anchorfile>cucumber_cpp/library/util/Listener/Invoke.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::messages::Envelope&amp; envelope)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>OnEnvelope</name>
+    <anchorfile>cucumber_cpp/library/formatter/Formatter/OnEnvelope.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::messages::Envelope&amp; envelope)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::UsageFormatter::name</name>
+  <filename>cucumber_cpp/library/formatter/UsageFormatter/name.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::formatter::UsageFormatter::UsageFormatter</name>
+  <filename>cucumber_cpp/library/formatter/UsageFormatter/2constructor.md</filename>
+</compound>
+<compound kind="namespace">
+  <name>cucumber_cpp::library::plugin</name>
+  <filename>cucumber_cpp/library/plugin.md</filename>
+  <class kind="class">cucumber_cpp::library::plugin::CcrRegisterFn</class>
+  <class kind="class">cucumber_cpp::library::plugin::DynamicLibrary</class>
+  <class kind="class">cucumber_cpp::library::plugin::DynamicLibraryManager</class>
+  <class kind="class">cucumber_cpp::library::plugin::HookLoader</class>
+  <class kind="class">cucumber_cpp::library::plugin::ParameterLoader</class>
+  <class kind="class">cucumber_cpp::library::plugin::PluginError</class>
+  <class kind="class">cucumber_cpp::library::plugin::PluginHostContext</class>
+  <class kind="class">cucumber_cpp::library::plugin::StepLoader</class>
+  <class kind="class">cucumber_cpp::library::plugin::pluginAbiVersion</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::plugin::CcrRegisterFn</name>
+  <filename>cucumber_cpp/library/plugin/CcrRegisterFn.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::plugin::DynamicLibrary</name>
+  <filename>cucumber_cpp/library/plugin/DynamicLibrary.md</filename>
+  <class kind="class">cucumber_cpp::library::plugin::DynamicLibrary::DynamicLibrary</class>
+  <class kind="class">cucumber_cpp::library::plugin::DynamicLibrary::operator=</class>
+  <member kind="function">
+    <type>void</type>
+    <name>~DynamicLibrary</name>
+    <anchorfile>cucumber_cpp/library/plugin/DynamicLibrary/2destructor.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>FnPtr</type>
+    <name>GetSymbol</name>
+    <anchorfile>cucumber_cpp/library/plugin/DynamicLibrary/GetSymbol.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string_view name)</arglist>
+  </member>
+  <member kind="function">
+    <type>const std::filesystem::path&amp;</type>
+    <name>Path</name>
+    <anchorfile>cucumber_cpp/library/plugin/DynamicLibrary/Path.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>std::string_view</type>
+    <name>PlatformExtension</name>
+    <anchorfile>cucumber_cpp/library/plugin/DynamicLibrary/PlatformExtension.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::plugin::DynamicLibrary::DynamicLibrary</name>
+  <filename>cucumber_cpp/library/plugin/DynamicLibrary/2constructor-09.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::plugin::DynamicLibrary::operator=</name>
+  <filename>cucumber_cpp/library/plugin/DynamicLibrary/operator_assign-00.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::plugin::DynamicLibraryManager</name>
+  <filename>cucumber_cpp/library/plugin/DynamicLibraryManager.md</filename>
+  <member kind="function">
+    <type>void</type>
+    <name>Load</name>
+    <anchorfile>cucumber_cpp/library/plugin/DynamicLibraryManager/Load.md</anchorfile>
+    <anchor/>
+    <arglist>(const std::vector&lt;std::string&gt;&amp; paths)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>UnloadAll</name>
+    <anchorfile>cucumber_cpp/library/plugin/DynamicLibraryManager/UnloadAll.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::plugin::HookLoader</name>
+  <filename>cucumber_cpp/library/plugin/HookLoader.md</filename>
+  <member kind="function">
+    <type>void</type>
+    <name>Load</name>
+    <anchorfile>cucumber_cpp/library/plugin/HookLoader/Load.md</anchorfile>
+    <anchor/>
+    <arglist>(support::HookRegistry&amp; hookRegistry)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::plugin::ParameterLoader</name>
+  <filename>cucumber_cpp/library/plugin/ParameterLoader.md</filename>
+  <member kind="function">
+    <type>void</type>
+    <name>Load</name>
+    <anchorfile>cucumber_cpp/library/plugin/ParameterLoader/Load.md</anchorfile>
+    <anchor/>
+    <arglist>(const support::DefinitionRegistration&amp; registration, cucumber::cucumber_expressions::ParameterRegistry&amp; parameterRegistry)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::plugin::PluginError</name>
+  <filename>cucumber_cpp/library/plugin/PluginError.md</filename>
+  <class kind="class">cucumber_cpp::library::plugin::PluginError::operator=</class>
+  <class kind="class">cucumber_cpp::library::plugin::PluginError::PluginError</class>
+  <member kind="function">
+    <type>const char*</type>
+    <name>what</name>
+    <anchorfile>cucumber_cpp/library/plugin/PluginError/what.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::plugin::PluginError::operator=</name>
+  <filename>cucumber_cpp/library/plugin/PluginError/operator_assign-0c.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::plugin::PluginError::PluginError</name>
+  <filename>cucumber_cpp/library/plugin/PluginError/PluginError.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::plugin::PluginHostContext</name>
+  <filename>cucumber_cpp/library/plugin/PluginHostContext.md</filename>
+  <class kind="class">cucumber_cpp::library::plugin::PluginHostContext::abiVersion</class>
+  <class kind="class">cucumber_cpp::library::plugin::PluginHostContext::converterMap</class>
+  <class kind="class">cucumber_cpp::library::plugin::PluginHostContext::registration</class>
+  <class kind="class">cucumber_cpp::library::plugin::PluginHostContext::stopwatch</class>
+  <class kind="class">cucumber_cpp::library::plugin::PluginHostContext::structSize</class>
+  <class kind="class">cucumber_cpp::library::plugin::PluginHostContext::timestampGenerator</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::plugin::PluginHostContext::abiVersion</name>
+  <filename>cucumber_cpp/library/plugin/PluginHostContext/abiVersion.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::plugin::PluginHostContext::converterMap</name>
+  <filename>cucumber_cpp/library/plugin/PluginHostContext/converterMap.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::plugin::PluginHostContext::registration</name>
+  <filename>cucumber_cpp/library/plugin/PluginHostContext/registration.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::plugin::PluginHostContext::stopwatch</name>
+  <filename>cucumber_cpp/library/plugin/PluginHostContext/stopwatch.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::plugin::PluginHostContext::structSize</name>
+  <filename>cucumber_cpp/library/plugin/PluginHostContext/structSize.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::plugin::PluginHostContext::timestampGenerator</name>
+  <filename>cucumber_cpp/library/plugin/PluginHostContext/timestampGenerator.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::plugin::StepLoader</name>
+  <filename>cucumber_cpp/library/plugin/StepLoader.md</filename>
+  <member kind="function">
+    <type>void</type>
+    <name>Load</name>
+    <anchorfile>cucumber_cpp/library/plugin/StepLoader/Load.md</anchorfile>
+    <anchor/>
+    <arglist>(support::StepRegistry&amp; stepRegistry)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::plugin::pluginAbiVersion</name>
+  <filename>cucumber_cpp/library/plugin/pluginAbiVersion.md</filename>
+</compound>
+<compound kind="namespace">
+  <name>cucumber_cpp::library::runtime</name>
+  <filename>cucumber_cpp/library/runtime.md</filename>
+  <class kind="class">cucumber_cpp::library::runtime::Coordinator</class>
+  <class kind="class">cucumber_cpp::library::runtime::GlobalHookError</class>
+  <class kind="class">cucumber_cpp::library::runtime::NestedTestCaseRunner</class>
+  <class kind="class">cucumber_cpp::library::runtime::SerialRuntimeAdapter</class>
+  <class kind="class">cucumber_cpp::library::runtime::TestCaseRunner</class>
+  <class kind="class">cucumber_cpp::library::runtime::Worker</class>
+  <member kind="function">
+    <type>std::unique_ptr&lt;support::Runtime&gt;</type>
+    <name>MakeRuntime</name>
+    <anchorfile>cucumber_cpp/library/runtime/MakeRuntime.md</anchorfile>
+    <anchor/>
+    <arglist>(const support::RunOptions::Runtime&amp; options, util::Broadcaster&amp; broadcaster, const std::list&lt;support::PickleSource&gt;&amp; sourcedPickles, support::SupportCodeLibrary&amp; supportCodeLibrary, cucumber::gherkin::IdGeneratorPtr idGenerator, context::Context&amp; programContext)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::runtime::Coordinator</name>
+  <filename>cucumber_cpp/library/runtime/Coordinator.md</filename>
+  <member kind="function">
+    <type>void</type>
+    <name>Coordinator</name>
+    <anchorfile>cucumber_cpp/library/runtime/Coordinator/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string testRunStartedId, util::Broadcaster&amp; broadcaster, cucumber::gherkin::IdGeneratorPtr idGenerator, std::unique_ptr&lt;support::RuntimeAdapter&gt;&amp;&amp; runtimeAdapter, support::SupportCodeLibrary&amp; supportCodeLibrary)</arglist>
+  </member>
+  <member kind="function">
+    <type>bool</type>
+    <name>Run</name>
+    <anchorfile>cucumber_cpp/library/runtime/Coordinator/Run.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::runtime::GlobalHookError</name>
+  <filename>cucumber_cpp/library/runtime/GlobalHookError.md</filename>
+  <class kind="class">cucumber_cpp::library::runtime::GlobalHookError::operator=</class>
+  <class kind="class">cucumber_cpp::library::runtime::GlobalHookError::GlobalHookError</class>
+  <member kind="function">
+    <type>const char*</type>
+    <name>what</name>
+    <anchorfile>cucumber_cpp/library/runtime/GlobalHookError/what.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::runtime::GlobalHookError::operator=</name>
+  <filename>cucumber_cpp/library/runtime/GlobalHookError/operator_assign-02.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::runtime::GlobalHookError::GlobalHookError</name>
+  <filename>cucumber_cpp/library/runtime/GlobalHookError/GlobalHookError.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::runtime::NestedTestCaseRunner</name>
+  <filename>cucumber_cpp/library/runtime/NestedTestCaseRunner.md</filename>
+  <class kind="class">cucumber_cpp::library::runtime::NestedTestCaseRunner::Step</class>
+  <member kind="function">
+    <type>void</type>
+    <name>NestedTestCaseRunner</name>
+    <anchorfile>cucumber_cpp/library/runtime/NestedTestCaseRunner/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(std::size_t nesting, const support::SupportCodeLibrary&amp; supportCodeLibrary, util::Broadcaster&amp; broadcaster, context::Context&amp; testCaseContext, util::TestStepStarted testStepStarted)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::runtime::NestedTestCaseRunner::Step</name>
+  <filename>cucumber_cpp/library/runtime/NestedTestCaseRunner/Step-00.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::runtime::SerialRuntimeAdapter</name>
+  <filename>cucumber_cpp/library/runtime/SerialRuntimeAdapter.md</filename>
+  <member kind="function">
+    <type>void</type>
+    <name>SerialRuntimeAdapter</name>
+    <anchorfile>cucumber_cpp/library/runtime/SerialRuntimeAdapter/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string testRunStartedId, util::Broadcaster&amp; broadcaster, cucumber::gherkin::IdGeneratorPtr idGenerator, const std::list&lt;support::PickleSource&gt;&amp; sourcedPickles, const support::RunOptions::Runtime&amp; options, support::SupportCodeLibrary&amp; supportCodeLibrary, context::Context&amp; programContext)</arglist>
+  </member>
+  <member kind="function">
+    <type>bool</type>
+    <name>Run</name>
+    <anchorfile>cucumber_cpp/library/runtime/SerialRuntimeAdapter/Run.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::runtime::TestCaseRunner</name>
+  <filename>cucumber_cpp/library/runtime/TestCaseRunner.md</filename>
+  <member kind="function">
+    <type>void</type>
+    <name>TestCaseRunner</name>
+    <anchorfile>cucumber_cpp/library/runtime/TestCaseRunner/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(util::Broadcaster&amp; broadcaster, cucumber::gherkin::IdGeneratorPtr idGenerator, const cucumber::messages::GherkinDocument&amp; gherkinDocument, const cucumber::messages::Pickle&amp; pickle, const cucumber::messages::TestCase&amp; testCase, std::size_t retries, bool skip, support::SupportCodeLibrary&amp; supportCodeLibrary, context::Context&amp; testSuiteContext, std::optional&lt;std::size_t&gt; repeat)</arglist>
+  </member>
+  <member kind="function">
+    <type>cucumber::messages::TestStepResult</type>
+    <name>GetWorstStepResult</name>
+    <anchorfile>cucumber_cpp/library/runtime/TestCaseRunner/GetWorstStepResult.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>bool</type>
+    <name>IsSkippingSteps</name>
+    <anchorfile>cucumber_cpp/library/runtime/TestCaseRunner/IsSkippingSteps.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>cucumber::messages::TestStepResultStatus</type>
+    <name>Run</name>
+    <anchorfile>cucumber_cpp/library/runtime/TestCaseRunner/Run.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>bool</type>
+    <name>RunAttempt</name>
+    <anchorfile>cucumber_cpp/library/runtime/TestCaseRunner/RunAttempt.md</anchorfile>
+    <anchor/>
+    <arglist>(std::size_t attempt, bool moreAttemptsAvailable)</arglist>
+  </member>
+  <member kind="function">
+    <type>cucumber::messages::TestStepResult</type>
+    <name>RunHook</name>
+    <anchorfile>cucumber_cpp/library/runtime/TestCaseRunner/RunHook.md</anchorfile>
+    <anchor/>
+    <arglist>(const support::HookRegistry::Definition&amp; hookDefinition, bool isBeforeHook, context::Context&amp; testCaseContext, const cucumber::messages::TestStepStarted&amp; testStepStarted, bool hasError)</arglist>
+  </member>
+  <member kind="function">
+    <type>cucumber::messages::TestStepResult</type>
+    <name>RunStep</name>
+    <anchorfile>cucumber_cpp/library/runtime/TestCaseRunner/RunStep.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::messages::PickleStep&amp; pickleStep, const cucumber::messages::TestStep&amp; testStep, context::Context&amp; testCaseContext, const cucumber::messages::TestStepStarted&amp; testStepStarted)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::vector&lt;cucumber::messages::TestStepResult&gt;</type>
+    <name>RunStepHooks</name>
+    <anchorfile>cucumber_cpp/library/runtime/TestCaseRunner/RunStepHooks.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::messages::PickleStep&amp; pickleStep, util::HookType hookType, context::Context&amp; testCaseContext, const cucumber::messages::TestStepStarted&amp; testStepStarted)</arglist>
+  </member>
+  <member kind="function">
+    <type>bool</type>
+    <name>ShouldSkipHook</name>
+    <anchorfile>cucumber_cpp/library/runtime/TestCaseRunner/ShouldSkipHook.md</anchorfile>
+    <anchor/>
+    <arglist>(bool isBeforeHook)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::runtime::Worker</name>
+  <filename>cucumber_cpp/library/runtime/Worker.md</filename>
+  <member kind="function">
+    <type>void</type>
+    <name>Worker</name>
+    <anchorfile>cucumber_cpp/library/runtime/Worker/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string_view testRunStartedId, util::Broadcaster&amp; broadcaster, cucumber::gherkin::IdGeneratorPtr idGenerator, const support::RunOptions::Runtime&amp; options, support::SupportCodeLibrary&amp; supportCodeLibrary, context::Context&amp; programContext)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::vector&lt;cucumber::messages::TestStepResult&gt;</type>
+    <name>RunAfterAllHooks</name>
+    <anchorfile>cucumber_cpp/library/runtime/Worker/RunAfterAllHooks.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>std::vector&lt;cucumber::messages::TestStepResult&gt;</type>
+    <name>RunBeforeAllHooks</name>
+    <anchorfile>cucumber_cpp/library/runtime/Worker/RunBeforeAllHooks.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>bool</type>
+    <name>RunTestCase</name>
+    <anchorfile>cucumber_cpp/library/runtime/Worker/RunTestCase.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::messages::GherkinDocument&amp; gherkinDocument, const assemble::AssembledTestCase&amp; assembledTestCase, context::Context&amp; testSuiteContext, bool failing)</arglist>
+  </member>
+  <member kind="function">
+    <type>bool</type>
+    <name>RunTestSuite</name>
+    <anchorfile>cucumber_cpp/library/runtime/Worker/RunTestSuite.md</anchorfile>
+    <anchor/>
+    <arglist>(const assemble::AssembledTestSuite&amp; assembledTestSuite, bool failing)</arglist>
+  </member>
+</compound>
+<compound kind="namespace">
+  <name>cucumber_cpp::library::support</name>
+  <filename>cucumber_cpp/library/support.md</filename>
+  <class kind="class">cucumber_cpp::library::support::Entry</class>
+  <class kind="class">cucumber_cpp::library::support::DefinitionRegistration</class>
+  <class kind="class">cucumber_cpp::library::support::GlobalHook</class>
+  <class kind="class">cucumber_cpp::library::support::Hook</class>
+  <class kind="class">cucumber_cpp::library::support::HookEntry</class>
+  <class kind="class">cucumber_cpp::library::support::HookMatch</class>
+  <class kind="class">cucumber_cpp::library::support::HookRegistry</class>
+  <class kind="class">cucumber_cpp::library::support::PickleSource</class>
+  <class kind="class">cucumber_cpp::library::support::RunOptions</class>
+  <class kind="class">cucumber_cpp::library::support::Runtime</class>
+  <class kind="class">cucumber_cpp::library::support::RuntimeAdapter</class>
+  <class kind="class">cucumber_cpp::library::support::SourceLocationOrder</class>
+  <class kind="class">cucumber_cpp::library::support::StepMatch</class>
+  <class kind="class">cucumber_cpp::library::support::StepRegistry</class>
+  <class kind="class">cucumber_cpp::library::support::StepStringRegistration</class>
+  <class kind="class">cucumber_cpp::library::support::SupportCodeLibrary</class>
+  <class kind="class">cucumber_cpp::library::support::UndefinedParameters</class>
+  <class kind="class">cucumber_cpp::library::support::ExpressionPatternType</class>
+  <class kind="class">cucumber_cpp::library::support::StepType</class>
+  <member kind="function">
+    <type>std::string</type>
+    <name>EscapeRegex</name>
+    <anchorfile>cucumber_cpp/library/support/EscapeRegex.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string_view text)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::string</type>
+    <name>KeysToRegex</name>
+    <anchorfile>cucumber_cpp/library/support/KeysToRegex.md</anchorfile>
+    <anchor/>
+    <arglist>(std::vector&lt;std::string_view&gt; keys)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>MatchStepDefinitions</name>
+    <anchorfile>cucumber_cpp/library/support/MatchStepDefinitions.md</anchorfile>
+    <anchor/>
+    <arglist>(cucumber::messages::TestStep&amp; testStep, const std::list&lt;StepRegistry::Definition&gt;&amp; stepDefinitions, const std::string&amp; text)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::Entry</name>
+  <filename>cucumber_cpp/library/support/Entry.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::DefinitionRegistration</name>
+  <filename>cucumber_cpp/library/support/DefinitionRegistration.md</filename>
+  <class kind="class">cucumber_cpp::library::support::DefinitionRegistration::Register</class>
+  <member kind="function">
+    <type>void</type>
+    <name>ForEachRegisteredEntry</name>
+    <anchorfile>cucumber_cpp/library/support/DefinitionRegistration/ForEachRegisteredEntry.md</anchorfile>
+    <anchor/>
+    <arglist>(const T&amp; func)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>ForEachRegisteredStep</name>
+    <anchorfile>cucumber_cpp/library/support/DefinitionRegistration/ForEachRegisteredStep.md</anchorfile>
+    <anchor/>
+    <arglist>(const T&amp; func)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::vector&lt;HookEntry&gt;</type>
+    <name>GetHooks</name>
+    <anchorfile>cucumber_cpp/library/support/DefinitionRegistration/GetHooks.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>std::set&lt;cucumber::cucumber_expressions::CustomParameterEntry, std::less&lt;&gt;&gt;</type>
+    <name>GetRegisteredParameters</name>
+    <anchorfile>cucumber_cpp/library/support/DefinitionRegistration/GetRegisteredParameters.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>LoadIds</name>
+    <anchorfile>cucumber_cpp/library/support/DefinitionRegistration/LoadIds.md</anchorfile>
+    <anchor/>
+    <arglist>(cucumber::gherkin::IdGeneratorPtr idGenerator)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>RegisterPlugin</name>
+    <anchorfile>cucumber_cpp/library/support/DefinitionRegistration/RegisterPlugin.md</anchorfile>
+    <anchor/>
+    <arglist>(DefinitionRegistration&amp; plugin)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>TakeSnapshot</name>
+    <anchorfile>cucumber_cpp/library/support/DefinitionRegistration/TakeSnapshot.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>UnregisterPlugins</name>
+    <anchorfile>cucumber_cpp/library/support/DefinitionRegistration/UnregisterPlugins.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>DefinitionRegistration&amp;</type>
+    <name>Instance</name>
+    <anchorfile>cucumber_cpp/library/support/DefinitionRegistration/Instance.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::DefinitionRegistration::Register</name>
+  <filename>cucumber_cpp/library/support/DefinitionRegistration/Register-0b6c.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::GlobalHook</name>
+  <filename>cucumber_cpp/library/support/GlobalHook.md</filename>
+  <class kind="class">cucumber_cpp::library::support::GlobalHook::name</class>
+  <class kind="class">cucumber_cpp::library::support::GlobalHook::order</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::GlobalHook::name</name>
+  <filename>cucumber_cpp/library/support/GlobalHook/name.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::GlobalHook::order</name>
+  <filename>cucumber_cpp/library/support/GlobalHook/order.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::Hook</name>
+  <filename>cucumber_cpp/library/support/Hook.md</filename>
+  <class kind="class">cucumber_cpp::library::support::Hook::expression</class>
+  <class kind="class">cucumber_cpp::library::support::Hook::name</class>
+  <class kind="class">cucumber_cpp::library::support::Hook::order</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::Hook::expression</name>
+  <filename>cucumber_cpp/library/support/Hook/expression.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::Hook::name</name>
+  <filename>cucumber_cpp/library/support/Hook/name.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::Hook::order</name>
+  <filename>cucumber_cpp/library/support/Hook/order.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::HookEntry</name>
+  <filename>cucumber_cpp/library/support/HookEntry.md</filename>
+  <class kind="class">cucumber_cpp::library::support::HookEntry::HookEntry</class>
+  <class kind="class">cucumber_cpp::library::support::HookEntry::expression</class>
+  <class kind="class">cucumber_cpp::library::support::HookEntry::factory</class>
+  <class kind="class">cucumber_cpp::library::support::HookEntry::id</class>
+  <class kind="class">cucumber_cpp::library::support::HookEntry::name</class>
+  <class kind="class">cucumber_cpp::library::support::HookEntry::order</class>
+  <class kind="class">cucumber_cpp::library::support::HookEntry::sourceLocation</class>
+  <class kind="class">cucumber_cpp::library::support::HookEntry::type</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::HookEntry::HookEntry</name>
+  <filename>cucumber_cpp/library/support/HookEntry/2constructor-06.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::HookEntry::expression</name>
+  <filename>cucumber_cpp/library/support/HookEntry/expression.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::HookEntry::factory</name>
+  <filename>cucumber_cpp/library/support/HookEntry/factory.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::HookEntry::id</name>
+  <filename>cucumber_cpp/library/support/HookEntry/id.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::HookEntry::name</name>
+  <filename>cucumber_cpp/library/support/HookEntry/name.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::HookEntry::order</name>
+  <filename>cucumber_cpp/library/support/HookEntry/order.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::HookEntry::sourceLocation</name>
+  <filename>cucumber_cpp/library/support/HookEntry/sourceLocation.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::HookEntry::type</name>
+  <filename>cucumber_cpp/library/support/HookEntry/type.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::HookMatch</name>
+  <filename>cucumber_cpp/library/support/HookMatch.md</filename>
+  <class kind="class">cucumber_cpp::library::support::HookMatch::factory</class>
+  <member kind="function">
+    <type>void</type>
+    <name>HookMatch</name>
+    <anchorfile>cucumber_cpp/library/support/HookMatch/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(util::HookFactory factory)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::HookMatch::factory</name>
+  <filename>cucumber_cpp/library/support/HookMatch/factory.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::HookRegistry</name>
+  <filename>cucumber_cpp/library/support/HookRegistry.md</filename>
+  <class kind="class">cucumber_cpp::library::support::HookRegistry::Definition</class>
+  <member kind="function">
+    <type>void</type>
+    <name>HookRegistry</name>
+    <anchorfile>cucumber_cpp/library/support/HookRegistry/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(cucumber::gherkin::IdGeneratorPtr idGenerator)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::vector&lt;std::string&gt;</type>
+    <name>FindIds</name>
+    <anchorfile>cucumber_cpp/library/support/HookRegistry/FindIds.md</anchorfile>
+    <anchor/>
+    <arglist>(util::HookType hookType, const std::set&lt;std::string, std::less&lt;&gt;&gt;&amp; tags)</arglist>
+  </member>
+  <member kind="function">
+    <type>const Definition&amp;</type>
+    <name>GetDefinitionById</name>
+    <anchorfile>cucumber_cpp/library/support/HookRegistry/GetDefinitionById.md</anchorfile>
+    <anchor/>
+    <arglist>(const std::string&amp; id)</arglist>
+  </member>
+  <member kind="function">
+    <type>util::HookFactory</type>
+    <name>GetFactoryById</name>
+    <anchorfile>cucumber_cpp/library/support/HookRegistry/GetFactoryById.md</anchorfile>
+    <anchor/>
+    <arglist>(const std::string&amp; id)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::vector&lt;util::HookData&gt;</type>
+    <name>HooksByType</name>
+    <anchorfile>cucumber_cpp/library/support/HookRegistry/HooksByType.md</anchorfile>
+    <anchor/>
+    <arglist>(util::HookType hookType)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>LoadHooks</name>
+    <anchorfile>cucumber_cpp/library/support/HookRegistry/LoadHooks.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>std::size_t</type>
+    <name>Size</name>
+    <anchorfile>cucumber_cpp/library/support/HookRegistry/Size.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::HookRegistry::Definition</name>
+  <filename>cucumber_cpp/library/support/HookRegistry/Definition.md</filename>
+  <class kind="class">cucumber_cpp::library::support::HookRegistry::Definition::data</class>
+  <class kind="class">cucumber_cpp::library::support::HookRegistry::Definition::factory</class>
+  <class kind="class">cucumber_cpp::library::support::HookRegistry::Definition::tagExpression</class>
+  <member kind="function">
+    <type>void</type>
+    <name>Definition</name>
+    <anchorfile>cucumber_cpp/library/support/HookRegistry/Definition/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string id, util::HookType type, std::optional&lt;std::string_view&gt; expression, std::optional&lt;std::string_view&gt; name, util::HookFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::HookRegistry::Definition::data</name>
+  <filename>cucumber_cpp/library/support/HookRegistry/Definition/data.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::HookRegistry::Definition::factory</name>
+  <filename>cucumber_cpp/library/support/HookRegistry/Definition/factory.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::HookRegistry::Definition::tagExpression</name>
+  <filename>cucumber_cpp/library/support/HookRegistry/Definition/tagExpression.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::PickleSource</name>
+  <filename>cucumber_cpp/library/support/PickleSource.md</filename>
+  <class kind="class">cucumber_cpp::library::support::PickleSource::gherkinDocument</class>
+  <class kind="class">cucumber_cpp::library::support::PickleSource::location</class>
+  <class kind="class">cucumber_cpp::library::support::PickleSource::pickle</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::PickleSource::gherkinDocument</name>
+  <filename>cucumber_cpp/library/support/PickleSource/gherkinDocument.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::PickleSource::location</name>
+  <filename>cucumber_cpp/library/support/PickleSource/location.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::PickleSource::pickle</name>
+  <filename>cucumber_cpp/library/support/PickleSource/pickle.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::RunOptions</name>
+  <filename>cucumber_cpp/library/support/RunOptions.md</filename>
+  <class kind="class">cucumber_cpp::library::support::RunOptions::RunEnvironment</class>
+  <class kind="class">cucumber_cpp::library::support::RunOptions::Runtime</class>
+  <class kind="class">cucumber_cpp::library::support::RunOptions::Sources</class>
+  <class kind="class">cucumber_cpp::library::support::RunOptions::Ordering</class>
+  <class kind="class">cucumber_cpp::library::support::RunOptions::runEnvironment</class>
+  <class kind="class">cucumber_cpp::library::support::RunOptions::runtime</class>
+  <class kind="class">cucumber_cpp::library::support::RunOptions::sources</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::RunOptions::RunEnvironment</name>
+  <filename>cucumber_cpp/library/support/RunOptions/RunEnvironment-079.md</filename>
+  <class kind="class">cucumber_cpp::library::support::RunOptions::RunEnvironment::cwd</class>
+  <class kind="class">cucumber_cpp::library::support::RunOptions::RunEnvironment::env</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::RunOptions::RunEnvironment::cwd</name>
+  <filename>cucumber_cpp/library/support/RunOptions/RunEnvironment-079/cwd.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::RunOptions::RunEnvironment::env</name>
+  <filename>cucumber_cpp/library/support/RunOptions/RunEnvironment-079/env.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::RunOptions::Runtime</name>
+  <filename>cucumber_cpp/library/support/RunOptions/Runtime-07.md</filename>
+  <class kind="class">cucumber_cpp::library::support::RunOptions::Runtime::dryRun</class>
+  <class kind="class">cucumber_cpp::library::support::RunOptions::Runtime::failFast</class>
+  <class kind="class">cucumber_cpp::library::support::RunOptions::Runtime::failGlobalHookFast</class>
+  <class kind="class">cucumber_cpp::library::support::RunOptions::Runtime::featureHooks</class>
+  <class kind="class">cucumber_cpp::library::support::RunOptions::Runtime::repeat</class>
+  <class kind="class">cucumber_cpp::library::support::RunOptions::Runtime::repeatTagExpression</class>
+  <class kind="class">cucumber_cpp::library::support::RunOptions::Runtime::retry</class>
+  <class kind="class">cucumber_cpp::library::support::RunOptions::Runtime::retryTagExpression</class>
+  <class kind="class">cucumber_cpp::library::support::RunOptions::Runtime::strict</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::RunOptions::Runtime::dryRun</name>
+  <filename>cucumber_cpp/library/support/RunOptions/Runtime-07/dryRun.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::RunOptions::Runtime::failFast</name>
+  <filename>cucumber_cpp/library/support/RunOptions/Runtime-07/failFast.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::RunOptions::Runtime::failGlobalHookFast</name>
+  <filename>cucumber_cpp/library/support/RunOptions/Runtime-07/failGlobalHookFast.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::RunOptions::Runtime::featureHooks</name>
+  <filename>cucumber_cpp/library/support/RunOptions/Runtime-07/featureHooks.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::RunOptions::Runtime::repeat</name>
+  <filename>cucumber_cpp/library/support/RunOptions/Runtime-07/repeat.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::RunOptions::Runtime::repeatTagExpression</name>
+  <filename>cucumber_cpp/library/support/RunOptions/Runtime-07/repeatTagExpression.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::RunOptions::Runtime::retry</name>
+  <filename>cucumber_cpp/library/support/RunOptions/Runtime-07/retry.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::RunOptions::Runtime::retryTagExpression</name>
+  <filename>cucumber_cpp/library/support/RunOptions/Runtime-07/retryTagExpression.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::RunOptions::Runtime::strict</name>
+  <filename>cucumber_cpp/library/support/RunOptions/Runtime-07/strict.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::RunOptions::Sources</name>
+  <filename>cucumber_cpp/library/support/RunOptions/Sources-0a.md</filename>
+  <class kind="class">cucumber_cpp::library::support::RunOptions::Sources::nameRegexes</class>
+  <class kind="class">cucumber_cpp::library::support::RunOptions::Sources::ordering</class>
+  <class kind="class">cucumber_cpp::library::support::RunOptions::Sources::paths</class>
+  <class kind="class">cucumber_cpp::library::support::RunOptions::Sources::tagExpression</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::RunOptions::Sources::nameRegexes</name>
+  <filename>cucumber_cpp/library/support/RunOptions/Sources-0a/nameRegexes.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::RunOptions::Sources::ordering</name>
+  <filename>cucumber_cpp/library/support/RunOptions/Sources-0a/ordering.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::RunOptions::Sources::paths</name>
+  <filename>cucumber_cpp/library/support/RunOptions/Sources-0a/paths.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::RunOptions::Sources::tagExpression</name>
+  <filename>cucumber_cpp/library/support/RunOptions/Sources-0a/tagExpression.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::RunOptions::Ordering</name>
+  <filename>cucumber_cpp/library/support/RunOptions/Ordering.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::RunOptions::runEnvironment</name>
+  <filename>cucumber_cpp/library/support/RunOptions/runEnvironment-077.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::RunOptions::runtime</name>
+  <filename>cucumber_cpp/library/support/RunOptions/runtime-01.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::RunOptions::sources</name>
+  <filename>cucumber_cpp/library/support/RunOptions/sources-09.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::Runtime</name>
+  <filename>cucumber_cpp/library/support/Runtime.md</filename>
+  <member kind="function">
+    <type>void</type>
+    <name>~Runtime</name>
+    <anchorfile>cucumber_cpp/library/support/Runtime/2destructor.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>bool</type>
+    <name>Run</name>
+    <anchorfile>cucumber_cpp/library/support/Runtime/Run.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::RuntimeAdapter</name>
+  <filename>cucumber_cpp/library/support/RuntimeAdapter.md</filename>
+  <member kind="function">
+    <type>void</type>
+    <name>~RuntimeAdapter</name>
+    <anchorfile>cucumber_cpp/library/support/RuntimeAdapter/2destructor.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>bool</type>
+    <name>Run</name>
+    <anchorfile>cucumber_cpp/library/support/RuntimeAdapter/Run.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::SourceLocationOrder</name>
+  <filename>cucumber_cpp/library/support/SourceLocationOrder.md</filename>
+  <member kind="function">
+    <type>bool</type>
+    <name>operator()</name>
+    <anchorfile>cucumber_cpp/library/support/SourceLocationOrder/operator_call.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::cucumber_expressions::SourceLocation&amp; lhs, const cucumber::cucumber_expressions::SourceLocation&amp; rhs)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepMatch</name>
+  <filename>cucumber_cpp/library/support/StepMatch.md</filename>
+  <class kind="class">cucumber_cpp::library::support::StepMatch::factory</class>
+  <class kind="class">cucumber_cpp::library::support::StepMatch::matches</class>
+  <class kind="class">cucumber_cpp::library::support::StepMatch::stepRegexStr</class>
+  <member kind="function">
+    <type>void</type>
+    <name>StepMatch</name>
+    <anchorfile>cucumber_cpp/library/support/StepMatch/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(util::StepFactory factory, std::variant&lt;std::vector&lt;std::string&gt;, std::vector&lt;std::any&gt;&gt; matches, std::string_view stepRegexStr)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepMatch::factory</name>
+  <filename>cucumber_cpp/library/support/StepMatch/factory.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepMatch::matches</name>
+  <filename>cucumber_cpp/library/support/StepMatch/matches.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepMatch::stepRegexStr</name>
+  <filename>cucumber_cpp/library/support/StepMatch/stepRegexStr.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepRegistry</name>
+  <filename>cucumber_cpp/library/support/StepRegistry.md</filename>
+  <class kind="class">cucumber_cpp::library::support::StepRegistry::AmbiguousStepError</class>
+  <class kind="class">cucumber_cpp::library::support::StepRegistry::Definition</class>
+  <class kind="class">cucumber_cpp::library::support::StepRegistry::EntryView</class>
+  <class kind="class">cucumber_cpp::library::support::StepRegistry::StepNotFoundError</class>
+  <member kind="function">
+    <type>void</type>
+    <name>StepRegistry</name>
+    <anchorfile>cucumber_cpp/library/support/StepRegistry/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(cucumber::cucumber_expressions::ParameterRegistry&amp; parameterRegistry, support::UndefinedParameters&amp; undefinedParameters, cucumber::gherkin::IdGeneratorPtr idGenerator)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::pair&lt;std::vector&lt;std::string&gt;, std::vector&lt;std::vector&lt;cucumber::cucumber_expressions::Argument&gt;&gt;&gt;</type>
+    <name>FindDefinitions</name>
+    <anchorfile>cucumber_cpp/library/support/StepRegistry/FindDefinitions.md</anchorfile>
+    <anchor/>
+    <arglist>(const std::string&amp; expression)</arglist>
+  </member>
+  <member kind="function">
+    <type>const Definition&amp;</type>
+    <name>GetDefinitionById</name>
+    <anchorfile>cucumber_cpp/library/support/StepRegistry/GetDefinitionById.md</anchorfile>
+    <anchor/>
+    <arglist>(const std::string&amp; id)</arglist>
+  </member>
+  <member kind="function">
+    <type>util::StepFactory</type>
+    <name>GetFactoryById</name>
+    <anchorfile>cucumber_cpp/library/support/StepRegistry/GetFactoryById.md</anchorfile>
+    <anchor/>
+    <arglist>(const std::string&amp; id)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>LoadSteps</name>
+    <anchorfile>cucumber_cpp/library/support/StepRegistry/LoadSteps.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>std::size_t</type>
+    <name>Size</name>
+    <anchorfile>cucumber_cpp/library/support/StepRegistry/Size.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>const std::list&lt;Definition&gt;&amp;</type>
+    <name>StepDefinitions</name>
+    <anchorfile>cucumber_cpp/library/support/StepRegistry/StepDefinitions.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepRegistry::AmbiguousStepError</name>
+  <filename>cucumber_cpp/library/support/StepRegistry/AmbiguousStepError.md</filename>
+  <class kind="class">cucumber_cpp::library::support::StepRegistry::AmbiguousStepError::operator=</class>
+  <class kind="class">cucumber_cpp::library::support::StepRegistry::AmbiguousStepError::matches</class>
+  <member kind="function">
+    <type>void</type>
+    <name>AmbiguousStepError</name>
+    <anchorfile>cucumber_cpp/library/support/StepRegistry/AmbiguousStepError/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(std::vector&lt;StepMatch&gt;&amp;&amp; matches)</arglist>
+  </member>
+  <member kind="function">
+    <type>const char*</type>
+    <name>what</name>
+    <anchorfile>cucumber_cpp/library/support/StepRegistry/AmbiguousStepError/what.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepRegistry::AmbiguousStepError::operator=</name>
+  <filename>cucumber_cpp/library/support/StepRegistry/AmbiguousStepError/operator_assign-08.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepRegistry::AmbiguousStepError::matches</name>
+  <filename>cucumber_cpp/library/support/StepRegistry/AmbiguousStepError/matches.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepRegistry::Definition</name>
+  <filename>cucumber_cpp/library/support/StepRegistry/Definition.md</filename>
+  <class kind="class">cucumber_cpp::library::support::StepRegistry::Definition::factory</class>
+  <class kind="class">cucumber_cpp::library::support::StepRegistry::Definition::id</class>
+  <class kind="class">cucumber_cpp::library::support::StepRegistry::Definition::line</class>
+  <class kind="class">cucumber_cpp::library::support::StepRegistry::Definition::pattern</class>
+  <class kind="class">cucumber_cpp::library::support::StepRegistry::Definition::patternType</class>
+  <class kind="class">cucumber_cpp::library::support::StepRegistry::Definition::regex</class>
+  <class kind="class">cucumber_cpp::library::support::StepRegistry::Definition::type</class>
+  <class kind="class">cucumber_cpp::library::support::StepRegistry::Definition::uri</class>
+  <class kind="class">cucumber_cpp::library::support::StepRegistry::Definition::used</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepRegistry::Definition::factory</name>
+  <filename>cucumber_cpp/library/support/StepRegistry/Definition/factory.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepRegistry::Definition::id</name>
+  <filename>cucumber_cpp/library/support/StepRegistry/Definition/id.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepRegistry::Definition::line</name>
+  <filename>cucumber_cpp/library/support/StepRegistry/Definition/line.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepRegistry::Definition::pattern</name>
+  <filename>cucumber_cpp/library/support/StepRegistry/Definition/pattern.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepRegistry::Definition::patternType</name>
+  <filename>cucumber_cpp/library/support/StepRegistry/Definition/patternType.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepRegistry::Definition::regex</name>
+  <filename>cucumber_cpp/library/support/StepRegistry/Definition/regex.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepRegistry::Definition::type</name>
+  <filename>cucumber_cpp/library/support/StepRegistry/Definition/type.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepRegistry::Definition::uri</name>
+  <filename>cucumber_cpp/library/support/StepRegistry/Definition/uri.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepRegistry::Definition::used</name>
+  <filename>cucumber_cpp/library/support/StepRegistry/Definition/used.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepRegistry::EntryView</name>
+  <filename>cucumber_cpp/library/support/StepRegistry/EntryView.md</filename>
+  <class kind="class">cucumber_cpp::library::support::StepRegistry::EntryView::stepRegex</class>
+  <class kind="class">cucumber_cpp::library::support::StepRegistry::EntryView::used</class>
+  <member kind="function">
+    <type>void</type>
+    <name>EntryView</name>
+    <anchorfile>cucumber_cpp/library/support/StepRegistry/EntryView/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::cucumber_expressions::Matcher&amp; stepRegex, const uint32_t&amp; used)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepRegistry::EntryView::stepRegex</name>
+  <filename>cucumber_cpp/library/support/StepRegistry/EntryView/stepRegex.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepRegistry::EntryView::used</name>
+  <filename>cucumber_cpp/library/support/StepRegistry/EntryView/used.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepRegistry::StepNotFoundError</name>
+  <filename>cucumber_cpp/library/support/StepRegistry/StepNotFoundError.md</filename>
+  <class kind="class">cucumber_cpp::library::support::StepRegistry::StepNotFoundError::operator=</class>
+  <class kind="class">cucumber_cpp::library::support::StepRegistry::StepNotFoundError::StepNotFoundError</class>
+  <member kind="function">
+    <type>const char*</type>
+    <name>what</name>
+    <anchorfile>cucumber_cpp/library/support/StepRegistry/StepNotFoundError/what.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepRegistry::StepNotFoundError::operator=</name>
+  <filename>cucumber_cpp/library/support/StepRegistry/StepNotFoundError/operator_assign-07.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepRegistry::StepNotFoundError::StepNotFoundError</name>
+  <filename>cucumber_cpp/library/support/StepRegistry/StepNotFoundError/StepNotFoundError.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepStringRegistration</name>
+  <filename>cucumber_cpp/library/support/StepStringRegistration.md</filename>
+  <class kind="class">cucumber_cpp::library::support::StepStringRegistration::Entry</class>
+  <class kind="class">cucumber_cpp::library::support::StepStringRegistration::GetEntries</class>
+  <member kind="function">
+    <type>StepStringRegistration&amp;</type>
+    <name>Instance</name>
+    <anchorfile>cucumber_cpp/library/support/StepStringRegistration/Instance.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>std::size_t</type>
+    <name>Register</name>
+    <anchorfile>cucumber_cpp/library/support/StepStringRegistration/Register.md</anchorfile>
+    <anchor/>
+    <arglist>(const std::string&amp; matcher, StepType stepType, cucumber::cucumber_expressions::SourceLocation sourceLocation)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepStringRegistration::Entry</name>
+  <filename>cucumber_cpp/library/support/StepStringRegistration/Entry.md</filename>
+  <class kind="class">cucumber_cpp::library::support::StepStringRegistration::Entry::factory</class>
+  <class kind="class">cucumber_cpp::library::support::StepStringRegistration::Entry::id</class>
+  <class kind="class">cucumber_cpp::library::support::StepStringRegistration::Entry::regex</class>
+  <class kind="class">cucumber_cpp::library::support::StepStringRegistration::Entry::sourceLocation</class>
+  <class kind="class">cucumber_cpp::library::support::StepStringRegistration::Entry::type</class>
+  <member kind="function">
+    <type>void</type>
+    <name>Entry</name>
+    <anchorfile>cucumber_cpp/library/support/StepStringRegistration/Entry/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(StepType type, std::string regex, util::StepFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepStringRegistration::Entry::factory</name>
+  <filename>cucumber_cpp/library/support/StepStringRegistration/Entry/factory.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepStringRegistration::Entry::id</name>
+  <filename>cucumber_cpp/library/support/StepStringRegistration/Entry/id.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepStringRegistration::Entry::regex</name>
+  <filename>cucumber_cpp/library/support/StepStringRegistration/Entry/regex.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepStringRegistration::Entry::sourceLocation</name>
+  <filename>cucumber_cpp/library/support/StepStringRegistration/Entry/sourceLocation.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepStringRegistration::Entry::type</name>
+  <filename>cucumber_cpp/library/support/StepStringRegistration/Entry/type.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepStringRegistration::GetEntries</name>
+  <filename>cucumber_cpp/library/support/StepStringRegistration/GetEntries-0f.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::SupportCodeLibrary</name>
+  <filename>cucumber_cpp/library/support/SupportCodeLibrary.md</filename>
+  <class kind="class">cucumber_cpp::library::support::SupportCodeLibrary::hookRegistry</class>
+  <class kind="class">cucumber_cpp::library::support::SupportCodeLibrary::parameterRegistry</class>
+  <class kind="class">cucumber_cpp::library::support::SupportCodeLibrary::stepRegistry</class>
+  <class kind="class">cucumber_cpp::library::support::SupportCodeLibrary::undefinedParameters</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::SupportCodeLibrary::hookRegistry</name>
+  <filename>cucumber_cpp/library/support/SupportCodeLibrary/hookRegistry.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::SupportCodeLibrary::parameterRegistry</name>
+  <filename>cucumber_cpp/library/support/SupportCodeLibrary/parameterRegistry.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::SupportCodeLibrary::stepRegistry</name>
+  <filename>cucumber_cpp/library/support/SupportCodeLibrary/stepRegistry.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::SupportCodeLibrary::undefinedParameters</name>
+  <filename>cucumber_cpp/library/support/SupportCodeLibrary/undefinedParameters.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::UndefinedParameters</name>
+  <filename>cucumber_cpp/library/support/UndefinedParameters.md</filename>
+  <class kind="class">cucumber_cpp::library::support::UndefinedParameters::definitions</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::UndefinedParameters::definitions</name>
+  <filename>cucumber_cpp/library/support/UndefinedParameters/definitions.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::ExpressionPatternType</name>
+  <filename>cucumber_cpp/library/support/ExpressionPatternType.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::support::StepType</name>
+  <filename>cucumber_cpp/library/support/StepType.md</filename>
+</compound>
+<compound kind="namespace">
+  <name>cucumber_cpp::library::util</name>
+  <filename>cucumber_cpp/library/util.md</filename>
+  <class kind="class">cucumber_cpp::library::util::BodyFactory</class>
+  <class kind="class">cucumber_cpp::library::util::ExecuteArgs</class>
+  <class kind="class">cucumber_cpp::library::util::HookFactory</class>
+  <class kind="class">cucumber_cpp::library::util::StepFactory</class>
+  <class kind="class">cucumber_cpp::library::util::StepOrHookStarted</class>
+  <class kind="class">cucumber_cpp::library::util::Argument</class>
+  <class kind="class">cucumber_cpp::library::util::Body</class>
+  <class kind="class">cucumber_cpp::library::util::Broadcaster</class>
+  <class kind="class">cucumber_cpp::library::util::CucumberResultReporter</class>
+  <class kind="class">cucumber_cpp::library::util::DocString</class>
+  <class kind="class">cucumber_cpp::library::util::FatalError</class>
+  <class kind="class">cucumber_cpp::library::util::HookData</class>
+  <class kind="class">cucumber_cpp::library::util::Immoveable</class>
+  <class kind="class">cucumber_cpp::library::util::Listener</class>
+  <class kind="class">cucumber_cpp::library::util::NestedTestCaseRunnerError</class>
+  <class kind="class">cucumber_cpp::library::util::ScenarioInfo</class>
+  <class kind="class">cucumber_cpp::library::util::StepPending</class>
+  <class kind="class">cucumber_cpp::library::util::StepSkipped</class>
+  <class kind="class">cucumber_cpp::library::util::StopWatchHighResolutionClock</class>
+  <class kind="class">cucumber_cpp::library::util::Stopwatch</class>
+  <class kind="class">cucumber_cpp::library::util::Table</class>
+  <class kind="class">cucumber_cpp::library::util::TableCell</class>
+  <class kind="class">cucumber_cpp::library::util::TableRow</class>
+  <class kind="class">cucumber_cpp::library::util::TestDuration</class>
+  <class kind="class">cucumber_cpp::library::util::TestException</class>
+  <class kind="class">cucumber_cpp::library::util::TestRunHookStarted</class>
+  <class kind="class">cucumber_cpp::library::util::TestStepResult</class>
+  <class kind="class">cucumber_cpp::library::util::TestStepStarted</class>
+  <class kind="class">cucumber_cpp::library::util::TimestampGenerator</class>
+  <class kind="class">cucumber_cpp::library::util::TimestampGeneratorSystemClock</class>
+  <class kind="class">cucumber_cpp::library::util::HookType</class>
+  <class kind="class">cucumber_cpp::library::util::TestStepResultStatus</class>
+  <class kind="class">cucumber_cpp::library::util::TransformDocString</class>
+  <class kind="class">cucumber_cpp::library::util::TransformTable</class>
+  <class kind="class">cucumber_cpp::library::util::millisecondsPerSecond</class>
+  <class kind="class">cucumber_cpp::library::util::nanosecondsPerMillisecond</class>
+  <class kind="class">cucumber_cpp::library::util::nanosecondsPerSecond</class>
+  <class kind="class">cucumber_cpp::library::util::nonExceptionErrorType</class>
+  <member kind="function">
+    <type>void</type>
+    <name>AppendError</name>
+    <anchorfile>cucumber_cpp/library/util/AppendError.md</anchorfile>
+    <anchor/>
+    <arglist>(TestStepResult&amp; testStepResult, std::string_view type, std::string_view message)</arglist>
+  </member>
+  <member kind="function">
+    <type>cucumber::messages::Group</type>
+    <name>ArgumentGroupToMessageGroup</name>
+    <anchorfile>cucumber_cpp/library/util/ArgumentGroupToMessageGroup.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::cucumber_expressions::ArgumentGroup&amp; argumentGroup)</arglist>
+  </member>
+  <member kind="function">
+    <type>TestStepResult</type>
+    <name>ConstructAndExecute</name>
+    <anchorfile>cucumber_cpp/library/util/ConstructAndExecute.md</anchorfile>
+    <anchor/>
+    <arglist>(const BodyFactory&amp; bodyFactory, const ExecuteArgs&amp; args)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::chrono::milliseconds</type>
+    <name>DurationToMilliseconds</name>
+    <anchorfile>cucumber_cpp/library/util/DurationToMilliseconds.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::messages::Duration&amp; duration)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::chrono::nanoseconds</type>
+    <name>DurationToNanoSeconds</name>
+    <anchorfile>cucumber_cpp/library/util/DurationToNanoSeconds.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::messages::Duration&amp; duration)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::string</type>
+    <name>GetHierarchicalTestName</name>
+    <anchorfile>cucumber_cpp/library/util/GetHierarchicalTestName.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::query::Query&amp; query, const cucumber::messages::Pickle&amp; pickle)</arglist>
+  </member>
+  <member kind="function">
+    <type>cucumber::messages::TestStepResult</type>
+    <name>GetWorstTestStepResult</name>
+    <anchorfile>cucumber_cpp/library/util/GetWorstTestStepResult.md</anchorfile>
+    <anchor/>
+    <arglist>(const std::vector&lt;cucumber::messages::TestStepResult&gt;&amp; testStepResults)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>HandleErrors</name>
+    <anchorfile>cucumber_cpp/library/util/HandleErrors.md</anchorfile>
+    <anchor/>
+    <arglist>(TestStepResult&amp; testStepResult)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::unique_ptr&lt;Body&gt;</type>
+    <name>HookBodyFactory</name>
+    <anchorfile>cucumber_cpp/library/util/HookBodyFactory.md</anchorfile>
+    <anchor/>
+    <arglist>(util::TestStepResult&amp; testStepResult, Broadcaster&amp; broadCaster, context::Context&amp; context, StepOrHookStarted stepOrHookStarted, std::optional&lt;util::ScenarioInfo&gt; scenarioInfo, bool hasError)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::string</type>
+    <name>MakeIso8601Timestamp</name>
+    <anchorfile>cucumber_cpp/library/util/MakeIso8601Timestamp.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::messages::Timestamp&amp; timestamp)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::shared_ptr&lt;std::decay_t&lt;T&gt;&gt;</type>
+    <name>MakeShared</name>
+    <anchorfile>cucumber_cpp/library/util/MakeShared.md</anchorfile>
+    <anchor/>
+    <arglist>(T&amp;&amp; value)</arglist>
+  </member>
+  <member kind="function">
+    <type>cucumber::messages::Duration</type>
+    <name>MillisecondsToDuration</name>
+    <anchorfile>cucumber_cpp/library/util/MillisecondsToDuration.md</anchorfile>
+    <anchor/>
+    <arglist>(std::chrono::milliseconds millis)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::unique_ptr&lt;Body&gt;</type>
+    <name>StepBodyFactory</name>
+    <anchorfile>cucumber_cpp/library/util/StepBodyFactory.md</anchorfile>
+    <anchor/>
+    <arglist>(util::TestStepResult&amp; testStepResult, const runtime::NestedTestCaseRunner&amp; nestedTestCaseRunner, Broadcaster&amp; broadCaster, context::Context&amp; context, StepOrHookStarted stepOrHookStarted, const std::optional&lt;Table&gt;&amp; dataTable, const std::optional&lt;DocString&gt;&amp; docString)</arglist>
+  </member>
+  <member kind="function">
+    <type>ExecuteArgs</type>
+    <name>StepMatchArgumentsListToExecuteArgs</name>
+    <anchorfile>cucumber_cpp/library/util/StepMatchArgumentsListToExecuteArgs.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::messages::StepMatchArgumentsList&amp; args)</arglist>
+  </member>
+  <member kind="function">
+    <type>cucumber::messages::Timestamp</type>
+    <name>TimestampNow</name>
+    <anchorfile>cucumber_cpp/library/util/TimestampNow.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>Argument</type>
+    <name>ToArgument</name>
+    <anchorfile>cucumber_cpp/library/util/ToArgument.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::messages::StepMatchArgument&amp; argument)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::string</type>
+    <name>ToLower</name>
+    <anchorfile>cucumber_cpp/library/util/ToLower.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string str)</arglist>
+  </member>
+  <member kind="function">
+    <type>cucumber::messages::Hook</type>
+    <name>TransformHookData</name>
+    <anchorfile>cucumber_cpp/library/util/TransformHookData.md</anchorfile>
+    <anchor/>
+    <arglist>(const HookData&amp; hookData)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::set&lt;std::string, std::less&lt;&gt;&gt;</type>
+    <name>TransformPickleTags</name>
+    <anchorfile>cucumber_cpp/library/util/TransformPickleTags.md</anchorfile>
+    <anchor/>
+    <arglist>(const std::vector&lt;cucumber::messages::PickleTag&gt;&amp; tags)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::set&lt;std::string, std::less&lt;&gt;&gt;</type>
+    <name>TransformTags</name>
+    <anchorfile>cucumber_cpp/library/util/TransformTags.md</anchorfile>
+    <anchor/>
+    <arglist>(const std::vector&lt;cucumber::messages::Tag&gt;&amp; tags)</arglist>
+  </member>
+  <member kind="function">
+    <type>TestRunHookStarted</type>
+    <name>TransformTestRunHookStarted</name>
+    <anchorfile>cucumber_cpp/library/util/TransformTestRunHookStarted.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::messages::TestRunHookStarted&amp; testRunHookStarted)</arglist>
+  </member>
+  <member kind="function">
+    <type>cucumber::messages::TestStepResult</type>
+    <name>TransformTestStepResult</name>
+    <anchorfile>cucumber_cpp/library/util/TransformTestStepResult.md</anchorfile>
+    <anchor/>
+    <arglist>(util::TestStepResult result)</arglist>
+  </member>
+  <member kind="function">
+    <type>cucumber::messages::TestStepResultStatus</type>
+    <name>TransformTestStepResultStatus</name>
+    <anchorfile>cucumber_cpp/library/util/TransformTestStepResultStatus.md</anchorfile>
+    <anchor/>
+    <arglist>(TestStepResultStatus status)</arglist>
+  </member>
+  <member kind="function">
+    <type>TestStepStarted</type>
+    <name>TransformTestStepStarted</name>
+    <anchorfile>cucumber_cpp/library/util/TransformTestStepStarted.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::messages::TestStepStarted&amp; testStepStarted)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::string</type>
+    <name>Trim</name>
+    <anchorfile>cucumber_cpp/library/util/Trim.md</anchorfile>
+    <anchor/>
+    <arglist>(const std::string&amp; str, const char* whitespace)</arglist>
+  </member>
+  <member kind="function">
+    <type>cucumber::messages::Duration</type>
+    <name>operator+</name>
+    <anchorfile>cucumber_cpp/library/util/operator_plus.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::messages::Duration&amp; lhs, const cucumber::messages::Duration&amp; rhs)</arglist>
+  </member>
+  <member kind="function">
+    <type>cucumber::messages::Duration&amp;</type>
+    <name>operator+=</name>
+    <anchorfile>cucumber_cpp/library/util/operator_plus_eq.md</anchorfile>
+    <anchor/>
+    <arglist>(cucumber::messages::Duration&amp; lhs, const cucumber::messages::Duration&amp; rhs)</arglist>
+  </member>
+  <member kind="function">
+    <type>cucumber::messages::Duration</type>
+    <name>operator-</name>
+    <anchorfile>cucumber_cpp/library/util/operator_minus.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::messages::Timestamp&amp; lhs, const cucumber::messages::Timestamp&amp; rhs)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::BodyFactory</name>
+  <filename>cucumber_cpp/library/util/BodyFactory.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::ExecuteArgs</name>
+  <filename>cucumber_cpp/library/util/ExecuteArgs.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::HookFactory</name>
+  <filename>cucumber_cpp/library/util/HookFactory.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::StepFactory</name>
+  <filename>cucumber_cpp/library/util/StepFactory.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::StepOrHookStarted</name>
+  <filename>cucumber_cpp/library/util/StepOrHookStarted.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::Argument</name>
+  <filename>cucumber_cpp/library/util/Argument.md</filename>
+  <class kind="class">cucumber_cpp::library::util::Argument::converterArgs</class>
+  <class kind="class">cucumber_cpp::library::util::Argument::converterName</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::Argument::converterArgs</name>
+  <filename>cucumber_cpp/library/util/Argument/converterArgs.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::Argument::converterName</name>
+  <filename>cucumber_cpp/library/util/Argument/converterName.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::Body</name>
+  <filename>cucumber_cpp/library/util/Body.md</filename>
+  <member kind="function">
+    <type>void</type>
+    <name>Body</name>
+    <anchorfile>cucumber_cpp/library/util/Body/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(TestStepResult&amp; testStepResult)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>~Body</name>
+    <anchorfile>cucumber_cpp/library/util/Body/2destructor.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::Broadcaster</name>
+  <filename>cucumber_cpp/library/util/Broadcaster.md</filename>
+  <member kind="function">
+    <type>void</type>
+    <name>AddListener</name>
+    <anchorfile>cucumber_cpp/library/util/Broadcaster/AddListener.md</anchorfile>
+    <anchor/>
+    <arglist>(Listener* listener)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>BroadcastEvent</name>
+    <anchorfile>cucumber_cpp/library/util/Broadcaster/BroadcastEvent.md</anchorfile>
+    <anchor/>
+    <arglist>(Populate&amp;&amp; populate)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>RemoveListener</name>
+    <anchorfile>cucumber_cpp/library/util/Broadcaster/RemoveListener.md</anchorfile>
+    <anchor/>
+    <arglist>(Listener* listener)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::CucumberResultReporter</name>
+  <filename>cucumber_cpp/library/util/CucumberResultReporter.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::DocString</name>
+  <filename>cucumber_cpp/library/util/DocString.md</filename>
+  <class kind="class">cucumber_cpp::library::util::DocString::content</class>
+  <class kind="class">cucumber_cpp::library::util::DocString::mediaType</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::DocString::content</name>
+  <filename>cucumber_cpp/library/util/DocString/content.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::DocString::mediaType</name>
+  <filename>cucumber_cpp/library/util/DocString/mediaType.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::FatalError</name>
+  <filename>cucumber_cpp/library/util/FatalError.md</filename>
+  <class kind="class">cucumber_cpp::library::util::FatalError::operator=</class>
+  <class kind="class">cucumber_cpp::library::util::FatalError::FatalError</class>
+  <member kind="function">
+    <type>const char*</type>
+    <name>what</name>
+    <anchorfile>cucumber_cpp/library/util/FatalError/what.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::FatalError::operator=</name>
+  <filename>cucumber_cpp/library/util/FatalError/operator_assign-0a.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::FatalError::FatalError</name>
+  <filename>cucumber_cpp/library/util/FatalError/FatalError.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::HookData</name>
+  <filename>cucumber_cpp/library/util/HookData.md</filename>
+  <class kind="class">cucumber_cpp::library::util::HookData::expression</class>
+  <class kind="class">cucumber_cpp::library::util::HookData::id</class>
+  <class kind="class">cucumber_cpp::library::util::HookData::name</class>
+  <class kind="class">cucumber_cpp::library::util::HookData::sourceLocation</class>
+  <class kind="class">cucumber_cpp::library::util::HookData::type</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::HookData::expression</name>
+  <filename>cucumber_cpp/library/util/HookData/expression.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::HookData::id</name>
+  <filename>cucumber_cpp/library/util/HookData/id.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::HookData::name</name>
+  <filename>cucumber_cpp/library/util/HookData/name.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::HookData::sourceLocation</name>
+  <filename>cucumber_cpp/library/util/HookData/sourceLocation.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::HookData::type</name>
+  <filename>cucumber_cpp/library/util/HookData/type.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::Immoveable</name>
+  <filename>cucumber_cpp/library/util/Immoveable.md</filename>
+  <member kind="function">
+    <type>void</type>
+    <name>Immoveable</name>
+    <anchorfile>cucumber_cpp/library/util/Immoveable/2constructor-0c.md</anchorfile>
+    <anchor/>
+    <arglist>(const Immoveable&amp; other)</arglist>
+  </member>
+  <member kind="function">
+    <type>Immoveable&amp;</type>
+    <name>operator=</name>
+    <anchorfile>cucumber_cpp/library/util/Immoveable/operator_assign.md</anchorfile>
+    <anchor/>
+    <arglist>(const Immoveable&amp; other)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Immoveable</name>
+    <anchorfile>cucumber_cpp/library/util/Immoveable/2constructor-0f.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>~Immoveable</name>
+    <anchorfile>cucumber_cpp/library/util/Immoveable/2destructor.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::Listener</name>
+  <filename>cucumber_cpp/library/util/Listener.md</filename>
+  <class kind="class">cucumber_cpp::library::util::Listener::Listener</class>
+  <class kind="class">cucumber_cpp::library::util::Listener::operator=</class>
+  <member kind="function">
+    <type>void</type>
+    <name>~Listener</name>
+    <anchorfile>cucumber_cpp/library/util/Listener/2destructor.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>Invoke</name>
+    <anchorfile>cucumber_cpp/library/util/Listener/Invoke.md</anchorfile>
+    <anchor/>
+    <arglist>(const cucumber::messages::Envelope&amp; envelope)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::Listener::Listener</name>
+  <filename>cucumber_cpp/library/util/Listener/2constructor-0d.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::Listener::operator=</name>
+  <filename>cucumber_cpp/library/util/Listener/operator_assign-0e.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::NestedTestCaseRunnerError</name>
+  <filename>cucumber_cpp/library/util/NestedTestCaseRunnerError.md</filename>
+  <class kind="class">cucumber_cpp::library::util::NestedTestCaseRunnerError::operator=</class>
+  <class kind="class">cucumber_cpp::library::util::NestedTestCaseRunnerError::nesting</class>
+  <class kind="class">cucumber_cpp::library::util::NestedTestCaseRunnerError::status</class>
+  <class kind="class">cucumber_cpp::library::util::NestedTestCaseRunnerError::text</class>
+  <member kind="function">
+    <type>void</type>
+    <name>NestedTestCaseRunnerError</name>
+    <anchorfile>cucumber_cpp/library/util/NestedTestCaseRunnerError/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(std::size_t nesting, cucumber::messages::TestStepResult status, std::string text)</arglist>
+  </member>
+  <member kind="function">
+    <type>const char*</type>
+    <name>what</name>
+    <anchorfile>cucumber_cpp/library/util/NestedTestCaseRunnerError/what.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::NestedTestCaseRunnerError::operator=</name>
+  <filename>cucumber_cpp/library/util/NestedTestCaseRunnerError/operator_assign-0f.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::NestedTestCaseRunnerError::nesting</name>
+  <filename>cucumber_cpp/library/util/NestedTestCaseRunnerError/nesting.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::NestedTestCaseRunnerError::status</name>
+  <filename>cucumber_cpp/library/util/NestedTestCaseRunnerError/status.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::NestedTestCaseRunnerError::text</name>
+  <filename>cucumber_cpp/library/util/NestedTestCaseRunnerError/text.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::ScenarioInfo</name>
+  <filename>cucumber_cpp/library/util/ScenarioInfo.md</filename>
+  <class kind="class">cucumber_cpp::library::util::ScenarioInfo::name</class>
+  <class kind="class">cucumber_cpp::library::util::ScenarioInfo::tags</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::ScenarioInfo::name</name>
+  <filename>cucumber_cpp/library/util/ScenarioInfo/name.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::ScenarioInfo::tags</name>
+  <filename>cucumber_cpp/library/util/ScenarioInfo/tags.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::StepPending</name>
+  <filename>cucumber_cpp/library/util/StepPending.md</filename>
+  <class kind="class">cucumber_cpp::library::util::StepPending::operator=</class>
+  <class kind="class">cucumber_cpp::library::util::StepPending::message</class>
+  <class kind="class">cucumber_cpp::library::util::StepPending::sourceLocation</class>
+  <member kind="function">
+    <type>void</type>
+    <name>StepPending</name>
+    <anchorfile>cucumber_cpp/library/util/StepPending/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string message, cucumber::cucumber_expressions::SourceLocation sourceLocation)</arglist>
+  </member>
+  <member kind="function">
+    <type>const char*</type>
+    <name>what</name>
+    <anchorfile>cucumber_cpp/library/util/StepPending/what.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::StepPending::operator=</name>
+  <filename>cucumber_cpp/library/util/StepPending/operator_assign-03.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::StepPending::message</name>
+  <filename>cucumber_cpp/library/util/StepPending/message.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::StepPending::sourceLocation</name>
+  <filename>cucumber_cpp/library/util/StepPending/sourceLocation.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::StepSkipped</name>
+  <filename>cucumber_cpp/library/util/StepSkipped.md</filename>
+  <class kind="class">cucumber_cpp::library::util::StepSkipped::operator=</class>
+  <class kind="class">cucumber_cpp::library::util::StepSkipped::message</class>
+  <class kind="class">cucumber_cpp::library::util::StepSkipped::sourceLocation</class>
+  <member kind="function">
+    <type>void</type>
+    <name>StepSkipped</name>
+    <anchorfile>cucumber_cpp/library/util/StepSkipped/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string message, cucumber::cucumber_expressions::SourceLocation sourceLocation)</arglist>
+  </member>
+  <member kind="function">
+    <type>const char*</type>
+    <name>what</name>
+    <anchorfile>cucumber_cpp/library/util/StepSkipped/what.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::StepSkipped::operator=</name>
+  <filename>cucumber_cpp/library/util/StepSkipped/operator_assign-08.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::StepSkipped::message</name>
+  <filename>cucumber_cpp/library/util/StepSkipped/message.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::StepSkipped::sourceLocation</name>
+  <filename>cucumber_cpp/library/util/StepSkipped/sourceLocation.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::StopWatchHighResolutionClock</name>
+  <filename>cucumber_cpp/library/util/StopWatchHighResolutionClock.md</filename>
+  <class kind="class">cucumber_cpp::library::util::Stopwatch::operator=</class>
+  <member kind="function">
+    <type>void</type>
+    <name>~StopWatchHighResolutionClock</name>
+    <anchorfile>cucumber_cpp/library/util/StopWatchHighResolutionClock/2destructor.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>std::chrono::nanoseconds</type>
+    <name>Duration</name>
+    <anchorfile>cucumber_cpp/library/util/StopWatchHighResolutionClock/Duration.md</anchorfile>
+    <anchor/>
+    <arglist>(std::chrono::high_resolution_clock::time_point timePoint)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::chrono::high_resolution_clock::time_point</type>
+    <name>Start</name>
+    <anchorfile>cucumber_cpp/library/util/StopWatchHighResolutionClock/Start.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>Stopwatch&amp;</type>
+    <name>Instance</name>
+    <anchorfile>cucumber_cpp/library/util/Stopwatch/Instance.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>SetInstance</name>
+    <anchorfile>cucumber_cpp/library/util/Stopwatch/SetInstance.md</anchorfile>
+    <anchor/>
+    <arglist>(Stopwatch&amp; inst)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::Stopwatch</name>
+  <filename>cucumber_cpp/library/util/Stopwatch.md</filename>
+  <class kind="class">cucumber_cpp::library::util::Stopwatch::Stopwatch</class>
+  <class kind="class">cucumber_cpp::library::util::Stopwatch::operator=</class>
+  <member kind="function">
+    <type>void</type>
+    <name>~Stopwatch</name>
+    <anchorfile>cucumber_cpp/library/util/Stopwatch/2destructor.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>std::chrono::nanoseconds</type>
+    <name>Duration</name>
+    <anchorfile>cucumber_cpp/library/util/Stopwatch/Duration.md</anchorfile>
+    <anchor/>
+    <arglist>(std::chrono::high_resolution_clock::time_point timepPoint)</arglist>
+  </member>
+  <member kind="function">
+    <type>std::chrono::high_resolution_clock::time_point</type>
+    <name>Start</name>
+    <anchorfile>cucumber_cpp/library/util/Stopwatch/Start.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>Stopwatch&amp;</type>
+    <name>Instance</name>
+    <anchorfile>cucumber_cpp/library/util/Stopwatch/Instance.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>SetInstance</name>
+    <anchorfile>cucumber_cpp/library/util/Stopwatch/SetInstance.md</anchorfile>
+    <anchor/>
+    <arglist>(Stopwatch&amp; inst)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::Stopwatch::Stopwatch</name>
+  <filename>cucumber_cpp/library/util/Stopwatch/2constructor-03.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::Stopwatch::operator=</name>
+  <filename>cucumber_cpp/library/util/Stopwatch/operator_assign-0b.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::Table</name>
+  <filename>cucumber_cpp/library/util/Table.md</filename>
+  <class kind="class">cucumber_cpp::library::util::Table::rows</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::Table::rows</name>
+  <filename>cucumber_cpp/library/util/Table/rows.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TableCell</name>
+  <filename>cucumber_cpp/library/util/TableCell.md</filename>
+  <class kind="class">cucumber_cpp::library::util::TableCell::value</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TableCell::value</name>
+  <filename>cucumber_cpp/library/util/TableCell/value.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TableRow</name>
+  <filename>cucumber_cpp/library/util/TableRow.md</filename>
+  <class kind="class">cucumber_cpp::library::util::TableRow::cells</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TableRow::cells</name>
+  <filename>cucumber_cpp/library/util/TableRow/cells.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TestDuration</name>
+  <filename>cucumber_cpp/library/util/TestDuration.md</filename>
+  <class kind="class">cucumber_cpp::library::util::TestDuration::nanos</class>
+  <class kind="class">cucumber_cpp::library::util::TestDuration::seconds</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TestDuration::nanos</name>
+  <filename>cucumber_cpp/library/util/TestDuration/nanos.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TestDuration::seconds</name>
+  <filename>cucumber_cpp/library/util/TestDuration/seconds.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TestException</name>
+  <filename>cucumber_cpp/library/util/TestException.md</filename>
+  <class kind="class">cucumber_cpp::library::util::TestException::message</class>
+  <class kind="class">cucumber_cpp::library::util::TestException::type</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TestException::message</name>
+  <filename>cucumber_cpp/library/util/TestException/message.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TestException::type</name>
+  <filename>cucumber_cpp/library/util/TestException/type.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TestRunHookStarted</name>
+  <filename>cucumber_cpp/library/util/TestRunHookStarted.md</filename>
+  <class kind="class">cucumber_cpp::library::util::TestRunHookStarted::testRunStartedId</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TestRunHookStarted::testRunStartedId</name>
+  <filename>cucumber_cpp/library/util/TestRunHookStarted/testRunStartedId.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TestStepResult</name>
+  <filename>cucumber_cpp/library/util/TestStepResult.md</filename>
+  <class kind="class">cucumber_cpp::library::util::TestStepResult::duration</class>
+  <class kind="class">cucumber_cpp::library::util::TestStepResult::exception</class>
+  <class kind="class">cucumber_cpp::library::util::TestStepResult::message</class>
+  <class kind="class">cucumber_cpp::library::util::TestStepResult::status</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TestStepResult::duration</name>
+  <filename>cucumber_cpp/library/util/TestStepResult/duration.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TestStepResult::exception</name>
+  <filename>cucumber_cpp/library/util/TestStepResult/exception.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TestStepResult::message</name>
+  <filename>cucumber_cpp/library/util/TestStepResult/message.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TestStepResult::status</name>
+  <filename>cucumber_cpp/library/util/TestStepResult/status.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TestStepStarted</name>
+  <filename>cucumber_cpp/library/util/TestStepStarted.md</filename>
+  <class kind="class">cucumber_cpp::library::util::TestStepStarted::testCaseStartedId</class>
+  <class kind="class">cucumber_cpp::library::util::TestStepStarted::testStepId</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TestStepStarted::testCaseStartedId</name>
+  <filename>cucumber_cpp/library/util/TestStepStarted/testCaseStartedId.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TestStepStarted::testStepId</name>
+  <filename>cucumber_cpp/library/util/TestStepStarted/testStepId.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TimestampGenerator</name>
+  <filename>cucumber_cpp/library/util/TimestampGenerator.md</filename>
+  <class kind="class">cucumber_cpp::library::util::TimestampGenerator::TimestampGenerator</class>
+  <class kind="class">cucumber_cpp::library::util::TimestampGenerator::operator=</class>
+  <member kind="function">
+    <type>void</type>
+    <name>~TimestampGenerator</name>
+    <anchorfile>cucumber_cpp/library/util/TimestampGenerator/2destructor.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>std::chrono::milliseconds</type>
+    <name>Now</name>
+    <anchorfile>cucumber_cpp/library/util/TimestampGenerator/Now.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>TimestampGenerator&amp;</type>
+    <name>Instance</name>
+    <anchorfile>cucumber_cpp/library/util/TimestampGenerator/Instance.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>SetInstance</name>
+    <anchorfile>cucumber_cpp/library/util/TimestampGenerator/SetInstance.md</anchorfile>
+    <anchor/>
+    <arglist>(TimestampGenerator&amp; inst)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TimestampGenerator::TimestampGenerator</name>
+  <filename>cucumber_cpp/library/util/TimestampGenerator/2constructor-0c.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TimestampGenerator::operator=</name>
+  <filename>cucumber_cpp/library/util/TimestampGenerator/operator_assign-04.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TimestampGeneratorSystemClock</name>
+  <filename>cucumber_cpp/library/util/TimestampGeneratorSystemClock.md</filename>
+  <class kind="class">cucumber_cpp::library::util::TimestampGenerator::operator=</class>
+  <member kind="function">
+    <type>void</type>
+    <name>~TimestampGeneratorSystemClock</name>
+    <anchorfile>cucumber_cpp/library/util/TimestampGeneratorSystemClock/2destructor.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>std::chrono::milliseconds</type>
+    <name>Now</name>
+    <anchorfile>cucumber_cpp/library/util/TimestampGeneratorSystemClock/Now.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>TimestampGenerator&amp;</type>
+    <name>Instance</name>
+    <anchorfile>cucumber_cpp/library/util/TimestampGenerator/Instance.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>SetInstance</name>
+    <anchorfile>cucumber_cpp/library/util/TimestampGenerator/SetInstance.md</anchorfile>
+    <anchor/>
+    <arglist>(TimestampGenerator&amp; inst)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::HookType</name>
+  <filename>cucumber_cpp/library/util/HookType.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TestStepResultStatus</name>
+  <filename>cucumber_cpp/library/util/TestStepResultStatus.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TransformDocString</name>
+  <filename>cucumber_cpp/library/util/TransformDocString-0a.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::TransformTable</name>
+  <filename>cucumber_cpp/library/util/TransformTable-05.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::millisecondsPerSecond</name>
+  <filename>cucumber_cpp/library/util/millisecondsPerSecond.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::nanosecondsPerMillisecond</name>
+  <filename>cucumber_cpp/library/util/nanosecondsPerMillisecond.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::nanosecondsPerSecond</name>
+  <filename>cucumber_cpp/library/util/nanosecondsPerSecond.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::util::nonExceptionErrorType</name>
+  <filename>cucumber_cpp/library/util/nonExceptionErrorType.md</filename>
+</compound>
+<compound kind="namespace">
+  <name>cucumber_cpp::library::xml</name>
+  <filename>cucumber_cpp/library/xml.md</filename>
+  <class kind="class">cucumber_cpp::library::xml::XmlElement</class>
+  <member kind="function">
+    <type>std::ostream&amp;</type>
+    <name>operator&lt;&lt;</name>
+    <anchorfile>cucumber_cpp/library/xml/operator_lshift.md</anchorfile>
+    <anchor/>
+    <arglist>(std::ostream&amp; stream, const XmlElement&amp; element)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::xml::XmlElement</name>
+  <filename>cucumber_cpp/library/xml/XmlElement.md</filename>
+  <class kind="class">cucumber_cpp::library::xml::XmlElement::Attribute</class>
+  <member kind="function">
+    <type>void</type>
+    <name>XmlElement</name>
+    <anchorfile>cucumber_cpp/library/xml/XmlElement/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string_view name)</arglist>
+  </member>
+  <member kind="function">
+    <type>XmlElement&amp;</type>
+    <name>CData</name>
+    <anchorfile>cucumber_cpp/library/xml/XmlElement/CData.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string_view text)</arglist>
+  </member>
+  <member kind="function">
+    <type>XmlElement&amp;</type>
+    <name>Child</name>
+    <anchorfile>cucumber_cpp/library/xml/XmlElement/Child.md</anchorfile>
+    <anchor/>
+    <arglist>(std::string_view name)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::xml::XmlElement::Attribute</name>
+  <filename>cucumber_cpp/library/xml/XmlElement/Attribute-05.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::Application</name>
+  <filename>cucumber_cpp/library/Application.md</filename>
+  <class kind="class">cucumber_cpp::library::Application::Options</class>
+  <member kind="function">
+    <type>void</type>
+    <name>Application</name>
+    <anchorfile>cucumber_cpp/library/Application/2constructor.md</anchorfile>
+    <anchor/>
+    <arglist>(std::shared_ptr&lt;context::ContextStorageFactory&gt; contextStorageFactory, bool removeDefaultGoogleTestListener, std::unique_ptr&lt;util::Stopwatch&gt; stopwatch, std::unique_ptr&lt;util::TimestampGenerator&gt; timestampGenerator)</arglist>
+  </member>
+  <member kind="function">
+    <type>void</type>
+    <name>~Application</name>
+    <anchorfile>cucumber_cpp/library/Application/2destructor.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>CLI::App&amp;</type>
+    <name>CliParser</name>
+    <anchorfile>cucumber_cpp/library/Application/CliParser.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>api::Formatters&amp;</type>
+    <name>Formatters</name>
+    <anchorfile>cucumber_cpp/library/Application/Formatters.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>cucumber::cucumber_expressions::ParameterRegistry&amp;</type>
+    <name>ParameterRegistration</name>
+    <anchorfile>cucumber_cpp/library/Application/ParameterRegistration.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>context::Context&amp;</type>
+    <name>ProgramContext</name>
+    <anchorfile>cucumber_cpp/library/Application/ProgramContext.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+  <member kind="function">
+    <type>int</type>
+    <name>Run</name>
+    <anchorfile>cucumber_cpp/library/Application/Run.md</anchorfile>
+    <anchor/>
+    <arglist>(int argc, const char* const* argv)</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::Application::Options</name>
+  <filename>cucumber_cpp/library/Application/Options.md</filename>
+  <class kind="class">cucumber_cpp::library::Application::Options::dryRun</class>
+  <class kind="class">cucumber_cpp::library::Application::Options::dumpConfig</class>
+  <class kind="class">cucumber_cpp::library::Application::Options::failFast</class>
+  <class kind="class">cucumber_cpp::library::Application::Options::failGlobalHookFast</class>
+  <class kind="class">cucumber_cpp::library::Application::Options::featureHooks</class>
+  <class kind="class">cucumber_cpp::library::Application::Options::format</class>
+  <class kind="class">cucumber_cpp::library::Application::Options::formatOptions</class>
+  <class kind="class">cucumber_cpp::library::Application::Options::language</class>
+  <class kind="class">cucumber_cpp::library::Application::Options::listScenarios</class>
+  <class kind="class">cucumber_cpp::library::Application::Options::loadPaths</class>
+  <class kind="class">cucumber_cpp::library::Application::Options::nameRegexes</class>
+  <class kind="class">cucumber_cpp::library::Application::Options::ordering</class>
+  <class kind="class">cucumber_cpp::library::Application::Options::paths</class>
+  <class kind="class">cucumber_cpp::library::Application::Options::recursive</class>
+  <class kind="class">cucumber_cpp::library::Application::Options::repeat</class>
+  <class kind="class">cucumber_cpp::library::Application::Options::repeatTagFilter</class>
+  <class kind="class">cucumber_cpp::library::Application::Options::retry</class>
+  <class kind="class">cucumber_cpp::library::Application::Options::retryTagFilter</class>
+  <class kind="class">cucumber_cpp::library::Application::Options::strict</class>
+  <class kind="class">cucumber_cpp::library::Application::Options::tags</class>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::Application::Options::dryRun</name>
+  <filename>cucumber_cpp/library/Application/Options/dryRun.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::Application::Options::dumpConfig</name>
+  <filename>cucumber_cpp/library/Application/Options/dumpConfig.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::Application::Options::failFast</name>
+  <filename>cucumber_cpp/library/Application/Options/failFast.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::Application::Options::failGlobalHookFast</name>
+  <filename>cucumber_cpp/library/Application/Options/failGlobalHookFast.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::Application::Options::featureHooks</name>
+  <filename>cucumber_cpp/library/Application/Options/featureHooks.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::Application::Options::format</name>
+  <filename>cucumber_cpp/library/Application/Options/format.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::Application::Options::formatOptions</name>
+  <filename>cucumber_cpp/library/Application/Options/formatOptions.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::Application::Options::language</name>
+  <filename>cucumber_cpp/library/Application/Options/language.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::Application::Options::listScenarios</name>
+  <filename>cucumber_cpp/library/Application/Options/listScenarios.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::Application::Options::loadPaths</name>
+  <filename>cucumber_cpp/library/Application/Options/loadPaths.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::Application::Options::nameRegexes</name>
+  <filename>cucumber_cpp/library/Application/Options/nameRegexes.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::Application::Options::ordering</name>
+  <filename>cucumber_cpp/library/Application/Options/ordering.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::Application::Options::paths</name>
+  <filename>cucumber_cpp/library/Application/Options/paths.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::Application::Options::recursive</name>
+  <filename>cucumber_cpp/library/Application/Options/recursive.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::Application::Options::repeat</name>
+  <filename>cucumber_cpp/library/Application/Options/repeat.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::Application::Options::repeatTagFilter</name>
+  <filename>cucumber_cpp/library/Application/Options/repeatTagFilter.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::Application::Options::retry</name>
+  <filename>cucumber_cpp/library/Application/Options/retry.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::Application::Options::retryTagFilter</name>
+  <filename>cucumber_cpp/library/Application/Options/retryTagFilter.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::Application::Options::strict</name>
+  <filename>cucumber_cpp/library/Application/Options/strict.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::Application::Options::tags</name>
+  <filename>cucumber_cpp/library/Application/Options/tags.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::InternalError</name>
+  <filename>cucumber_cpp/library/InternalError.md</filename>
+  <class kind="class">cucumber_cpp::library::InternalError::operator=</class>
+  <class kind="class">cucumber_cpp::library::InternalError::InternalError</class>
+  <member kind="function">
+    <type>const char*</type>
+    <name>what</name>
+    <anchorfile>cucumber_cpp/library/InternalError/what.md</anchorfile>
+    <anchor/>
+    <arglist>()</arglist>
+  </member>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::InternalError::operator=</name>
+  <filename>cucumber_cpp/library/InternalError/operator_assign-01.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::InternalError::InternalError</name>
+  <filename>cucumber_cpp/library/InternalError/InternalError.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::library::PluginSession</name>
+  <filename>cucumber_cpp/library/PluginSession.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::Application</name>
+  <filename>cucumber_cpp/Application.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::AttachOptions</name>
+  <filename>cucumber_cpp/AttachOptions.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::Context</name>
+  <filename>cucumber_cpp/Context.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::DocString</name>
+  <filename>cucumber_cpp/DocString.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::HookBase</name>
+  <filename>cucumber_cpp/HookBase.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::StepBase</name>
+  <filename>cucumber_cpp/StepBase.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::StringTo</name>
+  <filename>cucumber_cpp/StringTo.md</filename>
+</compound>
+<compound kind="class">
+  <name>cucumber_cpp::Table</name>
+  <filename>cucumber_cpp/Table.md</filename>
+</compound>
+<compound kind="class">
+  <name>GIVEN</name>
+  <filename>GIVEN.md</filename>
+</compound>
+<compound kind="class">
+  <name>GIVEN_F</name>
+  <filename>GIVEN_F.md</filename>
+</compound>
+<compound kind="class">
+  <name>HOOK_AFTER_ALL</name>
+  <filename>HOOK_AFTER_ALL.md</filename>
+</compound>
+<compound kind="class">
+  <name>HOOK_AFTER_FEATURE</name>
+  <filename>HOOK_AFTER_FEATURE.md</filename>
+</compound>
+<compound kind="class">
+  <name>HOOK_AFTER_SCENARIO</name>
+  <filename>HOOK_AFTER_SCENARIO.md</filename>
+</compound>
+<compound kind="class">
+  <name>HOOK_AFTER_STEP</name>
+  <filename>HOOK_AFTER_STEP.md</filename>
+</compound>
+<compound kind="class">
+  <name>HOOK_BEFORE_ALL</name>
+  <filename>HOOK_BEFORE_ALL.md</filename>
+</compound>
+<compound kind="class">
+  <name>HOOK_BEFORE_FEATURE</name>
+  <filename>HOOK_BEFORE_FEATURE.md</filename>
+</compound>
+<compound kind="class">
+  <name>HOOK_BEFORE_SCENARIO</name>
+  <filename>HOOK_BEFORE_SCENARIO.md</filename>
+</compound>
+<compound kind="class">
+  <name>HOOK_BEFORE_STEP</name>
+  <filename>HOOK_BEFORE_STEP.md</filename>
+</compound>
+<compound kind="class">
+  <name>PARAMETER</name>
+  <filename>PARAMETER.md</filename>
+</compound>
+<compound kind="class">
+  <name>PARAMETER_MAP</name>
+  <filename>PARAMETER_MAP.md</filename>
+</compound>
+<compound kind="class">
+  <name>STEP</name>
+  <filename>STEP.md</filename>
+</compound>
+<compound kind="class">
+  <name>STEP_F</name>
+  <filename>STEP_F.md</filename>
+</compound>
+<compound kind="class">
+  <name>THEN</name>
+  <filename>THEN.md</filename>
+</compound>
+<compound kind="class">
+  <name>THEN_F</name>
+  <filename>THEN_F.md</filename>
+</compound>
+<compound kind="class">
+  <name>WHEN</name>
+  <filename>WHEN.md</filename>
+</compound>
+<compound kind="class">
+  <name>WHEN_F</name>
+  <filename>WHEN_F.md</filename>
+</compound>
+</tagfile>

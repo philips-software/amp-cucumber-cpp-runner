@@ -1,0 +1,972 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A Cucumber runner that provides a C++ interface for Cucumber tests.">
+      
+      
+      
+        <link rel="canonical" href="https://philips-software.github.io/amp-cucumber-cpp-runner/HEAD/reference/api_reference/mrdocs/">
+      
+      
+        <link rel="prev" href="../../../contributing/documentation/">
+      
+      
+        <link rel="next" href="cucumber_cpp/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/cucumber_logo.svg">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Global namespace - amp-cucumber-cpp-runner</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/mrdocs.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#global-namespace" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="amp-cucumber-cpp-runner" class="md-header__button md-logo" aria-label="amp-cucumber-cpp-runner" data-md-component="logo">
+      
+  <img src="../../../assets/images/cucumber_logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            amp-cucumber-cpp-runner
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Global namespace
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/philips-software/amp-cucumber-cpp-runner" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    philips-software/amp-cucumber-cpp-runner
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../guide/steps/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../contributing/documentation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+    
+  
+  API reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../changelog/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" ><div class="md-sidebar__scrollwrap"><div class="md-sidebar__inner"><nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0"><label class="md-nav__title" for="__drawer"><a href="../../.." title="amp-cucumber-cpp-runner" class="md-nav__button md-logo" aria-label="amp-cucumber-cpp-runner" data-md-component="logo"><img src="../../../assets/images/cucumber_logo.svg" alt="logo"></a> amp-cucumber-cpp-runner </label><div class="md-nav__source"><a href="https://github.com/philips-software/amp-cucumber-cpp-runner" title="Go to repository" class="md-source" data-md-component="source"><div class="md-source__icon md-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg></div><div class="md-source__repository"> philips-software/amp-cucumber-cpp-runner </div></a></div><ul class="md-nav__list" data-md-scrollfix><li class="md-nav__item"><a href="../../.." class="md-nav__link"><span class="md-ellipsis"> Home </span></a></li><li class="md-nav__item"><a href="../../../getting-started/" class="md-nav__link"><span class="md-ellipsis"> Getting started </span></a></li><li class="md-nav__item md-nav__item--pruned md-nav__item--nested"><a href="../../../guide/steps/" class="md-nav__link"><span class="md-ellipsis"> Guide </span><span class="md-nav__icon md-icon"></span></a></li><li class="md-nav__item md-nav__item--pruned md-nav__item--nested"><a href="../../../contributing/documentation/" class="md-nav__link"><span class="md-ellipsis"> Contributing </span><span class="md-nav__icon md-icon"></span></a></li><li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested"><input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked><div class="md-nav__link md-nav__container"><a href="./" class="md-nav__link md-nav__link--active"><span class="md-ellipsis"> API reference </span></a><label class="md-nav__link md-nav__link--active" for="__nav_5" id="__nav_5_label" tabindex=""><span class="md-nav__icon md-icon"></span></label></div><nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true"><label class="md-nav__title" for="__nav_5"><span class="md-nav__icon md-icon"></span> API reference </label><ul class="md-nav__list" data-md-scrollfix><li class="md-nav__item md-nav__item--pruned md-nav__item--nested"><a href="cucumber_cpp/" class="md-nav__link"><span class="md-ellipsis"> cucumber_cpp </span><span class="md-nav__icon md-icon"></span></a></li><li class="md-nav__item md-nav__item--pruned md-nav__item--nested"><a href="GIVEN/" class="md-nav__link"><span class="md-ellipsis"> Macros </span><span class="md-nav__icon md-icon"></span></a></li></ul></nav></li><li class="md-nav__item"><a href="../../../changelog/" class="md-nav__link"><span class="md-ellipsis"> Changelog </span></a></li></ul></nav></div></div></div><div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" ><div class="md-sidebar__scrollwrap"><div class="md-sidebar__inner"><nav class="md-nav md-nav--secondary" aria-label="Table of contents"><label class="md-nav__title" for="__toc"><span class="md-nav__icon md-icon"></span> Table of contents </label><ul class="md-nav__list" data-md-component="toc" data-md-scrollfix><li class="md-nav__item"><a href="#namespaces" class="md-nav__link"><span class="md-ellipsis"> Namespaces </span></a></li><li class="md-nav__item"><a href="#macros" class="md-nav__link"><span class="md-ellipsis"> Macros </span></a></li><li class="md-nav__item"><a href="#cucumber_cpp-namespace" class="md-nav__link"><span class="md-ellipsis"> cucumber_cpp namespace </span></a><nav class="md-nav" aria-label="cucumber_cpp namespace"><ul class="md-nav__list"><li class="md-nav__item"><a href="#namespaces_1" class="md-nav__link"><span class="md-ellipsis"> Namespaces </span></a></li><li class="md-nav__item"><a href="#using-declarations" class="md-nav__link"><span class="md-ellipsis"> Using Declarations </span></a></li></ul></nav></li><li class="md-nav__item"><a href="#cucumber_cpplibrary-namespace" class="md-nav__link"><span class="md-ellipsis"> cucumber_cpp::library namespace </span></a><nav class="md-nav" aria-label="cucumber_cpp::library namespace"><ul class="md-nav__list"><li class="md-nav__item"><a href="#namespaces_2" class="md-nav__link"><span class="md-ellipsis"> Namespaces </span></a></li><li class="md-nav__item"><a href="#types" class="md-nav__link"><span class="md-ellipsis"> Types </span></a></li></ul></nav></li><li class="md-nav__item"><a href="#cucumber_cpplibraryapi-namespace" class="md-nav__link"><span class="md-ellipsis"> cucumber_cpp::library::api namespace </span></a><nav class="md-nav" aria-label="cucumber_cpp::library::api namespace"><ul class="md-nav__list"><li class="md-nav__item"><a href="#types_1" class="md-nav__link"><span class="md-ellipsis"> Types </span></a></li><li class="md-nav__item"><a href="#functions" class="md-nav__link"><span class="md-ellipsis"> Functions </span></a></li></ul></nav></li><li class="md-nav__item"><a href="#cucumber_cpplibraryassemble-namespace" class="md-nav__link"><span class="md-ellipsis"> cucumber_cpp::library::assemble namespace </span></a><nav class="md-nav" aria-label="cucumber_cpp::library::assemble namespace"><ul class="md-nav__list"><li class="md-nav__item"><a href="#types_2" class="md-nav__link"><span class="md-ellipsis"> Types </span></a></li><li class="md-nav__item"><a href="#functions_1" class="md-nav__link"><span class="md-ellipsis"> Functions </span></a></li></ul></nav></li><li class="md-nav__item"><a href="#cucumber_cpplibrarycontext-namespace" class="md-nav__link"><span class="md-ellipsis"> cucumber_cpp::library::context namespace </span></a><nav class="md-nav" aria-label="cucumber_cpp::library::context namespace"><ul class="md-nav__list"><li class="md-nav__item"><a href="#namespaces_3" class="md-nav__link"><span class="md-ellipsis"> Namespaces </span></a></li><li class="md-nav__item"><a href="#types_3" class="md-nav__link"><span class="md-ellipsis"> Types </span></a></li></ul></nav></li><li class="md-nav__item"><a href="#cucumber_cpplibrarycontextdetail-namespace" class="md-nav__link"><span class="md-ellipsis"> cucumber_cpp::library::context::detail namespace </span></a><nav class="md-nav" aria-label="cucumber_cpp::library::context::detail namespace"><ul class="md-nav__list"><li class="md-nav__item"><a href="#types_4" class="md-nav__link"><span class="md-ellipsis"> Types </span></a></li></ul></nav></li><li class="md-nav__item"><a href="#cucumber_cpplibrarydetail-namespace" class="md-nav__link"><span class="md-ellipsis"> cucumber_cpp::library::detail namespace </span></a><nav class="md-nav" aria-label="cucumber_cpp::library::detail namespace"><ul class="md-nav__list"><li class="md-nav__item"><a href="#types_5" class="md-nav__link"><span class="md-ellipsis"> Types </span></a></li><li class="md-nav__item"><a href="#functions_2" class="md-nav__link"><span class="md-ellipsis"> Functions </span></a></li></ul></nav></li><li class="md-nav__item"><a href="#cucumber_cpplibraryengine-namespace" class="md-nav__link"><span class="md-ellipsis"> cucumber_cpp::library::engine namespace </span></a><nav class="md-nav" aria-label="cucumber_cpp::library::engine namespace"><ul class="md-nav__list"><li class="md-nav__item"><a href="#types_6" class="md-nav__link"><span class="md-ellipsis"> Types </span></a></li><li class="md-nav__item"><a href="#type-aliases" class="md-nav__link"><span class="md-ellipsis"> Type Aliases </span></a></li><li class="md-nav__item"><a href="#using-declarations_1" class="md-nav__link"><span class="md-ellipsis"> Using Declarations </span></a></li></ul></nav></li><li class="md-nav__item"><a href="#cucumber_cpplibraryformatter-namespace" class="md-nav__link"><span class="md-ellipsis"> cucumber_cpp::library::formatter namespace </span></a><nav class="md-nav" aria-label="cucumber_cpp::library::formatter namespace"><ul class="md-nav__list"><li class="md-nav__item"><a href="#namespaces_4" class="md-nav__link"><span class="md-ellipsis"> Namespaces </span></a></li><li class="md-nav__item"><a href="#types_7" class="md-nav__link"><span class="md-ellipsis"> Types </span></a></li><li class="md-nav__item"><a href="#functions_3" class="md-nav__link"><span class="md-ellipsis"> Functions </span></a></li></ul></nav></li><li class="md-nav__item"><a href="#cucumber_cpplibraryformatterhelper-namespace" class="md-nav__link"><span class="md-ellipsis"> cucumber_cpp::library::formatter::helper namespace </span></a><nav class="md-nav" aria-label="cucumber_cpp::library::formatter::helper namespace"><ul class="md-nav__list"><li class="md-nav__item"><a href="#types_8" class="md-nav__link"><span class="md-ellipsis"> Types </span></a></li><li class="md-nav__item"><a href="#functions_4" class="md-nav__link"><span class="md-ellipsis"> Functions </span></a></li></ul></nav></li><li class="md-nav__item"><a href="#cucumber_cpplibraryplugin-namespace" class="md-nav__link"><span class="md-ellipsis"> cucumber_cpp::library::plugin namespace </span></a><nav class="md-nav" aria-label="cucumber_cpp::library::plugin namespace"><ul class="md-nav__list"><li class="md-nav__item"><a href="#types_9" class="md-nav__link"><span class="md-ellipsis"> Types </span></a></li><li class="md-nav__item"><a href="#type-aliases_1" class="md-nav__link"><span class="md-ellipsis"> Type Aliases </span></a></li><li class="md-nav__item"><a href="#variables" class="md-nav__link"><span class="md-ellipsis"> Variables </span></a></li></ul></nav></li><li class="md-nav__item"><a href="#cucumber_cpplibraryruntime-namespace" class="md-nav__link"><span class="md-ellipsis"> cucumber_cpp::library::runtime namespace </span></a><nav class="md-nav" aria-label="cucumber_cpp::library::runtime namespace"><ul class="md-nav__list"><li class="md-nav__item"><a href="#types_10" class="md-nav__link"><span class="md-ellipsis"> Types </span></a></li><li class="md-nav__item"><a href="#functions_5" class="md-nav__link"><span class="md-ellipsis"> Functions </span></a></li></ul></nav></li><li class="md-nav__item"><a href="#cucumber_cpplibrarysupport-namespace" class="md-nav__link"><span class="md-ellipsis"> cucumber_cpp::library::support namespace </span></a><nav class="md-nav" aria-label="cucumber_cpp::library::support namespace"><ul class="md-nav__list"><li class="md-nav__item"><a href="#types_11" class="md-nav__link"><span class="md-ellipsis"> Types </span></a></li><li class="md-nav__item"><a href="#type-aliases_2" class="md-nav__link"><span class="md-ellipsis"> Type Aliases </span></a></li><li class="md-nav__item"><a href="#enums" class="md-nav__link"><span class="md-ellipsis"> Enums </span></a></li><li class="md-nav__item"><a href="#functions_6" class="md-nav__link"><span class="md-ellipsis"> Functions </span></a></li></ul></nav></li><li class="md-nav__item"><a href="#cucumber_cpplibraryutil-namespace" class="md-nav__link"><span class="md-ellipsis"> cucumber_cpp::library::util namespace </span></a><nav class="md-nav" aria-label="cucumber_cpp::library::util namespace"><ul class="md-nav__list"><li class="md-nav__item"><a href="#types_12" class="md-nav__link"><span class="md-ellipsis"> Types </span></a></li><li class="md-nav__item"><a href="#type-aliases_3" class="md-nav__link"><span class="md-ellipsis"> Type Aliases </span></a></li><li class="md-nav__item"><a href="#enums_1" class="md-nav__link"><span class="md-ellipsis"> Enums </span></a></li><li class="md-nav__item"><a href="#functions_7" class="md-nav__link"><span class="md-ellipsis"> Functions </span></a></li><li class="md-nav__item"><a href="#variables_1" class="md-nav__link"><span class="md-ellipsis"> Variables </span></a></li></ul></nav></li><li class="md-nav__item"><a href="#cucumber_cpplibraryxml-namespace" class="md-nav__link"><span class="md-ellipsis"> cucumber_cpp::library::xml namespace </span></a><nav class="md-nav" aria-label="cucumber_cpp::library::xml namespace"><ul class="md-nav__list"><li class="md-nav__item"><a href="#types_13" class="md-nav__link"><span class="md-ellipsis"> Types </span></a></li><li class="md-nav__item"><a href="#functions_8" class="md-nav__link"><span class="md-ellipsis"> Functions </span></a></li></ul></nav></li></ul></nav></div></div></div> <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="global-namespace"><code>Global namespace</code><a class="headerlink" href="#global-namespace" title="Permanent link">&para;</a></h1>
+<h2 id="namespaces">Namespaces<a class="headerlink" href="#namespaces" title="Permanent link">&para;</a></h2>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/"><code>cucumber_cpp</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h2 id="macros">Macros<a class="headerlink" href="#macros" title="Permanent link">&para;</a></h2>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><a href="GIVEN/"><code>GIVEN</code></a> </td><td>Defines a step that matches the text of a <code>Given</code> step.</td></tr>
+<tr><td><a href="GIVEN_F/"><code>GIVEN_F</code></a> </td><td>Defines a <code>Given</code> step that runs in a fixture.</td></tr>
+<tr><td><a href="HOOK_AFTER_ALL/"><code>HOOK_AFTER_ALL</code></a> </td><td>Defines a hook that runs once, after all scenarios have been executed.</td></tr>
+<tr><td><a href="HOOK_AFTER_FEATURE/"><code>HOOK_AFTER_FEATURE</code></a> </td><td>Defines a hook that runs after the last scenario of every feature file.</td></tr>
+<tr><td><a href="HOOK_AFTER_SCENARIO/"><code>HOOK_AFTER_SCENARIO</code></a> </td><td>Defines a hook that runs after every scenario, also when a before hook failed.</td></tr>
+<tr><td><a href="HOOK_AFTER_STEP/"><code>HOOK_AFTER_STEP</code></a> </td><td>Defines a hook that runs after every step.</td></tr>
+<tr><td><a href="HOOK_BEFORE_ALL/"><code>HOOK_BEFORE_ALL</code></a> </td><td>Defines a hook that runs once, before any scenario is executed.</td></tr>
+<tr><td><a href="HOOK_BEFORE_FEATURE/"><code>HOOK_BEFORE_FEATURE</code></a> </td><td>Defines a hook that runs before the first scenario of every feature file.</td></tr>
+<tr><td><a href="HOOK_BEFORE_SCENARIO/"><code>HOOK_BEFORE_SCENARIO</code></a> </td><td>Defines a hook that runs before every scenario.</td></tr>
+<tr><td><a href="HOOK_BEFORE_STEP/"><code>HOOK_BEFORE_STEP</code></a> </td><td>Defines a hook that runs before every step.</td></tr>
+<tr><td><a href="PARAMETER/"><code>PARAMETER</code></a> </td><td>Defines a custom parameter type that Cucumber expressions can refer to by name.</td></tr>
+<tr><td><a href="PARAMETER_MAP/"><code>PARAMETER_MAP</code></a> </td><td>Defines a custom parameter type from a fixed list of keys and values.</td></tr>
+<tr><td><a href="STEP/"><code>STEP</code></a> </td><td>Defines a step that matches the text of a step with any keyword.</td></tr>
+<tr><td><a href="STEP_F/"><code>STEP_F</code></a> </td><td>Defines a step with any keyword that runs in a fixture. See GIVEN_F.</td></tr>
+<tr><td><a href="THEN/"><code>THEN</code></a> </td><td>Defines a step that matches the text of a <code>Then</code> step.</td></tr>
+<tr><td><a href="THEN_F/"><code>THEN_F</code></a> </td><td>Defines a <code>Then</code> step that runs in a fixture. See GIVEN_F.</td></tr>
+<tr><td><a href="WHEN/"><code>WHEN</code></a> </td><td>Defines a step that matches the text of a <code>When</code> step.</td></tr>
+<tr><td><a href="WHEN_F/"><code>WHEN_F</code></a> </td><td>Defines a <code>When</code> step that runs in a fixture. See GIVEN_F.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="cucumber_cpp-namespace"><a href="cucumber_cpp/">cucumber_cpp</a> namespace<a class="headerlink" href="#cucumber_cpp-namespace" title="Permanent link">&para;</a></h2>
+<h3 id="namespaces_1">Namespaces<a class="headerlink" href="#namespaces_1" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/"><code>library</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h3 id="using-declarations">Using Declarations<a class="headerlink" href="#using-declarations" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/Application/"><code>Application</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/AttachOptions/"><code>AttachOptions</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/Context/"><code>Context</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/DocString/"><code>DocString</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/HookBase/"><code>HookBase</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/StepBase/"><code>StepBase</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/StringTo/"><code>StringTo</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/Table/"><code>Table</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h2 id="cucumber_cpplibrary-namespace"><a href="cucumber_cpp/library/">cucumber_cpp::library</a> namespace<a class="headerlink" href="#cucumber_cpplibrary-namespace" title="Permanent link">&para;</a></h2>
+<h3 id="namespaces_2">Namespaces<a class="headerlink" href="#namespaces_2" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/api/"><code>api</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/assemble/"><code>assemble</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/context/"><code>context</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/detail/"><code>detail</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/engine/"><code>engine</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/formatter/"><code>formatter</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/plugin/"><code>plugin</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/runtime/"><code>runtime</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/support/"><code>support</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/"><code>util</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/xml/"><code>xml</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h3 id="types">Types<a class="headerlink" href="#types" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/Application/"><code>Application</code></a> </td><td>Command line application that discovers the registered steps, hooks and parameter types, and runs the Cucumber features.</td></tr>
+<tr><td><a href="cucumber_cpp/library/InternalError/"><code>InternalError</code></a> </td><td></td></tr>
+<tr><td><a href="cucumber_cpp/library/PluginSession/"><code>PluginSession</code></a> </td><td></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="cucumber_cpplibraryapi-namespace"><a href="cucumber_cpp/library/api/">cucumber_cpp::library::api</a> namespace<a class="headerlink" href="#cucumber_cpplibraryapi-namespace" title="Permanent link">&para;</a></h2>
+<h3 id="types_1">Types<a class="headerlink" href="#types_1" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/api/FormatterOption/"><code>FormatterOption</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/api/Formatters/"><code>Formatters</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/api/RegisteredFormatter/"><code>RegisteredFormatter</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h3 id="functions">Functions<a class="headerlink" href="#functions" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/api/CollectPickles/"><code>CollectPickles</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/api/ListScenarios/"><code>ListScenarios</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/api/LoadPickles/"><code>LoadPickles</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/api/MakeUniqueTestNames/"><code>MakeUniqueTestNames</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/api/RunCucumber/"><code>RunCucumber</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h2 id="cucumber_cpplibraryassemble-namespace"><a href="cucumber_cpp/library/assemble/">cucumber_cpp::library::assemble</a> namespace<a class="headerlink" href="#cucumber_cpplibraryassemble-namespace" title="Permanent link">&para;</a></h2>
+<h3 id="types_2">Types<a class="headerlink" href="#types_2" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/assemble/AssembledTestCase/"><code>AssembledTestCase</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/assemble/AssembledTestSuite/"><code>AssembledTestSuite</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h3 id="functions_1">Functions<a class="headerlink" href="#functions_1" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/assemble/AssembleTestSuites/"><code>AssembleTestSuites</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h2 id="cucumber_cpplibrarycontext-namespace"><a href="cucumber_cpp/library/context/">cucumber_cpp::library::context</a> namespace<a class="headerlink" href="#cucumber_cpplibrarycontext-namespace" title="Permanent link">&para;</a></h2>
+<h3 id="namespaces_3">Namespaces<a class="headerlink" href="#namespaces_3" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/context/detail/"><code>detail</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h3 id="types_3">Types<a class="headerlink" href="#types_3" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/context/Context/"><code>Context</code></a> </td><td>A store of values that steps and hooks use to share data.</td></tr>
+<tr><td><a href="cucumber_cpp/library/context/ContextStorageFactory/"><code>ContextStorageFactory</code></a> </td><td></td></tr>
+<tr><td><a href="cucumber_cpp/library/context/ContextStorageFactoryImpl/"><code>ContextStorageFactoryImpl</code></a> </td><td></td></tr>
+<tr><td><a href="cucumber_cpp/library/context/ContextStorageFactoryThreadSafe/"><code>ContextStorageFactoryThreadSafe</code></a> </td><td></td></tr>
+</tbody>
+</table></div>
+
+<h2 id="cucumber_cpplibrarycontextdetail-namespace"><a href="cucumber_cpp/library/context/detail/">cucumber_cpp::library::context::detail</a> namespace<a class="headerlink" href="#cucumber_cpplibrarycontextdetail-namespace" title="Permanent link">&para;</a></h2>
+<h3 id="types_4">Types<a class="headerlink" href="#types_4" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/context/detail/ContextStorage/"><code>ContextStorage</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/context/detail/ContextStorageDecorator/"><code>ContextStorageDecorator</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/context/detail/ContextStorageImpl/"><code>ContextStorageImpl</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/context/detail/ThreadSafeContextStorage/"><code>ThreadSafeContextStorage</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h2 id="cucumber_cpplibrarydetail-namespace"><a href="cucumber_cpp/library/detail/">cucumber_cpp::library::detail</a> namespace<a class="headerlink" href="#cucumber_cpplibrarydetail-namespace" title="Permanent link">&para;</a></h2>
+<h3 id="types_5">Types<a class="headerlink" href="#types_5" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/detail/BodyCrtp/"><code>BodyCrtp</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/detail/ParameterMapEntries/"><code>ParameterMapEntries</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h3 id="functions_2">Functions<a class="headerlink" href="#functions_2" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/detail/HandleExceptions/"><code>HandleExceptions</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/detail/TransformArg/"><code>TransformArg</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/detail/TransformParameterArg-02/"><code>TransformParameterArg</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h2 id="cucumber_cpplibraryengine-namespace"><a href="cucumber_cpp/library/engine/">cucumber_cpp::library::engine</a> namespace<a class="headerlink" href="#cucumber_cpplibraryengine-namespace" title="Permanent link">&para;</a></h2>
+<h3 id="types_6">Types<a class="headerlink" href="#types_6" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/engine/AttachOptions/"><code>AttachOptions</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/engine/ExecutionContext/"><code>ExecutionContext</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/engine/GlobalHookImpl/"><code>GlobalHookImpl</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/engine/HookBase/"><code>HookBase</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/engine/HookImpl/"><code>HookImpl</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/engine/StepBase/"><code>StepBase</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h3 id="type-aliases">Type Aliases<a class="headerlink" href="#type-aliases" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/engine/OptionsOrMediaType/"><code>OptionsOrMediaType</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h3 id="using-declarations_1">Using Declarations<a class="headerlink" href="#using-declarations_1" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/engine/StepPending/"><code>StepPending</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/engine/StepSkipped/"><code>StepSkipped</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h2 id="cucumber_cpplibraryformatter-namespace"><a href="cucumber_cpp/library/formatter/">cucumber_cpp::library::formatter</a> namespace<a class="headerlink" href="#cucumber_cpplibraryformatter-namespace" title="Permanent link">&para;</a></h2>
+<h3 id="namespaces_4">Namespaces<a class="headerlink" href="#namespaces_4" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/formatter/helper/"><code>helper</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h3 id="types_7">Types<a class="headerlink" href="#types_7" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/formatter/ExternalFormatter/"><code>ExternalFormatter</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/formatter/Formatter/"><code>Formatter</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/formatter/JunitXmlFormatter/"><code>JunitXmlFormatter</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/formatter/MessageFormatter/"><code>MessageFormatter</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/formatter/UsageFormatter/"><code>UsageFormatter</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h3 id="functions_3">Functions<a class="headerlink" href="#functions_3" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/formatter/MakePrettyPrinter/"><code>MakePrettyPrinter</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/formatter/MakeProgressBarPrinter/"><code>MakeProgressBarPrinter</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/formatter/MakeProgressPrinter/"><code>MakeProgressPrinter</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/formatter/MakeSummaryPrinter/"><code>MakeSummaryPrinter</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h2 id="cucumber_cpplibraryformatterhelper-namespace"><a href="cucumber_cpp/library/formatter/helper/">cucumber_cpp::library::formatter::helper</a> namespace<a class="headerlink" href="#cucumber_cpplibraryformatterhelper-namespace" title="Permanent link">&para;</a></h2>
+<h3 id="types_8">Types<a class="headerlink" href="#types_8" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/formatter/helper/Theme/"><code>Theme</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h3 id="functions_4">Functions<a class="headerlink" href="#functions_4" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/formatter/helper/CreateCucumberTheme/"><code>CreateCucumberTheme</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/formatter/helper/CreateEmptyTheme/"><code>CreateEmptyTheme</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/formatter/helper/CreatePlainTheme/"><code>CreatePlainTheme</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/formatter/helper/CreateTheme/"><code>CreateTheme</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/formatter/helper/Unstyled/"><code>Unstyled</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h2 id="cucumber_cpplibraryplugin-namespace"><a href="cucumber_cpp/library/plugin/">cucumber_cpp::library::plugin</a> namespace<a class="headerlink" href="#cucumber_cpplibraryplugin-namespace" title="Permanent link">&para;</a></h2>
+<h3 id="types_9">Types<a class="headerlink" href="#types_9" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/plugin/DynamicLibrary/"><code>DynamicLibrary</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/plugin/DynamicLibraryManager/"><code>DynamicLibraryManager</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/plugin/HookLoader/"><code>HookLoader</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/plugin/ParameterLoader/"><code>ParameterLoader</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/plugin/PluginError/"><code>PluginError</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/plugin/PluginHostContext/"><code>PluginHostContext</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/plugin/StepLoader/"><code>StepLoader</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h3 id="type-aliases_1">Type Aliases<a class="headerlink" href="#type-aliases_1" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/plugin/CcrRegisterFn/"><code>CcrRegisterFn</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h3 id="variables">Variables<a class="headerlink" href="#variables" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/plugin/pluginAbiVersion/"><code>pluginAbiVersion</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h2 id="cucumber_cpplibraryruntime-namespace"><a href="cucumber_cpp/library/runtime/">cucumber_cpp::library::runtime</a> namespace<a class="headerlink" href="#cucumber_cpplibraryruntime-namespace" title="Permanent link">&para;</a></h2>
+<h3 id="types_10">Types<a class="headerlink" href="#types_10" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/runtime/Coordinator/"><code>Coordinator</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/runtime/GlobalHookError/"><code>GlobalHookError</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/runtime/NestedTestCaseRunner/"><code>NestedTestCaseRunner</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/runtime/SerialRuntimeAdapter/"><code>SerialRuntimeAdapter</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/runtime/TestCaseRunner/"><code>TestCaseRunner</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/runtime/Worker/"><code>Worker</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h3 id="functions_5">Functions<a class="headerlink" href="#functions_5" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/runtime/MakeRuntime/"><code>MakeRuntime</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h2 id="cucumber_cpplibrarysupport-namespace"><a href="cucumber_cpp/library/support/">cucumber_cpp::library::support</a> namespace<a class="headerlink" href="#cucumber_cpplibrarysupport-namespace" title="Permanent link">&para;</a></h2>
+<h3 id="types_11">Types<a class="headerlink" href="#types_11" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/support/DefinitionRegistration/"><code>DefinitionRegistration</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/support/GlobalHook/"><code>GlobalHook</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/support/Hook/"><code>Hook</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/support/HookEntry/"><code>HookEntry</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/support/HookMatch/"><code>HookMatch</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/support/HookRegistry/"><code>HookRegistry</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/support/PickleSource/"><code>PickleSource</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/support/RunOptions/"><code>RunOptions</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/support/Runtime/"><code>Runtime</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/support/RuntimeAdapter/"><code>RuntimeAdapter</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/support/SourceLocationOrder/"><code>SourceLocationOrder</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/support/StepMatch/"><code>StepMatch</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/support/StepRegistry/"><code>StepRegistry</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/support/StepStringRegistration/"><code>StepStringRegistration</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/support/SupportCodeLibrary/"><code>SupportCodeLibrary</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/support/UndefinedParameters/"><code>UndefinedParameters</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h3 id="type-aliases_2">Type Aliases<a class="headerlink" href="#type-aliases_2" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/support/Entry/"><code>Entry</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h3 id="enums">Enums<a class="headerlink" href="#enums" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/support/ExpressionPatternType/"><code>ExpressionPatternType</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/support/StepType/"><code>StepType</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h3 id="functions_6">Functions<a class="headerlink" href="#functions_6" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/support/EscapeRegex/"><code>EscapeRegex</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/support/KeysToRegex/"><code>KeysToRegex</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/support/MatchStepDefinitions/"><code>MatchStepDefinitions</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h2 id="cucumber_cpplibraryutil-namespace"><a href="cucumber_cpp/library/util/">cucumber_cpp::library::util</a> namespace<a class="headerlink" href="#cucumber_cpplibraryutil-namespace" title="Permanent link">&para;</a></h2>
+<h3 id="types_12">Types<a class="headerlink" href="#types_12" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/util/Argument/"><code>Argument</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/Body/"><code>Body</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/Broadcaster/"><code>Broadcaster</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/CucumberResultReporter/"><code>CucumberResultReporter</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/DocString/"><code>DocString</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/FatalError/"><code>FatalError</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/HookData/"><code>HookData</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/Immoveable/"><code>Immoveable</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/Listener/"><code>Listener</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/NestedTestCaseRunnerError/"><code>NestedTestCaseRunnerError</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/ScenarioInfo/"><code>ScenarioInfo</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/StepPending/"><code>StepPending</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/StepSkipped/"><code>StepSkipped</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/StopWatchHighResolutionClock/"><code>StopWatchHighResolutionClock</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/Stopwatch/"><code>Stopwatch</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/Table/"><code>Table</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/TableCell/"><code>TableCell</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/TableRow/"><code>TableRow</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/TestDuration/"><code>TestDuration</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/TestException/"><code>TestException</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/TestRunHookStarted/"><code>TestRunHookStarted</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/TestStepResult/"><code>TestStepResult</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/TestStepStarted/"><code>TestStepStarted</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/TimestampGenerator/"><code>TimestampGenerator</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/TimestampGeneratorSystemClock/"><code>TimestampGeneratorSystemClock</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h3 id="type-aliases_3">Type Aliases<a class="headerlink" href="#type-aliases_3" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/util/BodyFactory/"><code>BodyFactory</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/ExecuteArgs/"><code>ExecuteArgs</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/HookFactory/"><code>HookFactory</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/StepFactory/"><code>StepFactory</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/StepOrHookStarted/"><code>StepOrHookStarted</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h3 id="enums_1">Enums<a class="headerlink" href="#enums_1" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/util/HookType/"><code>HookType</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/TestStepResultStatus/"><code>TestStepResultStatus</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h3 id="functions_7">Functions<a class="headerlink" href="#functions_7" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/util/AppendError/"><code>AppendError</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/ArgumentGroupToMessageGroup/"><code>ArgumentGroupToMessageGroup</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/ConstructAndExecute/"><code>ConstructAndExecute</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/DurationToMilliseconds/"><code>DurationToMilliseconds</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/DurationToNanoSeconds/"><code>DurationToNanoSeconds</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/GetHierarchicalTestName/"><code>GetHierarchicalTestName</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/GetWorstTestStepResult/"><code>GetWorstTestStepResult</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/HandleErrors/"><code>HandleErrors</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/HookBodyFactory/"><code>HookBodyFactory</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/MakeIso8601Timestamp/"><code>MakeIso8601Timestamp</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/MakeShared/"><code>MakeShared</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/MillisecondsToDuration/"><code>MillisecondsToDuration</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/StepBodyFactory/"><code>StepBodyFactory</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/StepMatchArgumentsListToExecuteArgs/"><code>StepMatchArgumentsListToExecuteArgs</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/TimestampNow/"><code>TimestampNow</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/ToArgument/"><code>ToArgument</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/ToLower/"><code>ToLower</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/TransformDocString-0a/"><code>TransformDocString</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/TransformHookData/"><code>TransformHookData</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/TransformPickleTags/"><code>TransformPickleTags</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/TransformTable-05/"><code>TransformTable</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/TransformTags/"><code>TransformTags</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/TransformTestRunHookStarted/"><code>TransformTestRunHookStarted</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/TransformTestStepResult/"><code>TransformTestStepResult</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/TransformTestStepResultStatus/"><code>TransformTestStepResultStatus</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/TransformTestStepStarted/"><code>TransformTestStepStarted</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/Trim/"><code>Trim</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/operator_plus/"><code>operator+</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/operator_plus_eq/"><code>operator+=</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/operator_minus/"><code>operator-</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h3 id="variables_1">Variables<a class="headerlink" href="#variables_1" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/util/millisecondsPerSecond/"><code>millisecondsPerSecond</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/nanosecondsPerMillisecond/"><code>nanosecondsPerMillisecond</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/nanosecondsPerSecond/"><code>nanosecondsPerSecond</code></a> </td></tr>
+<tr><td><a href="cucumber_cpp/library/util/nonExceptionErrorType/"><code>nonExceptionErrorType</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h2 id="cucumber_cpplibraryxml-namespace"><a href="cucumber_cpp/library/xml/">cucumber_cpp::library::xml</a> namespace<a class="headerlink" href="#cucumber_cpplibraryxml-namespace" title="Permanent link">&para;</a></h2>
+<h3 id="types_13">Types<a class="headerlink" href="#types_13" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/xml/XmlElement/"><code>XmlElement</code></a> </td></tr>
+</tbody>
+</table></div>
+
+<h3 id="functions_8">Functions<a class="headerlink" href="#functions_8" title="Permanent link">&para;</a></h3>
+<div class="mrdocs-table-wrap"><table class="mrdocs-table">
+<thead><tr><th>Name</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><a href="cucumber_cpp/library/xml/operator_lshift/"><code>operator&lt;&lt;</code></a> </td><td>Stream insertion operator</td></tr>
+</tbody>
+</table></div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../../contributing/documentation/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Writing documentation">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Writing documentation
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="cucumber_cpp/" class="md-footer__link md-footer__link--next" aria-label="Next: cucumber_cpp">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                cucumber_cpp
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.action.edit", "content.code.copy", "navigation.indexes", "navigation.prune", "navigation.tabs", "navigation.footer", "navigation.top", "search.highlight", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

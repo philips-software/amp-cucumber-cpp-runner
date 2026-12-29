@@ -1,0 +1,2367 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A Cucumber runner that provides a C++ interface for Cucumber tests.">
+      
+      
+      
+        <link rel="canonical" href="https://philips-software.github.io/amp-cucumber-cpp-runner/HEAD/changelog/">
+      
+      
+        <link rel="prev" href="../reference/api_reference/mrdocs/WHEN_F/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/cucumber_logo.svg">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Changelog - amp-cucumber-cpp-runner</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/mrdocs.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#changelog" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="amp-cucumber-cpp-runner" class="md-header__button md-logo" aria-label="amp-cucumber-cpp-runner" data-md-component="logo">
+      
+  <img src="../assets/images/cucumber_logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            amp-cucumber-cpp-runner
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Changelog
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/philips-software/amp-cucumber-cpp-runner" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    philips-software/amp-cucumber-cpp-runner
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../guide/steps/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../contributing/documentation/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../reference/api_reference/mrdocs/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  API reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="amp-cucumber-cpp-runner" class="md-nav__button md-logo" aria-label="amp-cucumber-cpp-runner" data-md-component="logo">
+      
+  <img src="../assets/images/cucumber_logo.svg" alt="logo">
+
+    </a>
+    amp-cucumber-cpp-runner
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/philips-software/amp-cucumber-cpp-runner" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    philips-software/amp-cucumber-cpp-runner
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../guide/steps/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guide
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../contributing/documentation/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../reference/api_reference/mrdocs/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#461-2026-12-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6.1 (2026-12-24)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.6.1 (2026-12-24)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#460-2026-12-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6.0 (2026-12-16)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.6.0 (2026-12-16)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#450-2026-12-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5.0 (2026-12-01)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.5.0 (2026-12-01)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#440-2026-10-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4.0 (2026-10-26)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.4.0 (2026-10-26)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chores_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#430-2026-10-03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3.0 (2026-10-03)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3.0 (2026-10-03)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#420-2026-09-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.0 (2026-09-01)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.2.0 (2026-09-01)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chores_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#410-2026-07-03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1.0 (2026-07-03)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.1.0 (2026-07-03)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#401-2026-03-19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.0.1 (2026-03-19)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.0.1 (2026-03-19)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chores_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#400-2026-03-05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.0.0 (2026-03-05)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.0.0 (2026-03-05)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#breaking-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠ BREAKING CHANGES
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#features_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#311-2025-11-21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1.1 (2025-11-21)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1.1 (2025-11-21)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chores_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#310-2025-11-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1.0 (2025-11-17)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1.0 (2025-11-17)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chores_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#300-2025-09-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.0.0 (2025-09-16)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.0.0 (2025-09-16)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#breaking-changes_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠ BREAKING CHANGES
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#features_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#210-2025-06-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.0 (2025-06-30)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1.0 (2025-06-30)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chores_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#200-2025-06-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.0.0 (2025-06-12)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.0.0 (2025-06-12)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#breaking-changes_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠ BREAKING CHANGES
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#features_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#110-2025-04-03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1.0 (2025-04-03)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.1.0 (2025-04-03)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chores_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#100-2024-09-27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.0.0 (2024-09-27)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.0.0 (2024-09-27)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#breaking-changes_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠ BREAKING CHANGES
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#features_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chores_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#461-2026-12-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6.1 (2026-12-24)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.6.1 (2026-12-24)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#460-2026-12-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6.0 (2026-12-16)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.6.0 (2026-12-16)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#450-2026-12-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5.0 (2026-12-01)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.5.0 (2026-12-01)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#440-2026-10-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4.0 (2026-10-26)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.4.0 (2026-10-26)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chores_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#430-2026-10-03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3.0 (2026-10-03)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3.0 (2026-10-03)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#420-2026-09-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2.0 (2026-09-01)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.2.0 (2026-09-01)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chores_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#410-2026-07-03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1.0 (2026-07-03)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.1.0 (2026-07-03)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#401-2026-03-19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.0.1 (2026-03-19)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.0.1 (2026-03-19)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chores_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#400-2026-03-05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.0.0 (2026-03-05)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.0.0 (2026-03-05)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#breaking-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠ BREAKING CHANGES
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#features_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#311-2025-11-21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1.1 (2025-11-21)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1.1 (2025-11-21)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chores_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#310-2025-11-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1.0 (2025-11-17)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1.0 (2025-11-17)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chores_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#300-2025-09-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.0.0 (2025-09-16)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.0.0 (2025-09-16)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#breaking-changes_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠ BREAKING CHANGES
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#features_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#210-2025-06-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1.0 (2025-06-30)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1.0 (2025-06-30)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chores_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#200-2025-06-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.0.0 (2025-06-12)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.0.0 (2025-06-12)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#breaking-changes_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠ BREAKING CHANGES
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#features_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#110-2025-04-03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1.0 (2025-04-03)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.1.0 (2025-04-03)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chores_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#100-2024-09-27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.0.0 (2024-09-27)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.0.0 (2024-09-27)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#breaking-changes_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠ BREAKING CHANGES
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#features_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bug-fixes_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bug Fixes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chores_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chores
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
+<h2 id="461-2026-12-24"><a href="https://github.com/philips-software/amp-cucumber-cpp-runner/compare/v4.6.0...v4.6.1">4.6.1</a> (2026-12-24)<a class="headerlink" href="#461-2026-12-24" title="Permanent link">&para;</a></h2>
+<h3 id="bug-fixes">Bug Fixes<a class="headerlink" href="#bug-fixes" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Cross compiled filenames being stripped (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/453">#453</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/38827d01c879b1bd206a770438959cc3420b76d9">38827d0</a>)</li>
+</ul>
+<h2 id="460-2026-12-16"><a href="https://github.com/philips-software/amp-cucumber-cpp-runner/compare/v4.5.0...v4.6.0">4.6.0</a> (2026-12-16)<a class="headerlink" href="#460-2026-12-16" title="Permanent link">&para;</a></h2>
+<h3 id="features">Features<a class="headerlink" href="#features" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Lower the required C++ standard from C++20 to C++17 (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/442">#442</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/28458ed30396d92a4ed9e3471a02fdc9cc7de8a3">28458ed</a>)</li>
+</ul>
+<h3 id="bug-fixes_1">Bug Fixes<a class="headerlink" href="#bug-fixes_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Cascading errors could overwrite previous reported errors (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/444">#444</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/9d814c16826b2dd34873b87c914e815b7643839d">9d814c1</a>)</li>
+<li>Std::terminate being called when throwing from a step fixture TearDown while handling a step failure (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/444">#444</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/9d814c16826b2dd34873b87c914e815b7643839d">9d814c1</a>)</li>
+</ul>
+<h2 id="450-2026-12-01"><a href="https://github.com/philips-software/amp-cucumber-cpp-runner/compare/v4.4.0...v4.5.0">4.5.0</a> (2026-12-01)<a class="headerlink" href="#450-2026-12-01" title="Permanent link">&para;</a></h2>
+<h3 id="features_1">Features<a class="headerlink" href="#features_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Optimized ContextStorage implementation (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/427">#427</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/2eabd09012665016ae8d4b48109e36693e4ad0a0">2eabd09</a>)</li>
+</ul>
+<h3 id="bug-fixes_2">Bug Fixes<a class="headerlink" href="#bug-fixes_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Solve msvc issue with gtest dynamic linking (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/439">#439</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/636a2c95c4e5f4f6d50d27444fd1aa7e07db47b4">636a2c9</a>)</li>
+<li>Step invocation failures without error messages (undefined, ambiguous) do not result in the error flag being set for after scenario hooks (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/437">#437</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/7485042b0583f563b1fbafc4bb68be83fa4988b3">7485042</a>)</li>
+</ul>
+<h3 id="chores">Chores<a class="headerlink" href="#chores" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Move example project to the root of the repository (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/420">#420</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/261e218bfb55609e75f24e0ee4031f1eba1a68f6">261e218</a>)</li>
+<li>Update dependencies (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/424">#424</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/adc1aa78482a58e93cc4d351f400a05faa4b77cc">adc1aa7</a>)</li>
+</ul>
+<h2 id="440-2026-10-26"><a href="https://github.com/philips-software/amp-cucumber-cpp-runner/compare/v4.3.0...v4.4.0">4.4.0</a> (2026-10-26)<a class="headerlink" href="#440-2026-10-26" title="Permanent link">&para;</a></h2>
+<h3 id="features_2">Features<a class="headerlink" href="#features_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Add --repeat option (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/406">#406</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/00dfc8cbaf7ef3740838c71fd2a9d6c02819624c">00dfc8c</a>)</li>
+<li>Add cucumber_discover_tests function to integrate with ctest (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/413">#413</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/f6eb4c7981c331bf3b4faa4a7ee79591b281f6e7">f6eb4c7</a>)</li>
+<li>Add PARAMETER_MAP key-value mapping for custom parameters (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/417">#417</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/5d99b693fb5528e9f2fa4dbd3d8bf35b014b0fcb">5d99b69</a>)</li>
+</ul>
+<h3 id="bug-fixes_3">Bug Fixes<a class="headerlink" href="#bug-fixes_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Add missing DefinitionRegistration.hpp include in Paramter.hpp (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/407">#407</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/25041315e0e4026f33842ecdfabbf842868f9d8b">2504131</a>), closes <a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/318">#318</a></li>
+</ul>
+<h3 id="chores_1">Chores<a class="headerlink" href="#chores_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Remove unnecessary nesting in dependencies.cpm.cmake (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/403">#403</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/c42fe454eb5415f5b1d51ae27d5e13eabe3754e1">c42fe45</a>)</li>
+</ul>
+<h2 id="430-2026-10-03"><a href="https://github.com/philips-software/amp-cucumber-cpp-runner/compare/v4.2.0...v4.3.0">4.3.0</a> (2026-10-03)<a class="headerlink" href="#430-2026-10-03" title="Permanent link">&para;</a></h2>
+<h3 id="features_3">Features<a class="headerlink" href="#features_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Move separate modules to cucumber.io (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/394">#394</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/e7e0622736c995bd87ae593f713f999f3fae1560">e7e0622</a>)</li>
+</ul>
+<h2 id="420-2026-09-01"><a href="https://github.com/philips-software/amp-cucumber-cpp-runner/compare/v4.1.0...v4.2.0">4.2.0</a> (2026-09-01)<a class="headerlink" href="#420-2026-09-01" title="Permanent link">&para;</a></h2>
+<h3 id="features_4">Features<a class="headerlink" href="#features_4" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Add plugin support (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/378">#378</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/71acefce7b03a9d96eebe445b5e2080354f90c5c">71acefc</a>)</li>
+<li>Expose scenario information in scenario and step hooks (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/369">#369</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/fae5994294754a0a024c20d219370b66928cdb68">fae5994</a>)</li>
+<li>Use cucumber/tag-expressions (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/385">#385</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/c4c1bd567c57fc3b52b96c6837da1f1adc41e69e">c4c1bd5</a>)</li>
+</ul>
+<h3 id="bug-fixes_4">Bug Fixes<a class="headerlink" href="#bug-fixes_4" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Add early parse-error reporting during feature collection (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/369">#369</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/fae5994294754a0a024c20d219370b66928cdb68">fae5994</a>)</li>
+<li>Catch exceptions while constructing a step fixture (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/364">#364</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/ca918d5d7bf8e00af49e4ea6af3395a024302761">ca918d5</a>)</li>
+</ul>
+<h3 id="chores_2">Chores<a class="headerlink" href="#chores_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Update cucumber messages and gherkin versions (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/376">#376</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/0d8152f2dfaaa55596c570c072f1ca1efe2de224">0d8152f</a>)</li>
+</ul>
+<h2 id="410-2026-07-03"><a href="https://github.com/philips-software/amp-cucumber-cpp-runner/compare/v4.0.1...v4.1.0">4.1.0</a> (2026-07-03)<a class="headerlink" href="#410-2026-07-03" title="Permanent link">&para;</a></h2>
+<h3 id="features_5">Features<a class="headerlink" href="#features_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Add optional RE2 regex engine support (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/336">#336</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/874dfb5ca5b566ad4b6eff2f786bfac765700e52">874dfb5</a>)</li>
+</ul>
+<h2 id="401-2026-03-19"><a href="https://github.com/philips-software/amp-cucumber-cpp-runner/compare/v4.0.0...v4.0.1">4.0.1</a> (2026-03-19)<a class="headerlink" href="#401-2026-03-19" title="Permanent link">&para;</a></h2>
+<h3 id="bug-fixes_5">Bug Fixes<a class="headerlink" href="#bug-fixes_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Update custom parameter type in the README.md (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/306">#306</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/8133173aade5a838cc7aeab03398e9ba5b08b994">8133173</a>)</li>
+</ul>
+<h3 id="chores_3">Chores<a class="headerlink" href="#chores_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Add [[nodiscard]] attribute to relevant methods for better optimization and added std::move where needed (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/299">#299</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/bfefd0442ba1069fc43f15253bf2da6a104f951b">bfefd04</a>)</li>
+<li>Add ExecutionContext to Steps.hpp (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/304">#304</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/637b3c20008210974db838c441473f6fc33902a8">637b3c2</a>)</li>
+<li>Update dependencies (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/305">#305</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/325fb4ca3f55aff346f976f4b91ea8100ea0fb65">325fb4c</a>)</li>
+</ul>
+<h2 id="400-2026-03-05"><a href="https://github.com/philips-software/amp-cucumber-cpp-runner/compare/v3.1.1...v4.0.0">4.0.0</a> (2026-03-05)<a class="headerlink" href="#400-2026-03-05" title="Permanent link">&para;</a></h2>
+<h3 id="breaking-changes">⚠ BREAKING CHANGES<a class="headerlink" href="#breaking-changes" title="Permanent link">&para;</a></h3>
+<ul>
+<li>rewrite to use cucumber messages (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/273">#273</a>)</li>
+</ul>
+<h3 id="features_6">Features<a class="headerlink" href="#features_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Rewrite to use cucumber messages (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/273">#273</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/751ffd90bb9dc94828e3beab95f7cf98dc26c668">751ffd9</a>)</li>
+</ul>
+<h2 id="311-2025-11-21"><a href="https://github.com/philips-software/amp-cucumber-cpp-runner/compare/v3.1.0...v3.1.1">3.1.1</a> (2025-11-21)<a class="headerlink" href="#311-2025-11-21" title="Permanent link">&para;</a></h2>
+<h3 id="bug-fixes_6">Bug Fixes<a class="headerlink" href="#bug-fixes_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Resolve runtime static initialization order dependencies (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/254">#254</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/258">#258</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/a45c85d95cfe07d8c87b0ed5107c15982e86fe0d">a45c85d</a>)</li>
+<li>Revert IsEscapeCharacter signed char change (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/253">#253</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/52d8a5d51d76535848499a98e4b75fbe4396e665">52d8a5d</a>)</li>
+</ul>
+<h3 id="chores_4">Chores<a class="headerlink" href="#chores_4" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Remove unused arguments in example app (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/255">#255</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/410b33c71d98a2fb5f6efe0c2dcf65c76f5d7eb7">410b33c</a>)</li>
+</ul>
+<h2 id="310-2025-11-17"><a href="https://github.com/philips-software/amp-cucumber-cpp-runner/compare/v3.0.0...v3.1.0">3.1.0</a> (2025-11-17)<a class="headerlink" href="#310-2025-11-17" title="Permanent link">&para;</a></h2>
+<h3 id="features_7">Features<a class="headerlink" href="#features_7" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Add option to print steps that have not been used (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/227">#227</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/8554d3ba78470bdb6f4c230fb00c287d1c276348">8554d3b</a>)</li>
+<li>Replace custom CucumberAssertHelper with custom EmptyTestEventListener implementation (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/220">#220</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/1331877f14802808468846945fdb50a7a15a75b8">1331877</a>)</li>
+<li>Replace string-replace based tag parsing with official cucumber tag parsing (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/226">#226</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/f5e0631c3e6ae97f952564e64da3a5149f0acaea">f5e0631</a>)</li>
+</ul>
+<h3 id="chores_5">Chores<a class="headerlink" href="#chores_5" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Add IWYU directives to engine/Step.hpp and engine/StringTo.hpp (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/238">#238</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/f5e3ffdcedcd8cb93e3808a4b79d20d32d8142b6">f5e3ffd</a>)</li>
+<li>Use correct hash for codeql-action v4.31.2 (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/245">#245</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/42a2338d85fcccdb6890b576426878a831f3019e">42a2338</a>)</li>
+</ul>
+<h2 id="300-2025-09-16"><a href="https://github.com/philips-software/amp-cucumber-cpp-runner/compare/v2.1.0...v3.0.0">3.0.0</a> (2025-09-16)<a class="headerlink" href="#300-2025-09-16" title="Permanent link">&para;</a></h2>
+<h3 id="breaking-changes_1">⚠ BREAKING CHANGES<a class="headerlink" href="#breaking-changes_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>follow the Gherkin standard by not differentiating between step types (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/199">#199</a>)</li>
+</ul>
+<h3 id="features_8">Features<a class="headerlink" href="#features_8" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Add gherkin doc string support (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/214">#214</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/9a4615fbd7cfb7ab56ccb970bd1c6f6fac60553c">9a4615f</a>)</li>
+<li>Follow the Gherkin standard by not differentiating between step types (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/199">#199</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/e85ecc0a3502229f7a438d372c3c8db60c2d764b">e85ecc0</a>)</li>
+<li>Use IWYU pragma: private to indicate to IWYU the proper use of the library (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/201">#201</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/beb8065d90ba4e5ec5342f6012aed7dec08b61f9">beb8065</a>)</li>
+</ul>
+<h2 id="210-2025-06-30"><a href="https://github.com/philips-software/amp-cucumber-cpp-runner/compare/v2.0.0...v2.1.0">2.1.0</a> (2025-06-30)<a class="headerlink" href="#210-2025-06-30" title="Permanent link">&para;</a></h2>
+<h3 id="features_9">Features<a class="headerlink" href="#features_9" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Expose parameter registration interface (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/190">#190</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/b3655ece25faba31ef4f0d81f173d1c266abd050">b3655ec</a>)</li>
+<li>Improve nested step console output (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/194">#194</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/d64e692c1351825b6e657d51b6cd89db2f0e82b0">d64e692</a>)</li>
+</ul>
+<h3 id="chores_6">Chores<a class="headerlink" href="#chores_6" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Add missing cmake dependencies (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/197">#197</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/c66792b0d854facb3783cf971ec0bc4696e2b910">c66792b</a>)</li>
+<li>Correct settings.json (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/193">#193</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/4a0749f89e12c707c67a31c88f80cbe64e54c4f6">4a0749f</a>)</li>
+</ul>
+<h2 id="200-2025-06-12"><a href="https://github.com/philips-software/amp-cucumber-cpp-runner/compare/v1.1.0...v2.0.0">2.0.0</a> (2025-06-12)<a class="headerlink" href="#200-2025-06-12" title="Permanent link">&para;</a></h2>
+<h3 id="breaking-changes_2">⚠ BREAKING CHANGES<a class="headerlink" href="#breaking-changes_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>full support for cucumber expressions (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/180">#180</a>)</li>
+</ul>
+<h3 id="features_10">Features<a class="headerlink" href="#features_10" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Full support for cucumber expressions (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/180">#180</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/f031eec76e632a2701e7ed98827085e4ce75e6fe">f031eec</a>)</li>
+</ul>
+<h3 id="bug-fixes_7">Bug Fixes<a class="headerlink" href="#bug-fixes_7" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Correct spelling of ScopedFeatureContext in ContextManager and related files (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/a76cdd47a8fb0f65ef76b203cf1f791310939593">a76cdd4</a>)</li>
+<li><strong>hooks:</strong> Changed context to ScenarioContext for BEFORE/AFTER_STEP hook (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/175">#175</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/a76cdd47a8fb0f65ef76b203cf1f791310939593">a76cdd4</a>)</li>
+<li><strong>hooks:</strong> Don't execute the current scope when an error occurs during a before hook (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/174">#174</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/1c7fcde3dd140ce3f9c7327e66e2a73344625328">1c7fcde</a>)</li>
+</ul>
+<h2 id="110-2025-04-03"><a href="https://github.com/philips-software/amp-cucumber-cpp-runner/compare/v1.0.0...v1.1.0">1.1.0</a> (2025-04-03)<a class="headerlink" href="#110-2025-04-03" title="Permanent link">&para;</a></h2>
+<h3 id="features_11">Features<a class="headerlink" href="#features_11" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Add error handling without invoking the google test test environment (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/104">#104</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/08d653fe47d31d7e070195f7536d4f32e03180e6">08d653f</a>)</li>
+<li>Add option to disable fetch externals (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/161">#161</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/166">#166</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/5513d5759e9a019adea9930b76e85fadd1bff45c">5513d57</a>)</li>
+<li>Add workflows similar to amp-embedded-infra-lib, restructure components (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/84">#84</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/2386d9e571d92f8180167d95611be62f4d4509e5">2386d9e</a>)</li>
+<li>Added single include header that exposes all required interfaces in the cucumber_cpp namespace (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/149">#149</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/bb8e89aa5988a3fa23539560b1bfe382358e9934">bb8e89a</a>)</li>
+<li>Pinned windows sdk to version 10.0.26100 (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/842cfd418512471cf2fa83d80e0b719a5d423284">842cfd4</a>)</li>
+<li>Refactor and add tests for Step and StepRegistry (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/89">#89</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/3d824cb1a0c4824339d2e89b39801bc62c37a60e">3d824cb</a>)</li>
+<li>Update devcontainer to 5.6.2 (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/150">#150</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/842cfd418512471cf2fa83d80e0b719a5d423284">842cfd4</a>)</li>
+</ul>
+<h3 id="chores_7">Chores<a class="headerlink" href="#chores_7" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Removed unnecessary member function pointer (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/88">#88</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/562ea5db3bd4643c3304d4758fdc301ccb804bca">562ea5d</a>)</li>
+<li>Update nlohmann::json to latest main (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/165">#165</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/a8ba3f77ed411ee79c92f306cdcfd3e19d409d76">a8ba3f7</a>)</li>
+</ul>
+<h2 id="100-2024-09-27">1.0.0 (2024-09-27)<a class="headerlink" href="#100-2024-09-27" title="Permanent link">&para;</a></h2>
+<h3 id="breaking-changes_3">⚠ BREAKING CHANGES<a class="headerlink" href="#breaking-changes_3" title="Permanent link">&para;</a></h3>
+<ul>
+<li>added input validation, report file and folder outpt options and added the 'run' sub-command (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/57">#57</a>)</li>
+</ul>
+<h3 id="features_12">Features<a class="headerlink" href="#features_12" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Add custom report handler (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/32">#32</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/051764f7b8459e61329272dbbad54e73b0f00293">051764f</a>)</li>
+<li>Added custom fixture option for steps (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/4">#4</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/54099e3673b430b7fa90ced531a7a201570f544d">54099e3</a>)</li>
+<li>Added input validation, report file and folder outpt options and added the 'run' sub-command (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/57">#57</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/c46462034574001fab1aee4479f55da1ae384f0a">c464620</a>)</li>
+<li>Added InternalError with SourceLocation (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/35">#35</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/830ff6d04635ee5d99fc1846a0cadf4aceeb572d">830ff6d</a>)</li>
+<li>Added release please workflow (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/9">#9</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/103b2825e34579e79215b917c4387e41b59d3de5">103b282</a>)</li>
+<li>Added SetUp and TearDown functions to step implementations (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/37">#37</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/b18e53d13d80484d0ad4919cac7afd9c75fdfb3d">b18e53d</a>)</li>
+<li>Added support for parsing step function arguments that are cv-ref qualified (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/18">#18</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/a1b4a9a23e10002cf51b6bd366faeffe91ce2aa5">a1b4a9a</a>)</li>
+<li>Added support for passing in a directory with feature files (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/03af907dc65b7eca4840930a9c920570ad34d240">03af907</a>)</li>
+<li>Added support for passing in a directory with feature files (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/31">#31</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/fd8eae6179d844d73a758ec6a080dfc4a7138449">fd8eae6</a>)</li>
+<li>Added the ability to call other steps from any step (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/5">#5</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/e9eb924abec73a6ea09b07c476376da96c89ca5a">e9eb924</a>)</li>
+<li>An undefined test result will not set the global status to undefined if it was previously a success status (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/55">#55</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/68b97f8c308954598c3c2f5feff183c1f2fc38b7">68b97f8</a>)</li>
+<li>Ci.yml now builds on push to main instead of scheduled nightly (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/2">#2</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/f6ce58645cbd6ab2533ec9d04b43bb749fd48068">f6ce586</a>)</li>
+<li>Context::Contains is now a const function (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/6">#6</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/9c2eb073525906660a6913f7fbc367414624385e">9c2eb07</a>)</li>
+<li>Context::Get/GetShared now throws KeyNotFound instead of std::out_of_range (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/7">#7</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/10b83eb4d9a625f05131baefb9d565e621727ea9">10b83eb</a>)</li>
+<li><strong>deps:</strong> Bump philips-software/amp-devcontainer from v4.6.0 to v4.7.0 in /.devcontainer (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/50">#50</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/71987b290cda5e8c009771a15baf8ec28d7db778">71987b2</a>)</li>
+<li>Initial commit (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/5d0973bb449a0a1d3cb6b0d7ff677a4ef620fdeb">5d0973b</a>)</li>
+<li>Pinned cucumber-messages to v26.0.1 (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/83">#83</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/c7ed9120ecb84b8d22212802db13b7ad498cec63">c7ed912</a>)</li>
+<li>Provide value like access to context and table for steps and hooks (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/3">#3</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/60f598c9acf6c131e090c5fead021f72f8a2fa22">60f598c</a>)</li>
+<li>Test runner engine rework to support dry running and step statistics (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/69">#69</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/a0e944e4ab6515e05b6b26a887f430e096e3ef0d">a0e944e</a>)</li>
+<li>Update to official gherkin/messages cpp (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/22">#22</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/8d0a64a8c88d025441c74185332bc8faa57442c0">8d0a64a</a>)</li>
+<li>Use cliutils-cli11 argument parser instead of a homebrew implementation (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/56">#56</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/2a44af48b829f884fd97db4d2a16610663362597">2a44af4</a>)</li>
+</ul>
+<h3 id="bug-fixes_8">Bug Fixes<a class="headerlink" href="#bug-fixes_8" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Fixed --Xapp argument splitting for clang-cl/winsdk (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/8">#8</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/71c8273fb61b503380e12f014d5da920e2ce19d2">71c8273</a>)</li>
+<li>Tag expression parsing for scenarios with no tags (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/65">#65</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/604b85d195c21ee0ac40971550ee7b3ba505b43f">604b85d</a>)</li>
+<li>Various fixes (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/1">#1</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/28382308fcb78f20983960dac2533e533c2c9ecc">2838230</a>)</li>
+</ul>
+<h3 id="chores_8">Chores<a class="headerlink" href="#chores_8" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Added comment to release-please access token explaining scope requirement and expiration date (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/16">#16</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/0481386279e0b13164e04d0ed33161205b06f075">0481386</a>)</li>
+<li>Added PAT token for release please to access workflows (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/12">#12</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/bde6651c024a122241ff3b1068b7bda09be1ed1d">bde6651</a>)</li>
+<li><strong>container:</strong> Added --priveleged to runArgs for the container (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/19">#19</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/dee6fb990331383a1d45d192f33169fb1182be51">dee6fb9</a>)</li>
+<li>Remove V2 naming (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/58">#58</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/4e608154c61f35e675f320e41909e830a69e9b9d">4e60815</a>)</li>
+<li>Update dependabot.yml (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/14">#14</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/0e45ac24e339c52c1381af78f569afcfa83d0efa">0e45ac2</a>)</li>
+<li>Updated dependabot.yml (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/issues/53">#53</a>) (<a href="https://github.com/philips-software/amp-cucumber-cpp-runner/commit/1d06469f2af04c2c3945e933965bab1a64c37cc3">1d06469</a>)</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../reference/api_reference/mrdocs/WHEN_F/" class="md-footer__link md-footer__link--prev" aria-label="Previous: WHEN_F">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                WHEN_F
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.action.edit", "content.code.copy", "navigation.indexes", "navigation.prune", "navigation.tabs", "navigation.footer", "navigation.top", "search.highlight", "search.suggest", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
