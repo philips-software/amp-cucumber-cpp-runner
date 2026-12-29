@@ -35,20 +35,10 @@ target_sources(compatibility.test PRIVATE
     TestCompatibility.cpp
 )
 target_link_libraries(compatibility.test PRIVATE
-    GTest::gmock
     compatibility.base
 )
 
-# Plugins resolve symbols from this executable at runtime via dlopen.
-# ENABLE_EXPORTS creates the dynamic symbol table, but the linker
-# normally strips unreferenced symbols from static libraries.
-# WHOLE_ARCHIVE ensures all cucumber_cpp symbols are linked and exported
-# for plugin use.
-if (NOT WIN32)
-    target_link_libraries(compatibility.test PRIVATE
-        $<LINK_LIBRARY:WHOLE_ARCHIVE,cucumber_cpp.library,cucumber_cpp.library.api,cucumber_cpp.library.engine,cucumber_cpp.library.support,cucumber_cpp.library.util,GTest::gmock>
-    )
-endif()
+ccr_link_whole_archive(compatibility.test)
 
 set_target_properties(compatibility.test PROPERTIES
     ENABLE_EXPORTS ON

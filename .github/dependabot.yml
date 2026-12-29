@@ -14,3 +14,13 @@ updates:
     directory: .devcontainer
     schedule:
       interval: daily
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: daily
+    groups:
+      documentation:
+        patterns:
+          - properdocs*
+          - mkdocs*
+          - mike

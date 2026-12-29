@@ -1,17 +1,23 @@
 # amp-cucumber-cpp-runner
 
-**Description**: amp-cucumber-cpp-runner is a cucumber runner that provides a C++ interface for cucumber tests. amp-cucumber-cpp-runner is to be consumed as a library project as it does not provide an executable of itself.
+[Cucumber](https://github.com/cucumber) is a tool for running automated tests written in plain language. Because they're written in plain language, they can be read by anyone on your team. Because they can be read by anyone, you can use them to help improve communication, collaboration and trust on your team.
+
+This is a C++ implementation of Cucumber. You write your scenarios in Gherkin and your step definitions, hooks and parameter types in C++. It is a library to consume from your own CMake project and does not ship an executable of itself.
 
 ## Dependencies
 
 ### amp-cucumber-cpp-runner requires:
 - A C++ compiler that supports C++17.
-- CMake 3.24 or higher
+- CMake 3.25 or higher
 
-### amp-cucumber-cpp-runner is known to build using
-- Linux gcc-12
-- Linux clang-16
-- Linux clang-cl-16 (targeting Windows with WinSDK 2022 downloaded through xwin)
+### amp-cucumber-cpp-runner is built and unit tested in CI using
+- Linux (Ubuntu 24.04): GCC 12, GCC 13, Clang 16 and Clang 17
+- Linux (Ubuntu 26.04): GCC 14, GCC 15, Clang 21 and Clang 22
+- macOS: Apple Clang
+- Windows: MSVC
+- Windows, cross-compiled on Linux using clang-cl (WinSDK 10.0.26100 downloaded through xwin) and run using wine
+
+The list follows the build matrices in [.github/workflows](.github/workflows).
 
 ### amp-cucumber-cpp-runner requires the following dependencies to be installed
 
@@ -374,11 +380,6 @@ until the final attempt. Summaries count one scenario, but existing formatters
 report the final attempt's result, which can differ from the aggregate exit
 result when an earlier attempt failed. Message output retains every attempt's
 actual result.
-
-Measurement aggregation, such as averaging timings, belongs in
-`HOOK_AFTER_FEATURE` or `HOOK_AFTER_ALL`. Store measurements in feature or
-program context so they survive individual scenario attempts. Feature hooks
-require `--feature-hooks`.
 
 ## Contributing
 

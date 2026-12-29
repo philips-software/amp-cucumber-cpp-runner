@@ -10,3 +10,10 @@ actual.ndjson
 expected.ndjson
 
 deps
+
+# generated API reference (Mr.Docs) and documentation site (ProperDocs)
+docs/reference/api_reference/mrdocs/
+site/
+
+# python bytecode of the documentation scripts
+__pycache__/

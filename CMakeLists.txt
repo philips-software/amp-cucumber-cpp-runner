@@ -1,8 +1,9 @@
-cmake_minimum_required(VERSION 3.24)
+cmake_minimum_required(VERSION 3.25)
 # list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_LIST_DIR}/cmake")
 
 project(cucumber-cpp-runner LANGUAGES C CXX VERSION 4.6.1) # x-release-please-version
 
+include(cmake/ccr_link_whole_archive.cmake)
 include(cmake/ccr_test_helpers.cmake)
 
 if (PROJECT_IS_TOP_LEVEL)

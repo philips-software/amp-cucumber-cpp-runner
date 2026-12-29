@@ -127,8 +127,17 @@ namespace cucumber_cpp::library::context
         [[nodiscard]] std::unique_ptr<detail::ContextStorage> Create(detail::ContextStorage& parent) const override;
     };
 
-    // Releases local values in reverse insertion order; overwrites count as new insertions.
-    // External shared owners may delay actual destruction beyond the Context's lifetime.
+    /// A store of values that steps and hooks use to share data.
+    ///
+    /// Values are addressed by type or by a string key. A lookup that does not find
+    /// a value continues in the parent context, so program, feature and scenario
+    /// contexts form a hierarchy in which values are only visible downwards.
+    ///
+    /// Values are looked up by key only: the requested type is not checked against
+    /// the stored type, so always read a value with the type it was stored with.
+    ///
+    /// Releases local values in reverse insertion order; overwrites count as new insertions.
+    /// External shared owners may delay actual destruction beyond the Context's lifetime.
     struct Context
     {
         explicit Context(std::shared_ptr<ContextStorageFactory> contextStorageFactory);
@@ -180,6 +189,7 @@ namespace cucumber_cpp::library::context
         void Insert(const T& value);
         template<class T, class U>
         void InsertAs(const U& value);
+        /// Stores a copy of `value` under `key`, replacing an existing value with that key.
         template<class T>
         void InsertAt(std::string key, const T& value);
         template<class T>
@@ -203,6 +213,9 @@ namespace cucumber_cpp::library::context
 
         template<class T>
         [[nodiscard]] T& Get() const;
+        /// Returns the value stored under `key`, searching the parent contexts when needed.
+        ///
+        /// @throws std::out_of_range when no value is stored under `key`.
         template<class T>
         [[nodiscard]] T& Get(std::string_view key) const;
 
