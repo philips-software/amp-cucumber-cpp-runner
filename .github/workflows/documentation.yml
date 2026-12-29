@@ -9,18 +9,22 @@ on:
     paths:
       - docs/**
       - scripts/mrdocs/**
+      - scripts/changelog.py
       - properdocs.yml
       - requirements.txt
       - cucumber_cpp/**/*.hpp
+      - CHANGELOG.md
       - .github/workflows/documentation.yml
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
       - docs/**
       - scripts/mrdocs/**
+      - scripts/changelog.py
       - properdocs.yml
       - requirements.txt
       - cucumber_cpp/**/*.hpp
+      - CHANGELOG.md
       - .github/workflows/documentation.yml
   workflow_dispatch:
 

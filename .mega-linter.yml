@@ -33,3 +33,5 @@ SHOW_SKIPPED_LINTERS: false
 REPOSITORY_GOODCHECK_RULES_PATH: .github/linters
 JSON_JSONLINT_ARGUMENTS: --mode cjson
 EXCLUDED_DIRECTORIES: [testdata]
+# A symbolic link to CHANGELOG.md, which is linted already.
+FILTER_REGEX_EXCLUDE: (docs/changelog\.md)

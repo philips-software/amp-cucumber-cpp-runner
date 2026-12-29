@@ -3,11 +3,11 @@
 This site combines three tools. The setup follows the one of
 [mp-units](https://github.com/mpusz/mp-units).
 
-| Tool                                                                | Produces                                                              | Source                                |
-|---------------------------------------------------------------------|-----------------------------------------------------------------------|---------------------------------------|
-| [ProperDocs](https://properdocs.org) with the Material theme        | this site: the handwritten guide                                      | Markdown files in `docs/`             |
-| [Mr.Docs](https://www.mrdocs.com)                                   | the [API reference](../reference/api_reference/mrdocs/index.html)     | `///` comments in the public headers  |
-| [mike](https://github.com/jimporter/mike)                           | the versions of the site, published on the `gh-pages` branch          | the output of the two tools above     |
+| Tool                                                         | Produces                                                          | Source                               |
+|--------------------------------------------------------------|-------------------------------------------------------------------|--------------------------------------|
+| [ProperDocs](https://properdocs.org) with the Material theme | this site: the handwritten guide                                  | Markdown files in `docs/`            |
+| [Mr.Docs](https://www.mrdocs.com)                            | the [API reference](../reference/api_reference/mrdocs/index.html) | `///` comments in the public headers |
+| [mike](https://github.com/jimporter/mike)                    | the versions of the site, published on the `gh-pages` branch      | the output of the two tools above    |
 
 ProperDocs is the site generator. Mr.Docs writes its output as static HTML into
 `docs/reference/api_reference/mrdocs/`. ProperDocs copies those files untouched into the site and
@@ -16,15 +16,17 @@ not committed and is ignored by git. Because of that, `.github/linters/.lycheeig
 link checker of MegaLinter to skip links into it; the `--strict` build of ProperDocs checks them
 instead.
 
-| File                                    | Purpose                                                           |
-|-----------------------------------------|-------------------------------------------------------------------|
-| `properdocs.yml`                        | ProperDocs configuration: theme, navigation, version selector.    |
-| `requirements.txt`                      | Pinned Python packages: ProperDocs, Material for MkDocs and mike. |
-| `docs/`                                 | The handwritten pages.                                            |
-| `scripts/mrdocs/run.py`                 | Downloads the pinned Mr.Docs and generates the API reference.     |
-| `scripts/mrdocs/mrdocs.yml`             | Mr.Docs configuration: which symbols, which output.               |
-| `scripts/mrdocs/compile_commands.py`    | Prepares the compilation database Mr.Docs reads.                  |
-| `.github/workflows/documentation.yml`   | Checks every change and publishes `main` and the releases.        |
+| File                                  | Purpose                                                           |
+|---------------------------------------|-------------------------------------------------------------------|
+| `properdocs.yml`                      | ProperDocs configuration: theme, navigation, version selector.    |
+| `requirements.txt`                    | Pinned Python packages: ProperDocs, Material for MkDocs and mike. |
+| `docs/`                               | The handwritten pages.                                            |
+| `docs/changelog.md`                   | Symbolic link to `CHANGELOG.md`, see [Changelog](#changelog).     |
+| `scripts/changelog.py`                | ProperDocs hook: removes the edit button of the changelog page.   |
+| `scripts/mrdocs/run.py`               | Downloads the pinned Mr.Docs and generates the API reference.     |
+| `scripts/mrdocs/mrdocs.yml`           | Mr.Docs configuration: which symbols, which output.               |
+| `scripts/mrdocs/compile_commands.py`  | Prepares the compilation database Mr.Docs reads.                  |
+| `.github/workflows/documentation.yml` | Checks every change and publishes `main` and the releases.        |
 
 ## Install the tools
 
@@ -42,11 +44,11 @@ verifies its SHA-256 checksum and caches it below `~/.cache/amp-cucumber-cpp-run
 Linux binary needs glibc 2.31 or newer and brings its own C++ standard library. Environment
 variables change the behaviour:
 
-| Variable             | Effect                                                                      |
-|----------------------|-----------------------------------------------------------------------------|
-| `MRDOCS`             | Use this Mr.Docs binary instead of the pinned release.                      |
-| `MRDOCS_CACHE_DIR`   | Cache the download here.                                                    |
-| `MRDOCS_SOURCE_REF`  | Tag or commit that the source links of the reference point at.              |
+| Variable            | Effect                                                         |
+|---------------------|----------------------------------------------------------------|
+| `MRDOCS`            | Use this Mr.Docs binary instead of the pinned release.         |
+| `MRDOCS_CACHE_DIR`  | Cache the download here.                                       |
+| `MRDOCS_SOURCE_REF` | Tag or commit that the source links of the reference point at. |
 
 An installed `mrdocs` on the `PATH` is used when it has the pinned version.
 
@@ -83,8 +85,8 @@ The `Documentation` workflow (`.github/workflows/documentation.yml`) has two job
 - **Build** runs the steps above on a clean checkout, including the strict build. It runs on
   every pull request, every push to `main` and every release tag, so broken links, a broken
   navigation or a header Mr.Docs cannot parse fail the check. Pushes and pull requests only run
-  it when documentation, `scripts/mrdocs/`, `properdocs.yml`, `requirements.txt` or a public
-  header changed. Tags always run it.
+  it when documentation, `scripts/mrdocs/`, `scripts/changelog.py`, `properdocs.yml`,
+  `requirements.txt`, `CHANGELOG.md` or a public header changed. Tags always run it.
 - **Deploy** runs after a successful build of `main` or of a release tag, never for a pull
   request. It publishes the site to the `gh-pages` branch with mike.
 
@@ -143,6 +145,21 @@ and code blocks are highlighted by
 Link to other pages with relative paths to the `.md` file, so that `--strict` can check them.
 
 Directory names have to be snake_case, as enforced by `.ls-lint.yml`.
+
+## Changelog
+
+The **Changelog** page is the `CHANGELOG.md` of the repository root, which release-please writes
+from the commit messages on `main` (`release-please-config.json`). As in mp-units,
+`docs/changelog.md` is a symbolic link to it, so there is no copy to keep up to date.
+
+- Do not edit the page or `CHANGELOG.md` by hand: release-please owns that file. The hook
+  `scripts/changelog.py` removes the edit button of the page for that reason.
+- Merging a release pull request changes `CHANGELOG.md`, which publishes `HEAD/` again. The
+  release tag then publishes the version, whose changelog ends at that release.
+- Link to a release with the anchor of its heading, the version without dots followed by the
+  date, such as [4.6.1](../changelog.md#461-2026-12-24). It does not change after the release.
+- Git for Windows checks out a symbolic link as a text file containing `../CHANGELOG.md`, unless
+  `core.symlinks` is enabled. Build the site on Linux or macOS, such as in the devcontainer.
 
 ## Document the API
 

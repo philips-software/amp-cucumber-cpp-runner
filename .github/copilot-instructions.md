@@ -43,7 +43,8 @@ The documentation has two parts that are both published to GitHub Pages: the API
   - Link between pages with relative paths to the `.md` file, so that `--strict` can check them.
   - Verify code examples against the current API; an example in the guide must compile and behave as described.
   - Never edit `docs/reference/api_reference/mrdocs/`; it is generated and ignored by git.
-- Update `docs/contributing/documentation.md` when the documentation tooling changes (`properdocs.yml`, `requirements.txt`, `scripts/mrdocs/`, `.github/workflows/documentation.yml`). The Mr.Docs version and its checksums are pinned once, in `scripts/mrdocs/run.py`; the Python packages in `requirements.txt`.
+  - Never edit `CHANGELOG.md` or `docs/changelog.md` (a symbolic link to it, shown as the Changelog page); release-please writes it from the commit messages.
+- Update `docs/contributing/documentation.md` when the documentation tooling changes (`properdocs.yml`, `requirements.txt`, `scripts/`, `.github/workflows/documentation.yml`). The Mr.Docs version and its checksums are pinned once, in `scripts/mrdocs/run.py`; the Python packages in `requirements.txt`.
 - Verify every documentation change (comment-only changes included) with the strict build; this is the test for documentation, so comment-only and page-only changes need no other tests. Create the virtual environment as described in `docs/contributing/documentation.md`, then:
   1. `cmake --preset host-fetch-deps`
   2. `python3 scripts/mrdocs/run.py` (downloads the pinned Mr.Docs on first use; a broken reference in a `///` comment fails here)
