@@ -4,7 +4,7 @@
 # Scope policy settings to this file so including it never alters the
 # caller's policies; functions defined here record these settings.
 cmake_policy(PUSH)
-cmake_policy(VERSION 3.24)
+cmake_policy(VERSION 3.25)
 
 if(POLICY CMP0174)
   cmake_policy(SET CMP0174 NEW)

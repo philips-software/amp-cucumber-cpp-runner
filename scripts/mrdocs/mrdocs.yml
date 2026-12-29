@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://mrdocs.com/docs/mrdocs/develop/_attachments/schemas/config/mrdocs.schema.json
+
+# Generates the API reference as standalone HTML into the ProperDocs source tree,
+# which publishes it as static files next to the handwritten pages.
+# Paths are relative to this file; run.py invokes it.
+source-root: ../..
+compilation-database: ../../.build/docs/compile_commands.json
+
+input:
+  - ../../cucumber_cpp
+file-patterns:
+  - "*.hpp"
+include-symbols:
+  - "cucumber_cpp::**"
+
+generator: html
+multipage: true
+output: ../../docs/reference/api_reference/mrdocs
+
+# Source links. run.py overrides this with the tag or commit being documented; the value
+# here is only a fallback for running mrdocs by hand.
+base-url: https://github.com/philips-software/amp-cucumber-cpp-runner/blob/main/
+
+# Most of the public API is not documented yet; turn these on to find the gaps.
+warn-if-undocumented: false
+warn-no-paramdoc: false
+warn-if-undoc-enum-val: false
+
+# Mistakes in the comments that do exist fail the build.
+warn-if-doc-error: true
+warn-broken-ref: true
+warn-unknown-config-keys: true
+warn-as-error: true

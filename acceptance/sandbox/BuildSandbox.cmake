@@ -20,7 +20,7 @@
 #   RUNTIME_DLLS    '|' separated runtime DLLs of the sandbox target, copied
 #                   next to OUTPUT so a copied executable can start on Windows
 
-cmake_minimum_required(VERSION 3.24)
+cmake_minimum_required(VERSION 3.25)
 
 foreach(required SOURCE OUTPUT SANDBOX_SOURCE SANDBOX_TARGET ARTIFACT BUILD_DIR LOCK_FILE)
     if(NOT DEFINED ${required} OR "${${required}}" STREQUAL "")

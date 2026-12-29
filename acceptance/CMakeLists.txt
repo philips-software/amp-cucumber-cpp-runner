@@ -26,11 +26,7 @@ set_target_properties(acceptance.sandbox_host PROPERTIES
     ENABLE_EXPORTS ON
 )
 
-if (NOT WIN32)
-    target_link_libraries(acceptance.sandbox_host PRIVATE
-        $<LINK_LIBRARY:WHOLE_ARCHIVE,cucumber_cpp.library,cucumber_cpp.library.api,cucumber_cpp.library.engine,cucumber_cpp.library.support,cucumber_cpp.library.util,GTest::gmock>
-    )
-endif()
+ccr_link_whole_archive(acceptance.sandbox_host)
 
 add_subdirectory(util)
 add_subdirectory(steps)

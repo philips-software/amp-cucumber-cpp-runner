@@ -33,12 +33,12 @@ Submitting your first contribution (or Pull Request) can be scary, but we promis
 
 ### Full example
 
-Make sure you have all development dependencies installed. E.g. [CMake](https://cmake.org/) version >= 3.24.0. A modern C++ compiler that supports C++17.
+Make sure you have all development dependencies installed. E.g. [CMake](https://cmake.org/) version >= 3.25.0. A modern C++ compiler that supports C++17.
 
 #### Preparing your Fork
 
 1. Click ‘Fork’ on Github, creating e.g. yourname/amp-cucumber-cpp-runner.
-2. Clone your project: git clone  https://github.com/yourname/amp-cucumber-cpp-runner.git.
+2. Clone your project: `git clone https://github.com/yourname/amp-cucumber-cpp-runner.git`.
 3. `cd amp-cucumber-cpp-runner`.
 4. Configure the project with CMake `cmake --preset Host`.
 5. Build the project `cmake --build --preset Host-Debug`.

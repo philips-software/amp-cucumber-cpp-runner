@@ -12,6 +12,7 @@
 #include <string>
 #include <type_traits>
 #include <utility>
+
 // IWYU pragma: end_keep
 
 namespace cucumber_cpp::library::detail
@@ -68,6 +69,28 @@ namespace cucumber_cpp::library::detail
     const std::size_t PARAMETER_STRUCT::ID = PARAMETER_STRUCT::Register(cucumber::cucumber_expressions::SourceLocation::current());                                                                                             \
     std::optional<Type> PARAMETER_STRUCT::TransformFn Args
 
+/// Defines a custom parameter type that Cucumber expressions can refer to by name.
+///
+/// The body converts the captured text into the value that is passed to the step.
+/// The number of arguments in `Args` has to match the number of top-level capture
+/// groups of the regular expression. Use `std::optional<std::string>` for an
+/// optional capture group.
+///
+/// @code
+/// PARAMETER(Flight, ("flight", "([A-Z]{3})-([A-Z]{3})", true), (const std::string& from, const std::string& to))
+/// {
+///     return Flight{ from, to };
+/// }
+///
+/// STEP("{flight} has been delayed", (const Flight& flight))
+/// {
+/// }
+/// @endcode
+///
+/// @param Type The type of the value that is produced.
+/// @param Info The parenthesized tuple `(name, regular expression, use for snippets)`.
+///             Using the parameter for snippets is not supported yet.
+/// @param Args The parenthesized list of arguments that receive the capture groups.
 #define PARAMETER(Type, Info, Args) PARAMETER_BODY(Type, Info, Args)
 
 #endif

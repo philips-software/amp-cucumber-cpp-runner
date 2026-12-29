@@ -78,6 +78,23 @@ namespace cucumber_cpp::library::detail
     }                                                                                                                                       \
     static_assert(true, "")
 
+/// Defines a custom parameter type from a fixed list of keys and values.
+///
+/// The keys are matched literally and case-sensitively, and longer keys are tried
+/// first. An empty list, an empty key or a duplicate key is rejected with a
+/// `std::invalid_argument` exception when the parameter is registered.
+///
+/// @code
+/// PARAMETER_MAP(State, ("state", true), ({ "connected", State::connected }, { "standby", State::standby }));
+///
+/// STEP("the device is {state}", (State state))
+/// {
+/// }
+/// @endcode
+///
+/// @param Type The type of the values.
+/// @param Info The parenthesized tuple `(name, use for snippets)`.
+/// @param Entries The parenthesized list of `{ key, value }` pairs.
 #define PARAMETER_MAP(Type, Info, Entries) PARAMETER_MAP_BODY(Type, Info, Entries)
 
 #endif

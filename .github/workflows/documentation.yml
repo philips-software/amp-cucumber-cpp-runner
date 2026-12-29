@@ -1,0 +1,160 @@
+---
+name: Documentation
+
+on:
+  push:
+    branches: [main]
+    # Path filters do not apply to tags: every release publishes its documentation.
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+    paths:
+      - docs/**
+      - scripts/mrdocs/**
+      - scripts/changelog.py
+      - properdocs.yml
+      - requirements.txt
+      - cucumber_cpp/**/*.hpp
+      - CHANGELOG.md
+      - .github/workflows/documentation.yml
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - docs/**
+      - scripts/mrdocs/**
+      - scripts/changelog.py
+      - properdocs.yml
+      - requirements.txt
+      - cucumber_cpp/**/*.hpp
+      - CHANGELOG.md
+      - .github/workflows/documentation.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.ref }}-${{ github.workflow }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CPM_SOURCE_CACHE: ${{ github.workspace }}/.cpm
+  MRDOCS_SOURCE_REF: ${{ github.ref_type == 'tag' && github.ref_name || github.sha }}
+
+jobs:
+  build:
+    name: Build documentation
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Restore CPM packages cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.CPM_SOURCE_CACHE }}
+          key: cpm-${{ hashFiles('cmake/dependencies.cpm.cmake', 'dependencies/*.version') }}
+
+      - name: Install documentation tools
+        run: |
+          python3 -m venv .build/docs/venv
+          .build/docs/venv/bin/python -m pip install --require-virtualenv -r requirements.txt
+          echo "${GITHUB_WORKSPACE}/.build/docs/venv/bin" >> "${GITHUB_PATH}"
+
+      - name: Configure
+        run: cmake --preset host-fetch-deps
+
+      - name: Generate the API reference
+        run: python3 scripts/mrdocs/run.py
+
+      - name: Build the site
+        run: properdocs build --strict
+
+  # Publishes to the gh-pages branch with mike: main as HEAD (aliased latest) and every release as
+  # its major.minor version. Earlier versions stay on the branch.
+  deploy:
+    name: Deploy documentation
+    needs: build
+    if: github.ref == 'refs/heads/main' || github.ref_type == 'tag'
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+    # One deployment at a time: each one rewrites gh-pages from the branch it fetched.
+    concurrency:
+      group: ${{ github.workflow }}-deploy
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Restore CPM packages cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.CPM_SOURCE_CACHE }}
+          key: cpm-${{ hashFiles('cmake/dependencies.cpm.cmake', 'dependencies/*.version') }}
+
+      - name: Install documentation tools
+        run: |
+          python3 -m venv .build/docs/venv
+          .build/docs/venv/bin/python -m pip install --require-virtualenv -r requirements.txt
+          echo "${GITHUB_WORKSPACE}/.build/docs/venv/bin" >> "${GITHUB_PATH}"
+
+      - name: Configure
+        run: cmake --preset host-fetch-deps
+
+      - name: Generate the API reference
+        run: python3 scripts/mrdocs/run.py
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      # The branch does not exist before the first deployment. Any other failure to reach it must
+      # stop the job: starting from an empty branch would delete the published versions.
+      - name: Fetch gh-pages
+        run: |
+          status=0
+          git ls-remote --exit-code --heads origin gh-pages > /dev/null || status=$?
+          case "${status}" in
+            0) git fetch --depth=1 origin gh-pages:gh-pages ;;
+            2) echo "gh-pages does not exist yet, it is created by the first deployment" ;;
+            *) echo "::error::Cannot reach origin (git ls-remote exited with ${status})"; exit 1 ;;
+          esac
+
+      - name: Deploy with mike
+        id: mike
+        run: |
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            if [[ ! "${GITHUB_REF_NAME}" =~ ^v([0-9]+\.[0-9]+)\.[0-9]+$ ]]; then
+              echo "::error::Unexpected tag ${GITHUB_REF_NAME}"
+              exit 1
+            fi
+            version="${BASH_REMATCH[1]}"
+            mike deploy --update-aliases "${version}"
+          else
+            version="HEAD"
+            mike deploy --update-aliases HEAD latest
+            mike set-default latest
+          fi
+          echo "version=${version}" >> "${GITHUB_OUTPUT}"
+
+      # Replaces the history of gh-pages by a single commit of the resulting tree; the published
+      # site is the only thing the branch is for, and the history would grow with every deployment.
+      - name: Publish gh-pages
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          tree="$(git rev-parse 'gh-pages^{tree}')"
+          commit="$(git commit-tree "${tree}" -m "Deploy documentation of ${GITHUB_SHA}")"
+          git update-ref refs/heads/gh-pages "${commit}"
+          header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 --wrap=0)"
+          echo "::add-mask::${header}"
+          git -c "http.https://github.com/.extraheader=${header}" push --force origin gh-pages
+
+      - name: Summary
+        env:
+          VERSION: ${{ steps.mike.outputs.version }}
+        run: |
+          url="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/${VERSION}/"
+          echo "Published documentation version \`${VERSION}\` to ${url}" >> "${GITHUB_STEP_SUMMARY}"

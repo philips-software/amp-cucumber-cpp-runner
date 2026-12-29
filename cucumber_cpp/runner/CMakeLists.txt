@@ -23,11 +23,7 @@ set_target_properties(cucumber_cpp.cli PROPERTIES
     ENABLE_EXPORTS ON
 )
 
-if (NOT WIN32)
-    target_link_libraries(cucumber_cpp.cli PRIVATE
-        $<LINK_LIBRARY:WHOLE_ARCHIVE,cucumber_cpp.library,cucumber_cpp.library.api,cucumber_cpp.library.engine,cucumber_cpp.library.support,cucumber_cpp.library.util,GTest::gmock>
-    )
-endif()
+ccr_link_whole_archive(cucumber_cpp.cli)
 
 # Note: executables that link cucumber_cpp.runner and use --load for plugins
 # must set ENABLE_EXPORTS ON to export symbols for dynamic library resolution:
