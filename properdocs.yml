@@ -14,6 +14,9 @@ hooks:
 
 theme:
   name: material
+  # The Cucumber logo, from https://cucumber.io/img/logo.svg.
+  logo: assets/images/cucumber_logo.svg
+  favicon: assets/images/cucumber_logo.svg
   features:
     - content.action.edit
     - content.code.copy
