@@ -72,8 +72,10 @@ A hook with a tag expression only runs for the scenarios or features matching th
 
 ## Ordering
 
-Hooks run in order of appearance, sorted by file name and line number. `AFTER` hooks run in
-reverse order.
+Hooks run in order of appearance, sorted by file name and line number. `HOOK_AFTER_SCENARIO` and
+`HOOK_AFTER_ALL` hooks run in reverse order, so that they clean up in the opposite order of the
+matching `BEFORE` hooks. `HOOK_AFTER_FEATURE` and `HOOK_AFTER_STEP` hooks are not reversed: they
+run in order of appearance, like the `BEFORE` hooks.
 
 If any `BEFORE` hook has been executed, then all matching `AFTER` hooks are executed as well, even
 if a `BEFORE` hook failed.

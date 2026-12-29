@@ -49,7 +49,8 @@ def main() -> None:
     template = find_template(json.loads(database_path.read_text()), source_dir / "library")
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    aggregate = args.output_dir / AGGREGATE_NAME
+    # Relative paths in a compilation database are relative to its build directory.
+    aggregate = (args.output_dir / AGGREGATE_NAME).resolve()
     aggregate.write_text(
         "".join(f'#include "{header.relative_to(ROOT).as_posix()}"\n' for header in public_headers(source_dir))
     )

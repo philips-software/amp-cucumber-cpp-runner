@@ -16,17 +16,18 @@ not committed and is ignored by git. Because of that, `.github/linters/.lycheeig
 link checker of MegaLinter to skip links into it; the `--strict` build of ProperDocs checks them
 instead.
 
-| File                                  | Purpose                                                           |
-|---------------------------------------|-------------------------------------------------------------------|
-| `properdocs.yml`                      | ProperDocs configuration: theme, navigation, version selector.    |
-| `requirements.txt`                    | Pinned Python packages: ProperDocs, Material for MkDocs and mike. |
-| `docs/`                               | The handwritten pages.                                            |
-| `docs/changelog.md`                   | Symbolic link to `CHANGELOG.md`, see [Changelog](#changelog).     |
-| `scripts/changelog.py`                | ProperDocs hook: removes the edit button of the changelog page.   |
-| `scripts/mrdocs/run.py`               | Downloads the pinned Mr.Docs and generates the API reference.     |
-| `scripts/mrdocs/mrdocs.yml`           | Mr.Docs configuration: which symbols, which output.               |
-| `scripts/mrdocs/compile_commands.py`  | Prepares the compilation database Mr.Docs reads.                  |
-| `.github/workflows/documentation.yml` | Checks every change and publishes `main` and the releases.        |
+| File                                      | Purpose                                                           |
+|-------------------------------------------|-------------------------------------------------------------------|
+| `properdocs.yml`                          | ProperDocs configuration: theme, navigation, version selector.    |
+| `requirements.txt`                        | Pinned Python packages: ProperDocs, Material for MkDocs and mike. |
+| `docs/`                                   | The handwritten pages.                                            |
+| `docs/changelog.md`                       | Symbolic link to `CHANGELOG.md`, see [Changelog](#changelog).     |
+| `scripts/changelog.py`                    | ProperDocs hook: removes the edit button of the changelog page.   |
+| `scripts/mrdocs/run.py`                   | Downloads the pinned Mr.Docs and generates the API reference.     |
+| `scripts/mrdocs/mrdocs.yml`               | Mr.Docs configuration: which symbols, which output.               |
+| `scripts/mrdocs/compile_commands.py`      | Prepares the compilation database Mr.Docs reads.                  |
+| `scripts/mrdocs/test_compile_commands.py` | Tests of `compile_commands.py`.                                   |
+| `.github/workflows/documentation.yml`     | Checks every change and publishes `main` and the releases.        |
 
 ## Install the tools
 
@@ -191,7 +192,8 @@ are left out. `scripts/mrdocs/mrdocs.yml` then limits the output to the `cucumbe
 symbols, so the dependencies (such as `cucumber::messages`) do not end up in the reference.
 
 When you add a new public header it is picked up automatically. If it should stay out of the
-reference, add its folder to the exclusions in `scripts/mrdocs/compile_commands.py`.
+reference, add its folder to the exclusions in `scripts/mrdocs/compile_commands.py`. After changing
+that script, run its tests with `python3 -m unittest discover -s scripts/mrdocs`.
 
 ### Warnings
 

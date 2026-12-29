@@ -45,11 +45,20 @@ The function:
 - does **not** link the `cucumber_cpp` libraries on Linux and macOS. The plugin resolves those
   symbols from the runner executable at load time.
 
-The runner executable has to export its symbols for that to work. Set `ENABLE_EXPORTS` on it:
+The runner executable has to export those symbols. Set `ENABLE_EXPORTS` on it, and link the
+libraries as whole archives with `ccr_link_whole_archive`, which the library defines once it is
+added to your project:
 
 ```cmake
 set_target_properties(my_test_runner PROPERTIES ENABLE_EXPORTS ON)
+ccr_link_whole_archive(my_test_runner)
 ```
+
+`ENABLE_EXPORTS` only exports what is linked into the runner, and the linker leaves out the parts
+of the static libraries that the runner itself does not use. A runner without hooks of its own, for
+example, lacks the hook support that a plugin with hooks needs, and loading that plugin fails with
+unresolved symbols. On Windows `ccr_link_whole_archive` does nothing, because the plugin links
+against the import library of the runner.
 
 ## Loading plugins
 
