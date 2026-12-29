@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<testsuite name="Cucumber" time="0.0489999987" tests="6" skipped="1" failures="4" errors="0" timestamp="1970-01-01T00:00:00Z">
+	<testcase classname="All statuses" name="All statuses - Passing" time="0.00700000022">
+		<system-out><![CDATA[
+Given a step................................................................passed
+And a step..................................................................passed
+And a step..................................................................passed
+]]></system-out>
+	</testcase>
+	<testcase classname="All statuses" name="All statuses - Failing" time="0.00700000022">
+		<failure type="Error" message="whoops"><![CDATA[Error: whoops
+samples/all-statuses/all-statuses.feature:13]]></failure>
+		<system-out><![CDATA[
+Given a step................................................................passed
+And a failing step..........................................................failed
+And a step..................................................................skipped
+]]></system-out>
+	</testcase>
+	<testcase classname="All statuses" name="All statuses - Pending" time="0.00700000022">
+		<failure />
+		<system-out><![CDATA[
+Given a step................................................................passed
+And a pending step..........................................................pending
+And a step..................................................................skipped
+]]></system-out>
+	</testcase>
+	<testcase classname="All statuses" name="All statuses - Skipped" time="0.00700000022">
+		<skipped />
+		<system-out><![CDATA[
+Given a step................................................................passed
+And a skipped step..........................................................skipped
+And a step..................................................................skipped
+]]></system-out>
+	</testcase>
+	<testcase classname="All statuses" name="All statuses - Undefined" time="0.00700000022">
+		<failure />
+		<system-out><![CDATA[
+Given a step................................................................passed
+And an undefined step.......................................................undefined
+And a step..................................................................skipped
+]]></system-out>
+	</testcase>
+	<testcase classname="All statuses" name="All statuses - Ambiguous" time="0.00700000022">
+		<failure />
+		<system-out><![CDATA[
+Given a step................................................................passed
+And an ambiguous step.......................................................ambiguous
+And a step..................................................................skipped
+]]></system-out>
+	</testcase>
+</testsuite>

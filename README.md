@@ -21,7 +21,6 @@ third party libraries
 - [CLIUtils/CLI11](https://github.com/CLIUtils/CLI11)
 - [nlohmann/json](https://github.com/nlohmann/json)
 - [google/googletest](https://github.com/google/googletest)
-- [zeux/pugixml](https://github.com/zeux/pugixml)
 
 optionally, but highly recommended
 
@@ -47,17 +46,17 @@ amp-cucumber-cpp-runner comes with an option to download all required dependenci
 
 #### Ubuntu - apt
 ```sh
-apt-get install -y libabsl-dev libcli11-dev libgmock-dev libgtest-dev libpugixml-dev libre2-dev libyaml-cpp-dev nlohmann-json3-dev libfmt-dev
+apt-get install -y libabsl-dev libcli11-dev libgmock-dev libgtest-dev libre2-dev libyaml-cpp-dev nlohmann-json3-dev libfmt-dev
 ```
 
 #### MacOS - brew
 ```sh
-brew install googletest nlohmann-json fmt abseil re2 cli11 pugixml
+brew install googletest nlohmann-json fmt abseil re2 cli11
 ```
 
 #### Windows - VCPKG
 ```pwsh
-vcpkg install gtest nlohmann-json fmt abseil re2 cli11 pugixml --triplet x64-windows
+vcpkg install gtest nlohmann-json fmt abseil re2 cli11 --triplet x64-windows
 ```
 
 #### Installing first party libraries

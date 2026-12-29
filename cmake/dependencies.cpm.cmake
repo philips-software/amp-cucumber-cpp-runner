@@ -28,7 +28,6 @@ ccr_dependency(GOOGLE_TEST   v1.17.0    52eb8108c5bdec04579160ae17225d66034bd723
 ccr_dependency(GOOGLE_BM     v1.10.0    a6b4a9f00b36c19af9997d68a1cf6e0b5b3d032c)
 ccr_dependency(CLI11         v2.6.2     37bb6edc5317e99af72ef48405e65d9ca5218861)
 ccr_dependency(LIBFMT        v12.1.0    407c905e45ad75fc29bf0f9bb7c5c2fd3475976f)
-ccr_dependency(PUGIXML       v1.15      ee86beb30e4973f5feffe3ce63bfa4fbadf72f38)
 ccr_dependency(ABSEIL_CPP    20250814.2 0cf0a5c9d12cc3783363ab20f11613e69fd04c9a)
 ccr_dependency(RE2           2025-08-12 0f6c07eae69151e606acb3d9232750c3442dff23)
 
@@ -137,16 +136,6 @@ if(CCR_FETCH_DEPS)
         )
     endif()
 
-    # ---------------------------------------------------------------------------
-    # pugixml
-    # ---------------------------------------------------------------------------
-    if(NOT TARGET pugixml::pugixml)
-        CPMAddPackage(
-            URI "gh:zeux/pugixml@${PUGIXML_VERSION}#${PUGIXML_DIGEST}"
-            NAME pugixml
-        )
-    endif()
-
     if (CCR_USE_RE2)
         # ---------------------------------------------------------------------------
         # abseil-cpp
@@ -184,7 +173,6 @@ else()
     find_package(CLI11 REQUIRED)
     find_package(nlohmann_json REQUIRED)
     find_package(GTest REQUIRED)
-    find_package(pugixml REQUIRED)
     find_package(fmt 10 REQUIRED)
 
     find_package(cucumber_messages REQUIRED)
