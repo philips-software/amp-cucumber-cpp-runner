@@ -22,6 +22,7 @@ instead.
 | `requirements.txt`                        | Pinned Python packages: ProperDocs, Material for MkDocs and mike. |
 | `docs/`                                   | The handwritten pages.                                            |
 | `docs/changelog.md`                       | Symbolic link to `CHANGELOG.md`, see [Changelog](#changelog).     |
+| `docs/assets/images/cucumber_logo.svg`    | The Cucumber logo, used as the logo and favicon of the site.      |
 | `scripts/changelog.py`                    | ProperDocs hook: removes the edit button of the changelog page.   |
 | `scripts/mrdocs/run.py`                   | Downloads the pinned Mr.Docs and generates the API reference.     |
 | `scripts/mrdocs/mrdocs.yml`               | Mr.Docs configuration: which symbols, which output.               |
