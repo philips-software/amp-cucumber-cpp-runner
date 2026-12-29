@@ -100,6 +100,12 @@ if(MSVC AND (SCCACHE_PROGRAM OR CCACHE_PROGRAM))
     # builds fail with "fatal error C1041: cannot open program database". Switch to /Z7, which
     # embeds debug info directly into each .obj file instead of a shared .pdb, avoiding the
     # race entirely and allowing the compiler cache to work as expected.
+    #
+    # The top-level project() decides CMP0141 for the whole tree. With NEW (this project when
+    # built standalone) the format comes from CMAKE_MSVC_DEBUG_INFORMATION_FORMAT and the
+    # default flags no longer contain /Zi. With OLD (a consumer whose top level requires an
+    # older CMake) that variable is ignored and /Zi must be replaced in the flags instead.
+    set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<$<CONFIG:Debug,RelWithDebInfo>:Embedded>")
     foreach(flags_var
         CMAKE_C_FLAGS_DEBUG CMAKE_CXX_FLAGS_DEBUG
         CMAKE_C_FLAGS_RELWITHDEBINFO CMAKE_CXX_FLAGS_RELWITHDEBINFO
