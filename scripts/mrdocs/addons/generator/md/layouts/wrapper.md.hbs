@@ -1,0 +1,23 @@
+{{!--
+    The page of one symbol. The front matter title names the page in the browser tab, the
+    heading is a code span so that a `*` in an operator does not start emphasis.
+    scripts/mrdocs/api_reference.py unescapes the heading, because Markdown resolves no entities
+    inside a code span.
+--}}
+{{~#if @root.config.multipage~}}
+---
+title: "{{> symbol/title-text symbol }}"
+---
+
+# `{{> symbol/title-text symbol }}`
+
+{{{contents}}}
+{{~else~}}
+---
+title: "API reference"
+---
+
+# API reference
+
+{{{contents}}}
+{{~/if~}}

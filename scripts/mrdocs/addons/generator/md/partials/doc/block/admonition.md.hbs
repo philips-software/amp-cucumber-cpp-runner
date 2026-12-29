@@ -1,0 +1,9 @@
+{{!--
+    An admonition of a doc comment (`@note`, `@warning`, ...), styled like the ones of
+    markup/admonition.md.hbs. The body already consists of blocks with their own tags.
+--}}
+
+<div class="admonition {{admonish}}"><p class="admonition-title">{{titlecase admonish}}</p>
+{{> doc/block-container ~}}
+</div>
+

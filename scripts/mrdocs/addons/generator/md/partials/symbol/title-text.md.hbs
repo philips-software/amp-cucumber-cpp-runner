@@ -1,0 +1,13 @@
+{{!--
+    Renders the qualified name of a symbol as text, for the title of its page.
+
+    symbol/qualified-name-text of Mr.Docs calls every unnamed symbol "Index"; this partial uses
+    symbol/name-text for every part of the name, like the titles of the html generator, which
+    calls it "Unnamed struct".
+
+    Expected Context: {Symbol Object}
+--}}
+{{~#if (and parent (lookup (@root.mrdocs.corpus.get parent) "parent"))~}}
+{{~> symbol/title-text (@root.mrdocs.corpus.get parent) ~}}::
+{{~/if~}}
+{{~> symbol/name-text . ~}}

@@ -46,6 +46,10 @@ ROOT = HERE.parents[1]
 OUTPUT = ROOT / "docs" / "reference" / "api_reference" / "mrdocs"
 CONFIG = HERE / "mrdocs.yml"
 
+# The heading under which the page of an overload set shows the declaration of each overload.
+# Keep in sync with scripts/mrdocs/api_reference.py.
+OVERLOAD_SET_HEADING = "\n## Synopses\n"
+
 
 def target_platform() -> str:
     system = platform.system()
@@ -159,6 +163,35 @@ def source_ref() -> str:
     return os.environ.get("MRDOCS_SOURCE_REF") or git("describe", "--tags", "--exact-match") or git("rev-parse", "HEAD") or "main"
 
 
+def section_pages(root: Path) -> list[Path]:
+    """Return the pages that head a section of the navigation.
+
+    Those are the pages of a scope (a namespace, class or enum), whose members are in the directory
+    of the same name, and the pages of an overload set, which link to the page of each overload.
+    """
+    return sorted(
+        page
+        for page in root.rglob("*.md")
+        if page.name != "index.md"
+        and (page.with_suffix("").is_dir() or OVERLOAD_SET_HEADING in page.read_text(encoding="utf-8"))
+    )
+
+
+def nest_section_pages(root: Path) -> int:
+    """Move every page that heads a section to `<name>/index.md`; return how many moved.
+
+    The `navigation.indexes` feature of Material only makes a page the link of its section when it
+    is an `index.md`. ProperDocs serves `a/b.md` and `a/b/index.md` both from `a/b/`, so the links
+    between the pages stay valid.
+    """
+    pages = section_pages(root)
+    for page in pages:
+        directory = page.with_suffix("")
+        directory.mkdir(exist_ok=True)
+        page.rename(directory / "index.md")
+    return len(pages)
+
+
 def main() -> None:
     binary = mrdocs_binary()
 
@@ -170,8 +203,9 @@ def main() -> None:
 
     subprocess.run([str(binary), f"--config={CONFIG}", f"--base-url={SOURCE_URL}/{source_ref()}/"], check=True)
 
-    if not (OUTPUT / "index.html").is_file():
-        sys.exit(f"error: Mr.Docs did not produce {OUTPUT / 'index.html'}")
+    if not (OUTPUT / "index.md").is_file():
+        sys.exit(f"error: Mr.Docs did not produce {OUTPUT / 'index.md'}")
+    print(f"Moved {nest_section_pages(OUTPUT)} pages that head a section to index.md")
     print(f"API reference written to {OUTPUT}")
 
 
