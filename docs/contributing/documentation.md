@@ -3,18 +3,20 @@
 This site combines three tools. The setup follows the one of
 [mp-units](https://github.com/mpusz/mp-units).
 
-| Tool                                                         | Produces                                                          | Source                               |
-|--------------------------------------------------------------|-------------------------------------------------------------------|--------------------------------------|
-| [ProperDocs](https://properdocs.org) with the Material theme | this site: the handwritten guide                                  | Markdown files in `docs/`            |
-| [Mr.Docs](https://www.mrdocs.com)                            | the [API reference](../reference/api_reference/mrdocs/index.html) | `///` comments in the public headers |
-| [mike](https://github.com/jimporter/mike)                    | the versions of the site, published on the `gh-pages` branch      | the output of the two tools above    |
+| Tool                                                         | Produces                                                                     | Source                               |
+|--------------------------------------------------------------|------------------------------------------------------------------------------|--------------------------------------|
+| [ProperDocs](https://properdocs.org) with the Material theme | this site                                                                    | Markdown files in `docs/`            |
+| [Mr.Docs](https://www.mrdocs.com)                            | the pages of the [API reference](../reference/api_reference/mrdocs/index.md) | `///` comments in the public headers |
+| [mike](https://github.com/jimporter/mike)                    | the versions of the site, published on the `gh-pages` branch                 | the output of ProperDocs             |
 
-ProperDocs is the site generator. Mr.Docs writes its output as static HTML into
-`docs/reference/api_reference/mrdocs/`. ProperDocs copies those files untouched into the site and
-the **API reference** entry of `nav` in `properdocs.yml` links to them. The generated reference is
-not committed and is ignored by git. Because of that, `.github/linters/.lycheeignore` tells the
-link checker of MegaLinter to skip links into it; the `--strict` build of ProperDocs checks them
-instead.
+ProperDocs is the site generator. Mr.Docs writes the API reference as Markdown pages into
+`docs/reference/api_reference/mrdocs/`, which ProperDocs renders like the handwritten pages: with
+the theme, the navigation, the search and the version selector. The hook
+`scripts/mrdocs/api_reference.py` replaces the **API reference** entry of `nav` in
+`properdocs.yml` by the tree of those pages, see [The API reference](#the-api-reference). The
+generated reference is not committed and is ignored by git. Because of that,
+`.github/linters/.lycheeignore` tells the link checker of MegaLinter to skip links into it; the
+`--strict` build of ProperDocs checks the links from the handwritten pages instead.
 
 | File                                      | Purpose                                                           |
 |-------------------------------------------|-------------------------------------------------------------------|
@@ -23,11 +25,16 @@ instead.
 | `docs/`                                   | The handwritten pages.                                            |
 | `docs/changelog.md`                       | Symbolic link to `CHANGELOG.md`, see [Changelog](#changelog).     |
 | `docs/assets/images/cucumber_logo.svg`    | The Cucumber logo, used as the logo and favicon of the site.      |
+| `docs/stylesheets/mrdocs.css`             | Styles the tables and declarations of the API reference.          |
 | `scripts/changelog.py`                    | ProperDocs hook: removes the edit button of the changelog page.   |
 | `scripts/mrdocs/run.py`                   | Downloads the pinned Mr.Docs and generates the API reference.     |
 | `scripts/mrdocs/mrdocs.yml`               | Mr.Docs configuration: which symbols, which output.               |
 | `scripts/mrdocs/compile_commands.py`      | Prepares the compilation database Mr.Docs reads.                  |
 | `scripts/mrdocs/test_compile_commands.py` | Tests of `compile_commands.py`.                                   |
+| `scripts/mrdocs/addons/generator/md/`     | Mr.Docs generator that writes the reference as Markdown pages.    |
+| `scripts/mrdocs/api_reference.py`         | ProperDocs hook: puts the API reference into the navigation.      |
+| `scripts/mrdocs/test_run.py`              | Tests of `run.py`.                                                |
+| `scripts/mrdocs/test_api_reference.py`    | Tests of `api_reference.py`.                                      |
 | `.github/workflows/documentation.yml`     | Checks every change and publishes `main` and the releases.        |
 
 ## Install the tools
@@ -60,7 +67,7 @@ An installed `mrdocs` on the `PATH` is used when it has the pinned version.
 # 1. compilation database of the library (once, or when include paths change)
 cmake --preset host-fetch-deps
 
-# 2. API reference: HTML into docs/reference/api_reference/mrdocs
+# 2. API reference: Markdown pages into docs/reference/api_reference/mrdocs
 python3 scripts/mrdocs/run.py
 
 # 3. the site: site/
@@ -84,11 +91,12 @@ published site, because it reads the `versions.json` that mike writes.
 
 The `Documentation` workflow (`.github/workflows/documentation.yml`) has two jobs:
 
-- **Build** runs the steps above on a clean checkout, including the strict build. It runs on
-  every pull request, every push to `main` and every release tag, so broken links, a broken
-  navigation or a header Mr.Docs cannot parse fail the check. Pushes and pull requests only run
-  it when documentation, `scripts/mrdocs/`, `scripts/changelog.py`, `properdocs.yml`,
-  `requirements.txt`, `CHANGELOG.md` or a public header changed. Tags always run it.
+- **Build** runs the tests of the scripts in `scripts/mrdocs/` and the steps above on a clean
+  checkout, including the strict build. It runs on every pull request, every push to `main` and
+  every release tag, so broken links, a broken navigation or a header Mr.Docs cannot parse fail
+  the check. Pushes and pull requests only run it when documentation, `scripts/mrdocs/`,
+  `scripts/changelog.py`, `properdocs.yml`, `requirements.txt`, `CHANGELOG.md` or a public header
+  changed. Tags always run it.
 - **Deploy** runs after a successful build of `main` or of a release tag, never for a pull
   request. It publishes the site to the `gh-pages` branch with mike.
 
@@ -125,11 +133,8 @@ Things to know:
   deploys that release again. On any other branch it only runs the build.
 - Do not edit the `gh-pages` branch by hand. To remove a version, run
   `mike delete <version> --push` in a clone that has the branch.
-- Every version is about 13 MB (0.8 MB compressed). A GitHub Pages site is limited to 1 GB, which
-  leaves room for roughly 75 versions.
-- The version selector is part of the handwritten pages only. The API reference pages made by
-  Mr.Docs do not have it, and they do not link back to the guide either, so the reference of
-  another version is reached through its guide.
+- Every version is about 29 MB (4 MB compressed), most of it the API reference. A GitHub Pages
+  site is limited to 1 GB, which leaves room for roughly 30 versions.
 
 The versions in `requirements.txt` are kept up to date by Dependabot. To upgrade Mr.Docs, change
 `VERSION` and the checksums in `scripts/mrdocs/run.py` to those of the
@@ -204,12 +209,41 @@ build. Missing documentation is not reported, because most of the API is not doc
 `warn-if-undocumented`, `warn-no-paramdoc` and `warn-if-undoc-enum-val` to `true` in
 `scripts/mrdocs/mrdocs.yml` to list the gaps.
 
-## Why HTML and not Markdown for the reference
+## The API reference
 
-Mr.Docs can also produce AsciiDoc, XML and JSON. A Markdown generator exists only as an example
-add-on, and its output is not suitable for embedding in this site yet: the links are absolute from
-the site root, every page has the same title and the output consists of several hundred files.
-mp-units builds the reference from that generator with a ProperDocs hook of its own. The HTML
-generator output is self-contained with relative links, so it can be hosted below any base URL.
-When a Markdown generator matures, the reference can move into the ProperDocs navigation without
-changing the rest of this setup.
+Mr.Docs has no Markdown generator of its own, so `scripts/mrdocs/addons/generator/md/` adds one,
+adapted from the one of mp-units. It extends the HTML generator and only replaces the layout of a
+page and the markup partials, so a page of the reference is Markdown with the member tables and
+declarations of the HTML generator in it. Those stay HTML, because Markdown cannot put links into
+code. Every page gets the qualified name of its symbol as title.
+
+ProperDocs does not rewrite the links inside HTML, so the helper `properdocs_url.js` writes them
+relative to the URL that ProperDocs serves the page from: `Context.md` is served as `Context/`.
+`run.py` then moves the page of every namespace, class and overload set into its own folder as
+`index.md`, which does not change its URL. The `navigation.indexes` feature of the theme only makes
+a page the link of its section when it is an `index.md`.
+
+The hook `scripts/mrdocs/api_reference.py` builds the navigation from the pages, in the order in
+which they list their members:
+
+- Every namespace, class and enum is a section with its members, every overload set a section with
+  its overloads, named by their parameters. The macros are in a **Macros** section.
+- An unnamed struct is named after the member it declares, such as `Unnamed struct (dataTable)`.
+- A page that no other page lists still gets an entry, in the section of its folder, so every page
+  of the reference is in the navigation.
+
+`navigation.prune` limits the navigation of a page to the sections that lead to it. That is still
+many entries, so the hook also removes the indentation from the navigation of the reference pages,
+which halves the size of the site.
+
+mp-units does more: it formats the declarations with clang-format, highlights them and resolves
+references to symbols in the handwritten pages. This site does without, so there is less to keep
+working with new releases of Mr.Docs. After upgrading Mr.Docs, check that the partials of the HTML
+generator that the add-on replaces still exist under the same names.
+
+`scripts/mrdocs/test_run.py` and `scripts/mrdocs/test_api_reference.py` test the moving of the
+pages and the navigation on a small made-up reference. Run them after changing either script:
+
+```sh
+.build/docs/venv/bin/python -m unittest discover -s scripts/mrdocs
+```
