@@ -4,16 +4,16 @@ Hooks run code around steps, scenarios, features and the whole test run. They ar
 macros from `cucumber_cpp/Steps.hpp`, just like [steps](steps.md), and have the same `context`
 available in their body.
 
-| Macro                  | Runs                                                     | Standard Cucumber |
-|------------------------|----------------------------------------------------------|-------------------|
-| `HOOK_BEFORE_ALL`      | once, before any test is executed                        | yes               |
-| `HOOK_AFTER_ALL`       | once, after all tests have been executed                 | yes               |
-| `HOOK_BEFORE_FEATURE`  | before the first scenario of each feature file           | no                |
-| `HOOK_AFTER_FEATURE`   | after the last scenario of each feature file             | no                |
-| `HOOK_BEFORE_SCENARIO` | before every scenario                                    | yes               |
-| `HOOK_AFTER_SCENARIO`  | after every scenario                                     | yes               |
-| `HOOK_BEFORE_STEP`     | before every step                                        | yes               |
-| `HOOK_AFTER_STEP`      | after every step                                         | yes               |
+| Macro                  | Runs                                           | Standard Cucumber |
+|------------------------|------------------------------------------------|-------------------|
+| `HOOK_BEFORE_ALL`      | once, before any test is executed              | yes               |
+| `HOOK_AFTER_ALL`       | once, after all tests have been executed       | yes               |
+| `HOOK_BEFORE_FEATURE`  | before the first scenario of each feature file | no                |
+| `HOOK_AFTER_FEATURE`   | after the last scenario of each feature file   | no                |
+| `HOOK_BEFORE_SCENARIO` | before every scenario                          | yes               |
+| `HOOK_AFTER_SCENARIO`  | after every scenario                           | yes               |
+| `HOOK_BEFORE_STEP`     | before every step                              | yes               |
+| `HOOK_AFTER_STEP`      | after every step                               | yes               |
 
 !!! warning
     The feature hooks are not part of the Cucumber specification and are not supported by Cucumber

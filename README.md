@@ -6,7 +6,7 @@ This is a C++ implementation of Cucumber. You write your scenarios in Gherkin an
 
 ## Dependencies
 
-### amp-cucumber-cpp-runner requires:
+### amp-cucumber-cpp-runner requires
 - A C++ compiler that supports C++17.
 - CMake 3.25 or higher
 
@@ -190,7 +190,7 @@ STEP(R"({flight} has been delayed)", (const Flight& flight))
 ```
 
 The `PARAMETER` macro API is as follows:
-```
+```text
 PARAMETER(<return type>, (<name>, <regular expression>, <use for snippets>), (<capture1, capture2, ...>))
 ```
 > ℹ️ \<use for snippets\> is not supported yet
@@ -227,7 +227,7 @@ STEP(R"(the device is {state})", (State state))
 ```
 
 The `PARAMETER_MAP` macro API is as follows:
-```
+```text
 PARAMETER_MAP(<value type>, (<name>, <use for snippets>), ({<key1>, <value1>}, {<key2>, <value2>}, ...))
 ```
 

@@ -66,11 +66,11 @@ step in the runner executable can therefore use a parameter type that is defined
 
 ## Platform differences
 
-| Platform | Library      | How the plugin finds the runner's symbols                                     |
-|----------|--------------|-------------------------------------------------------------------------------|
-| Linux    | `.so`        | Symbols resolve from the executable at load time.                             |
-| macOS    | `.dylib`     | Linked with `-undefined dynamic_lookup`, resolved from the executable.        |
-| Windows  | `.dll`       | Links against the import library of the runner executable.                    |
+| Platform | Library  | How the plugin finds the runner's symbols                              |
+|----------|----------|------------------------------------------------------------------------|
+| Linux    | `.so`    | Symbols resolve from the executable at load time.                      |
+| macOS    | `.dylib` | Linked with `-undefined dynamic_lookup`, resolved from the executable. |
+| Windows  | `.dll`   | Links against the import library of the runner executable.             |
 
 The [plugin architecture document](https://github.com/philips-software/amp-cucumber-cpp-runner/blob/main/cucumber_cpp/library/plugin/PLUGIN_ARCHITECTURE.md)
 describes the loading sequence and the design in detail.

@@ -31,11 +31,11 @@ Contexts form a hierarchy. A lookup that does not find a value in the current co
 in the parent context. Values you store are visible in the context itself and in its children,
 never in its parent.
 
-| Context  | Lives for              | Used by                                                      |
-|----------|------------------------|--------------------------------------------------------------|
-| Program  | the whole test run     | `HOOK_BEFORE_ALL` and `HOOK_AFTER_ALL`                       |
-| Feature  | one feature file       | `HOOK_BEFORE_FEATURE` and `HOOK_AFTER_FEATURE`               |
-| Scenario | one scenario execution | scenario hooks, step hooks and steps                         |
+| Context  | Lives for              | Used by                                        |
+|----------|------------------------|------------------------------------------------|
+| Program  | the whole test run     | `HOOK_BEFORE_ALL` and `HOOK_AFTER_ALL`         |
+| Feature  | one feature file       | `HOOK_BEFORE_FEATURE` and `HOOK_AFTER_FEATURE` |
+| Scenario | one scenario execution | scenario hooks, step hooks and steps           |
 
 The scenario context is created again for every attempt when a scenario is retried or repeated,
 so state never leaks from one attempt into the next. Store data that has to survive in the feature

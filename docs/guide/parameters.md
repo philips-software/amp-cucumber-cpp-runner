@@ -4,19 +4,19 @@
 
 The argument list of a step has to match the parameter types used in its Cucumber expression:
 
-| Cucumber expression | Parsed as      | Notes                              |
-|---------------------|----------------|------------------------------------|
-| `{int}`             | `std::int32_t` |                                    |
-| `{float}`           | `float`        |                                    |
-| `{word}`            | `std::string`  | words without whitespace           |
-| `{string}`          | `std::string`  | "banana split" or 'banana split'   |
-| `{}`                | `std::string`  |                                    |
-| `{bigdecimal}`      | `double`       | non-standard                       |
-| `{biginteger}`      | `std::int64_t` | non-standard                       |
-| `{byte}`            | `std::int8_t`  |                                    |
-| `{short}`           | `std::int16_t` |                                    |
-| `{long}`            | `std::int64_t` |                                    |
-| `{double}`          | `double`       |                                    |
+| Cucumber expression | Parsed as      | Notes                            |
+|---------------------|----------------|----------------------------------|
+| `{int}`             | `std::int32_t` |                                  |
+| `{float}`           | `float`        |                                  |
+| `{word}`            | `std::string`  | words without whitespace         |
+| `{string}`          | `std::string`  | "banana split" or 'banana split' |
+| `{}`                | `std::string`  |                                  |
+| `{bigdecimal}`      | `double`       | non-standard                     |
+| `{biginteger}`      | `std::int64_t` | non-standard                     |
+| `{byte}`            | `std::int8_t`  |                                  |
+| `{short}`           | `std::int16_t` |                                  |
+| `{long}`            | `std::int64_t` |                                  |
+| `{double}`          | `double`       |                                  |
 
 amp-cucumber-cpp-runner has full support for Cucumber expressions. See the [Cucumber Expressions
 documentation](https://github.com/cucumber/cucumber-expressions#readme) for the details.

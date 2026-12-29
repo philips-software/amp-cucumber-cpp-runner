@@ -120,12 +120,12 @@ and RE2, set `CCR_USE_RE2` to `On` as well. The remaining options are listed bel
 
 The following CMake options are available:
 
-| Option                    | Default | Description                                                    |
-|---------------------------|---------|----------------------------------------------------------------|
-| `CCR_FETCH_DEPS`          | `Off`   | Fetch third-party dependencies via `FetchContent`.             |
-| `CCR_BUILD_TESTS`         | `Off`   | Build the unit and integration tests.                          |
-| `CCR_BUILD_EXAMPLES`      | `Off`   | Build the example projects.                                    |
-| `CCR_ENABLE_COVERAGE`     | `Off`   | Enable compiler flags for coverage measurements.               |
-| `CCR_ENABLE_SANITIZERS`   | `Off`   | Enable the address and undefined behaviour sanitizers (GCC).   |
-| `CCR_ENABLE_TIME_PROFILE` | `Off`   | Enable compiler time-trace profiling flags (Clang).            |
-| `CCR_USE_RE2`             | `On`    | Use RE2 for Cucumber expressions (`abseil-cpp` and `re2`).     |
+| Option                    | Default | Description                                                  |
+|---------------------------|---------|--------------------------------------------------------------|
+| `CCR_FETCH_DEPS`          | `Off`   | Fetch third-party dependencies via `FetchContent`.           |
+| `CCR_BUILD_TESTS`         | `Off`   | Build the unit and integration tests.                        |
+| `CCR_BUILD_EXAMPLES`      | `Off`   | Build the example projects.                                  |
+| `CCR_ENABLE_COVERAGE`     | `Off`   | Enable compiler flags for coverage measurements.             |
+| `CCR_ENABLE_SANITIZERS`   | `Off`   | Enable the address and undefined behaviour sanitizers (GCC). |
+| `CCR_ENABLE_TIME_PROFILE` | `Off`   | Enable compiler time-trace profiling flags (Clang).          |
+| `CCR_USE_RE2`             | `On`    | Use RE2 for Cucumber expressions (`abseil-cpp` and `re2`).   |

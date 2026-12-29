@@ -9,9 +9,9 @@ compilation-database: ../../.build/docs/compile_commands.json
 input:
   - ../../cucumber_cpp
 file-patterns:
-  - '*.hpp'
+  - "*.hpp"
 include-symbols:
-  - 'cucumber_cpp::**'
+  - "cucumber_cpp::**"
 
 generator: html
 multipage: true
