@@ -1,17 +1,12 @@
 #include "cucumber_cpp/library/support/DefinitionRegistration.hpp"
 #include "cucumber/cucumber-expressions/ParameterRegistry.hpp"
 #include "cucumber/cucumber-expressions/SourceLocation.hpp"
-#include "cucumber/gherkin/IdGenerator.hpp"
-#include "cucumber_cpp/library/support/StepRegistry.hpp"
-#include "cucumber_cpp/library/support/StepType.hpp"
+#include "cucumber_cpp/library/support/BindingSession.hpp"
 #include "cucumber_cpp/library/support/SupportCodeLibrary.hpp"
-#include "cucumber_cpp/library/util/HookData.hpp"
-#include "cucumber_cpp/library/util/HookFactory.hpp"
-#include "cucumber_cpp/library/util/StepFactory.hpp"
 #include <algorithm>
 #include <cstddef>
 #include <functional>
-#include <map>
+#include <memory>
 #include <set>
 #include <string>
 #include <string_view>
@@ -22,6 +17,25 @@
 
 namespace cucumber_cpp::library::support
 {
+    namespace
+    {
+        class LegacyDefinitionBinding : public BindingInstance
+        {
+        public:
+            explicit LegacyDefinitionBinding(Entry entry)
+                : entry{ std::move(entry) }
+            {}
+
+            void LoadInto(BindingSession& session) override
+            {
+                session.Add(entry);
+            }
+
+        private:
+            Entry entry;
+        };
+    }
+
     bool SourceLocationOrder::operator()(const cucumber::cucumber_expressions::SourceLocation& lhs, const cucumber::cucumber_expressions::SourceLocation& rhs) const
     {
         return std::make_tuple(std::string_view{ lhs.file_name() }, lhs.line()) < std::make_tuple(std::string_view{ rhs.file_name() }, rhs.line());
@@ -36,7 +50,9 @@ namespace cucumber_cpp::library::support
     void DefinitionRegistration::RegisterPlugin(DefinitionRegistration& plugin)
     {
         if (&plugin == this)
+        {
             return;
+        }
 
         if (std::find(plugins.begin(), plugins.end(), &plugin) != plugins.end())
         {
@@ -49,54 +65,43 @@ namespace cucumber_cpp::library::support
     void DefinitionRegistration::UnregisterPlugins()
     {
         plugins.clear();
-        registry.clear();
         customParameters.clear();
+        bindings.clear();
     }
 
     void DefinitionRegistration::TakeSnapshot()
     {
-        if (staticRegistry.empty() && staticCustomParameters.empty())
+        if (staticBindings.empty() && staticCustomParameters.empty())
         {
-            staticRegistry = std::move(registry);
             staticCustomParameters = std::move(customParameters);
+            staticBindings = std::move(bindings);
         }
     }
 
-    void DefinitionRegistration::LoadIds(cucumber::gherkin::IdGeneratorPtr idGenerator)
+    std::size_t DefinitionRegistration::RegisterBinding(BindingDescriptor descriptor)
     {
-        const auto assignGenerator = [&idGenerator](auto& entry)
-        {
-            entry.id = idGenerator->NextId();
-        };
-
-        for (auto& [key, item] : staticRegistry)
-            std::visit(assignGenerator, item);
-
-        for (auto& [key, item] : registry)
-            std::visit(assignGenerator, item);
-
-        for (auto* plugin : plugins)
-            for (auto& [key, item] : plugin->registry)
-                std::visit(assignGenerator, item);
+        bindings.push_back(std::move(descriptor));
+        return bindings.size();
     }
 
-    std::vector<HookEntry> DefinitionRegistration::GetHooks()
+    std::vector<BindingDescriptor> DefinitionRegistration::GetBindings() const
     {
-        std::vector<HookEntry> result;
-
-        auto collectHooks = [&result](auto& reg)
+        std::vector<BindingDescriptor> result;
+        const auto appendBindings = [&result](const auto& descriptors)
         {
-            for (auto& [key, entry] : reg)
-                if (std::holds_alternative<HookEntry>(entry))
-                    result.push_back(std::get<HookEntry>(entry));
+            auto sorted = descriptors;
+            std::stable_sort(sorted.begin(), sorted.end(), [](const BindingDescriptor& lhs, const BindingDescriptor& rhs)
+                {
+                    return SourceLocationOrder{}(lhs.location, rhs.location);
+                });
+            result.insert(result.end(), sorted.begin(), sorted.end());
         };
-
-        collectHooks(staticRegistry);
-        collectHooks(registry);
-
-        for (auto* plugin : plugins)
-            collectHooks(plugin->registry);
-
+        appendBindings(staticBindings);
+        appendBindings(bindings);
+        for (const auto* plugin : plugins)
+        {
+            appendBindings(plugin->bindings);
+        }
         return result;
     }
 
@@ -106,26 +111,19 @@ namespace cucumber_cpp::library::support
         result.insert(customParameters.begin(), customParameters.end());
 
         for (const auto* plugin : plugins)
+        {
             result.insert(plugin->customParameters.begin(), plugin->customParameters.end());
+        }
 
         return result;
     }
 
-    std::size_t DefinitionRegistration::Register(Hook hook, util::HookType hookType, util::HookFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation)
+    std::size_t DefinitionRegistration::Register(Entry entry, std::string name, cucumber::cucumber_expressions::SourceLocation sourceLocation)
     {
-        registry.try_emplace(sourceLocation, HookEntry{ hookType, hook, factory, sourceLocation });
-        return registry.size();
-    }
-
-    std::size_t DefinitionRegistration::Register(GlobalHook hook, util::HookType hookType, util::HookFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation)
-    {
-        registry.try_emplace(sourceLocation, HookEntry{ hookType, hook, factory, sourceLocation });
-        return registry.size();
-    }
-
-    std::size_t DefinitionRegistration::Register(std::string_view matcher, StepType stepType, util::StepFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation)
-    {
-        registry.try_emplace(sourceLocation, StepStringRegistration::Entry{ stepType, std::string{ matcher }, factory, sourceLocation });
-        return registry.size();
+        return RegisterBinding({ [entry = std::move(entry)]()
+            {
+                return std::make_unique<LegacyDefinitionBinding>(entry);
+            },
+            std::move(name), sourceLocation });
     }
 }

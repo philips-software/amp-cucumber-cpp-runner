@@ -25,14 +25,12 @@ namespace cucumber_cpp::library::plugin
 
     TEST(PluginRegister, ignores_legacy_abi_version)
     {
-        EXPECT_EQ(pluginAbiVersion, 2u);
-
         util::StopWatchHighResolutionClock pluginStopwatch;
         util::StopWatchHighResolutionClock hostStopwatch;
         util::Stopwatch::SetInstance(pluginStopwatch);
 
         PluginHostContext context{};
-        context.abiVersion = 1;
+        context.abiVersion = 2;
         context.structSize = static_cast<std::uint32_t>(sizeof(PluginHostContext));
         context.registration = &support::DefinitionRegistration::Instance();
         context.stopwatch = &hostStopwatch;

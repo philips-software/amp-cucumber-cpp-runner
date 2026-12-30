@@ -11,5 +11,6 @@ target_link_libraries(cucumber_cpp.library.test PUBLIC
 
 target_sources(cucumber_cpp.library.test PRIVATE
     TestApplication.cpp
+    TestBindings.cpp
     TestParameterMap.cpp
 )

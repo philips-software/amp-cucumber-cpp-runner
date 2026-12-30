@@ -21,7 +21,8 @@
                 "@table_argument",
                 "@thishasarule",
                 "@nested_steps",
-                "@rules"
+                "@rules",
+                "@bindings"
             ]
         },
         {
@@ -110,6 +111,63 @@
                 "--format",
                 "pretty",
                 "summary",
+                "--",
+                "${input:features}"
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "(gdb) Launch example",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${command:cmake.launchTargetPath}",
+            "args": [
+                "--format",
+                "pretty",
+                "summary",
+                "junit:report.xml",
+                "--com",
+                "dummy",
+                "--tags",
+                "${input:tag}",
+                "--",
+                "${input:features}"
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "(gdb) Launch example - no tags",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${command:cmake.launchTargetPath}",
+            "args": [
+                "--format",
+                "pretty",
+                "summary",
+                "--com",
+                "dummy",
                 "--",
                 "${input:features}"
             ],

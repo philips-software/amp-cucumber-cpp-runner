@@ -69,6 +69,7 @@ nav:
   - Getting started: getting-started.md
   - Guide:
       - Steps: guide/steps.md
+      - Bindings: guide/bindings.md
       - Parameter types: guide/parameters.md
       - Hooks: guide/hooks.md
       - Context and fixtures: guide/context.md

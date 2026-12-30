@@ -14,10 +14,9 @@
 #include "cucumber_cpp/library/api/LoadPickles.hpp"
 #include "cucumber_cpp/library/api/MakeUniqueTestNames.hpp"
 #include "cucumber_cpp/library/context/Context.hpp"
-#include "cucumber_cpp/library/plugin/HookLoader.hpp"
 #include "cucumber_cpp/library/plugin/ParameterLoader.hpp"
-#include "cucumber_cpp/library/plugin/StepLoader.hpp"
 #include "cucumber_cpp/library/runtime/MakeRuntime.hpp"
+#include "cucumber_cpp/library/support/BindingSession.hpp"
 #include "cucumber_cpp/library/support/DefinitionRegistration.hpp"
 #include "cucumber_cpp/library/support/HookRegistry.hpp"
 #include "cucumber_cpp/library/support/StepRegistry.hpp"
@@ -92,18 +91,18 @@ namespace cucumber_cpp::library::api
             broadcaster.BroadcastEvent([&stepDefinition](cucumber::messages::Envelope& envelope)
                 {
                     cucumber::messages::StepDefinitionPattern pattern;
-                    pattern.source = stepDefinition.pattern;
-                    pattern.type = stepDefinition.patternType == support::ExpressionPatternType::cucumberExpression ? cucumber::messages::StepDefinitionPatternType::CUCUMBER_EXPRESSION : cucumber::messages::StepDefinitionPatternType::REGULAR_EXPRESSION;
+                    pattern.source = stepDefinition.entry.regex;
+                    pattern.type = stepDefinition.PatternType() == support::ExpressionPatternType::cucumberExpression ? cucumber::messages::StepDefinitionPatternType::CUCUMBER_EXPRESSION : cucumber::messages::StepDefinitionPatternType::REGULAR_EXPRESSION;
 
                     cucumber::messages::Location location;
-                    location.line = stepDefinition.line;
+                    location.line = stepDefinition.entry.sourceLocation.line();
 
                     cucumber::messages::SourceReference sourceReference;
-                    sourceReference.uri = stepDefinition.uri.string();
+                    sourceReference.uri = stepDefinition.entry.sourceLocation.file_name();
                     sourceReference.location = location;
 
                     cucumber::messages::StepDefinition stepDefinitionMessage;
-                    stepDefinitionMessage.id = stepDefinition.id;
+                    stepDefinitionMessage.id = stepDefinition.entry.id;
                     stepDefinitionMessage.pattern = std::move(pattern);
                     stepDefinitionMessage.sourceReference = std::move(sourceReference);
 
@@ -119,41 +118,41 @@ namespace cucumber_cpp::library::api
                 });
         }
 
-        void EmitStepDefinitionsAndHooks(const support::SupportCodeLibrary& supportCodeLibrary, util::Broadcaster& broadcaster)
+        void EmitStepDefinitionsAndHooks(const support::SupportCodeLibrary& supportCodeLibrary, const support::BindingSession& bindings, util::Broadcaster& broadcaster)
         {
             // Steps with undefined parameter types are not part of the step registry
             std::map<std::string, const support::StepRegistry::Definition*, std::less<>> stepDefinitions;
             for (const auto& stepDefinition : supportCodeLibrary.stepRegistry.StepDefinitions())
-                stepDefinitions.emplace(stepDefinition.id, &stepDefinition);
+            {
+                stepDefinitions.emplace(stepDefinition.entry.id, &stepDefinition);
+            }
 
-            support::DefinitionRegistration::Instance().ForEachRegisteredEntry([&](const support::Entry& entry)
+            for (const auto& entry : bindings.Entries())
+            {
+                if (const auto* step = std::get_if<support::StepStringRegistration::Entry>(&entry))
                 {
-                    if (const auto* step = std::get_if<support::StepStringRegistration::Entry>(&entry))
+                    if (const auto iter = stepDefinitions.find(step->id); iter != stepDefinitions.end())
                     {
-                        if (const auto iter = stepDefinitions.find(step->id); iter != stepDefinitions.end())
-                            EmitStepDefinition(*iter->second, broadcaster);
+                        EmitStepDefinition(*iter->second, broadcaster);
                     }
-                    else
-                    {
-                        EmitHook(supportCodeLibrary.hookRegistry.GetDefinitionById(std::get<support::HookEntry>(entry).id).data, broadcaster);
-                    }
-                });
+                }
+                else
+                {
+                    EmitHook(std::get<support::HookEntry>(entry).Data(), broadcaster);
+                }
+            }
         }
 
-        void EmitSupportCodeMessages(const support::SupportCodeLibrary& supportCodeLibrary, util::Broadcaster& broadcaster, const cucumber::gherkin::IdGeneratorPtr& idGenerator)
+        void EmitSupportCodeMessages(const support::SupportCodeLibrary& supportCodeLibrary, support::BindingSession& bindings, util::Broadcaster& broadcaster, const cucumber::gherkin::IdGeneratorPtr& idGenerator)
         {
-            // Phase 1: Load parameters (must be first, steps reference parameter types)
-            plugin::ParameterLoader::Load(support::DefinitionRegistration::Instance(), supportCodeLibrary.parameterRegistry);
+            bindings.Validate(supportCodeLibrary.parameterRegistry);
             EmitParameters(supportCodeLibrary, broadcaster, idGenerator);
 
-            support::DefinitionRegistration::Instance().LoadIds(idGenerator);
-
-            // Phase 2: Load steps (can now resolve parameter type expressions)
-            plugin::StepLoader::Load(supportCodeLibrary.stepRegistry);
-            plugin::HookLoader::Load(supportCodeLibrary.hookRegistry);
+            bindings.LoadIds(idGenerator);
+            bindings.RegisterDefinitions(supportCodeLibrary);
 
             EmitUndefinedParameters(supportCodeLibrary, broadcaster);
-            EmitStepDefinitionsAndHooks(supportCodeLibrary, broadcaster);
+            EmitStepDefinitionsAndHooks(supportCodeLibrary, bindings, broadcaster);
         }
 
         using RegexStrategies = std::vector<std::unique_ptr<cucumber::cucumber_expressions::RegexStrategy>>;
@@ -214,9 +213,10 @@ namespace cucumber_cpp::library::api
     {
         cucumber::gherkin::IdGeneratorPtr idGenerator = std::make_shared<cucumber::gherkin::IdGenerator>();
 
+        support::BindingSession bindings;
         support::UndefinedParameters undefinedParameters;
-        support::StepRegistry stepRegistry{ parameterRegistry, undefinedParameters, idGenerator };
-        support::HookRegistry hookRegistry{ idGenerator };
+        support::StepRegistry stepRegistry{ parameterRegistry, undefinedParameters };
+        support::HookRegistry hookRegistry;
 
         support::SupportCodeLibrary supportCodeLibrary{
             hookRegistry,
@@ -248,7 +248,10 @@ namespace cucumber_cpp::library::api
         std::copy_if(pickleSources->begin(), pickleSources->end(), std::back_inserter(filteredPickles), FilterByNameRegex(*nameRegexStrategies, uniqueNames));
         const auto orderedPickles = OrderPickles(options.sources, std::move(filteredPickles));
 
-        EmitSupportCodeMessages(supportCodeLibrary, broadcaster, idGenerator);
+        // Parameters come first: every step, legacy or binding, references parameter types.
+        plugin::ParameterLoader::Load(support::DefinitionRegistration::Instance(), parameterRegistry);
+        bindings.Load(support::DefinitionRegistration::Instance());
+        EmitSupportCodeMessages(supportCodeLibrary, bindings, broadcaster, idGenerator);
 
         const auto runtime = runtime::MakeRuntime(options.runtime, broadcaster, orderedPickles, supportCodeLibrary, idGenerator, programContext);
         return runtime->Run();

@@ -2,7 +2,8 @@
 
 Hooks run code around steps, scenarios, features and the whole test run. They are defined with
 macros from `cucumber_cpp/Steps.hpp`, just like [steps](steps.md), and have the same `context`
-available in their body.
+available in their body. A [binding](bindings.md) registers the same hooks with functions instead
+of macros.
 
 | Macro                  | Runs                                           | Standard Cucumber |
 |------------------------|------------------------------------------------|-------------------|

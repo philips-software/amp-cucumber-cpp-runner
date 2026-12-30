@@ -8,5 +8,6 @@ target_link_libraries(cucumber_cpp.library.assemble.test PUBLIC
 )
 
 target_sources(cucumber_cpp.library.assemble.test PRIVATE
+    TestHookOrder.cpp
     TestDummy.cpp
 )

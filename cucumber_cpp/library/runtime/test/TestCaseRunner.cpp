@@ -1,5 +1,6 @@
 #include "cucumber_cpp/library/runtime/TestCaseRunner.hpp"
 #include "cucumber_cpp/Steps.hpp"
+#include "cucumber_cpp/library/support/BindingSession.hpp"
 #include "cucumber_cpp/library/support/HookRegistry.hpp"
 #include "cucumber_cpp/library/support/StepRegistry.hpp"
 #include "cucumber_cpp/library/support/SupportCodeLibrary.hpp"
@@ -107,9 +108,9 @@ namespace cucumber_cpp::library::runtime
             void SetUp() override
             {
                 suiteContext.InsertRef(outcomes);
-                // This line needs to be executed before LoadHooks so that unique IDs per hook are generated
-                support::DefinitionRegistration::Instance().LoadIds(idGenerator);
-                hookRegistry.LoadHooks();
+                bindings.Load(support::DefinitionRegistration::Instance());
+                bindings.LoadIds(idGenerator);
+                bindings.RegisterDefinitions(supportCode);
                 for (const auto& id : hookRegistry.FindIds(util::HookType::before))
                 {
                     testCase.testSteps.push_back(MakeHookTestStep(id, idGenerator->NextId()));
@@ -118,7 +119,6 @@ namespace cucumber_cpp::library::runtime
                 {
                     testCase.testSteps.push_back(MakeHookTestStep(id, idGenerator->NextId()));
                 }
-                stepRegistry.LoadSteps();
             }
 
         public:
@@ -153,8 +153,9 @@ namespace cucumber_cpp::library::runtime
             cucumber::messages::TestCase testCase{ "test-case" };
             cucumber::cucumber_expressions::ParameterRegistry parameterRegistry{ {} };
             support::UndefinedParameters undefinedParameters;
-            support::HookRegistry hookRegistry{ idGenerator };
-            support::StepRegistry stepRegistry{ parameterRegistry, undefinedParameters, idGenerator };
+            support::BindingSession bindings;
+            support::HookRegistry hookRegistry;
+            support::StepRegistry stepRegistry{ parameterRegistry, undefinedParameters };
             support::SupportCodeLibrary supportCode{ hookRegistry, stepRegistry, parameterRegistry, undefinedParameters };
             context::Context suiteContext{ std::make_shared<context::ContextStorageFactoryImpl>() };
             AttemptOutcomes outcomes;

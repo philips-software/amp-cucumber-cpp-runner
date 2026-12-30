@@ -4,6 +4,7 @@ target_sources(cucumber_cpp.library PRIVATE
     Application.cpp
     Application.hpp
     BodyMacro.hpp
+    BindingCallable.hpp
     Errors.hpp
     Hooks.hpp
     Parameter.hpp

@@ -14,10 +14,11 @@
 #include "cucumber_cpp/library/util/Broadcaster.hpp"
 #include "cucumber_cpp/library/util/HookData.hpp"
 #include "cucumber_cpp/library/util/TransformPickleTag.hpp"
-#include <algorithm>
 #include <cucumber/messages/PickleStep.hpp>
+#include <functional>
 #include <list>
 #include <map>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -45,8 +46,8 @@ namespace cucumber_cpp::library::assemble
 
         void AssembleTestSteps(const support::SupportCodeLibrary& supportCodeLibrary, const support::PickleSource& pickleSource, cucumber::messages::TestCase& testCase, cucumber::gherkin::IdGeneratorBase& idGenerator)
         {
-            auto beforeHooks = supportCodeLibrary.hookRegistry.FindIds(util::HookType::before, util::TransformPickleTags(pickleSource.pickle->tags));
-            auto afterHooks = supportCodeLibrary.hookRegistry.FindIds(util::HookType::after, util::TransformPickleTags(pickleSource.pickle->tags));
+            const auto beforeHooks = supportCodeLibrary.hookRegistry.FindIds(util::HookType::before, util::TransformPickleTags(pickleSource.pickle->tags));
+            const auto afterHooks = supportCodeLibrary.hookRegistry.FindIds(util::HookType::after, util::TransformPickleTags(pickleSource.pickle->tags));
 
             testCase.testSteps.reserve(beforeHooks.size() + pickleSource.pickle->steps.size() + afterHooks.size());
 
@@ -60,13 +61,13 @@ namespace cucumber_cpp::library::assemble
 
             AssembleSteps(supportCodeLibrary, pickleSource, testCase, idGenerator);
 
-            std::for_each(afterHooks.rbegin(), afterHooks.rend(), [&testCase, &idGenerator](std::string_view hookId)
-                {
-                    cucumber::messages::TestStep testStep;
-                    testStep.hookId = std::string{ hookId };
-                    testStep.id = idGenerator.NextId();
-                    testCase.testSteps.push_back(testStep);
-                });
+            for (auto hook = afterHooks.crbegin(); hook != afterHooks.crend(); ++hook)
+            {
+                cucumber::messages::TestStep testStep;
+                testStep.hookId = *hook;
+                testStep.id = idGenerator.NextId();
+                testCase.testSteps.push_back(testStep);
+            }
         }
     }
 

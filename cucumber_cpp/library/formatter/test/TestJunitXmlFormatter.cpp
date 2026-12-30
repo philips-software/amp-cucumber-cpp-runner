@@ -85,8 +85,8 @@ namespace cucumber_cpp::library::formatter
             cucumber::cucumber_expressions::ParameterRegistry parameterRegistry{ {} };
             const auto idGenerator = std::make_shared<cucumber::gherkin::IdGenerator>();
             support::UndefinedParameters undefinedParameters;
-            support::StepRegistry stepRegistry{ parameterRegistry, undefinedParameters, idGenerator };
-            support::HookRegistry hookRegistry{ idGenerator };
+            support::StepRegistry stepRegistry{ parameterRegistry, undefinedParameters };
+            support::HookRegistry hookRegistry{};
             support::SupportCodeLibrary supportCodeLibrary{ hookRegistry, stepRegistry, parameterRegistry, undefinedParameters };
 
             util::Broadcaster broadcaster;
