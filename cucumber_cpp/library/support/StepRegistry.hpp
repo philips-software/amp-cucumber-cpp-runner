@@ -5,27 +5,18 @@
 #include "cucumber/cucumber-expressions/Matcher.hpp"
 #include "cucumber/cucumber-expressions/ParameterRegistry.hpp"
 #include "cucumber/cucumber-expressions/SourceLocation.hpp"
-#include "cucumber/gherkin/IdGenerator.hpp"
 #include "cucumber_cpp/library/support/StepType.hpp"
 #include "cucumber_cpp/library/util/StepFactory.hpp"
-#include <any>
-#include <cstddef>
 #include <cstdint>
-#include <exception>
-#include <filesystem>
 #include <functional>
 #include <list>
 #include <map>
+#include <optional>
 #include <string>
 #include <string_view>
+#include <typeindex>
 #include <utility>
-#include <variant>
 #include <vector>
-
-namespace cucumber_cpp::library::runtime
-{
-    struct NestedTestCaseRunner;
-}
 
 namespace cucumber_cpp::library::support
 {
@@ -34,107 +25,22 @@ namespace cucumber_cpp::library::support
 
 namespace cucumber_cpp::library::support
 {
-
-    struct StepMatch
-    {
-        StepMatch(util::StepFactory factory, std::variant<std::vector<std::string>, std::vector<std::any>> matches, std::string_view stepRegexStr)
-            : factory(factory)
-            , matches(std::move(matches))
-            , stepRegexStr(stepRegexStr)
-        {}
-
-        util::StepFactory factory;
-        std::variant<std::vector<std::string>, std::vector<std::any>> matches;
-        std::string_view stepRegexStr;
-    };
-
     enum class ExpressionPatternType : std::uint8_t
     {
         cucumberExpression,
         regularExpression,
     };
 
-    struct StepRegistry
-    {
-        struct StepNotFoundError : std::exception
-        {
-            using std::exception::exception;
-        };
-
-        struct AmbiguousStepError : std::exception
-        {
-            explicit AmbiguousStepError(std::vector<StepMatch>&& matches)
-                : matches{ std::move(matches) }
-            {}
-
-            std::vector<StepMatch> matches;
-        };
-
-        struct Definition
-        {
-            util::StepFactory factory;
-            std::string id;
-            std::size_t line;
-            std::filesystem::path uri;
-
-            StepType type;
-            std::string pattern;
-            cucumber::cucumber_expressions::Matcher regex;
-            ExpressionPatternType patternType;
-
-            std::uint32_t used{ 0 };
-        };
-
-        struct EntryView
-        {
-            EntryView(const cucumber::cucumber_expressions::Matcher& stepRegex, const std::uint32_t& used)
-                : stepRegex(stepRegex)
-                , used(used)
-            {}
-
-            const cucumber::cucumber_expressions::Matcher& stepRegex;
-            const std::uint32_t& used;
-        };
-
-        explicit StepRegistry(cucumber::cucumber_expressions::ParameterRegistry& parameterRegistry, support::UndefinedParameters& undefinedParameters, cucumber::gherkin::IdGeneratorPtr idGenerator);
-
-        void LoadSteps();
-
-        [[nodiscard]] std::pair<std::vector<std::string>, std::vector<std::vector<cucumber::cucumber_expressions::Argument>>> FindDefinitions(const std::string& expression) const;
-
-        [[nodiscard]] std::size_t Size() const;
-
-        [[nodiscard]] util::StepFactory GetFactoryById(const std::string& id) const;
-        [[nodiscard]] const Definition& GetDefinitionById(const std::string& id) const;
-
-        [[nodiscard]] const std::list<Definition>& StepDefinitions() const;
-
-    private:
-        void Register(const std::string& id, const std::string& matcher, StepType stepType, util::StepFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation);
-
-        cucumber::cucumber_expressions::ParameterRegistry& parameterRegistry;
-        support::UndefinedParameters& undefinedParameters;
-        cucumber::gherkin::IdGeneratorPtr idGenerator;
-
-        std::list<Definition> registry;
-        std::map<std::string, std::list<Definition>::iterator, std::less<>> idToDefinitionMap;
-    };
-
     struct StepStringRegistration
     {
-    private:
-        StepStringRegistration() = default;
-
-    public:
-        static StepStringRegistration& Instance();
-
         struct Entry
         {
-            Entry(StepType type, std::string regex, util::StepFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation)
+            Entry(StepType type, std::string regex, util::StepFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation, std::optional<std::vector<std::type_index>> argumentTypes = std::nullopt)
                 : type{ type }
                 , regex{ std::move(regex) }
-                , factory{ factory }
+                , factory{ std::move(factory) }
                 , sourceLocation{ sourceLocation }
+                , argumentTypes{ std::move(argumentTypes) }
             {
             }
 
@@ -142,30 +48,42 @@ namespace cucumber_cpp::library::support
             std::string regex;
             util::StepFactory factory;
             cucumber::cucumber_expressions::SourceLocation sourceLocation;
+            /// Argument types of a binding step, normalized and optional-unwrapped, that BindingSession::Validate compares with the value types of the converters.
+            /// @note Unset for legacy step bodies, which keep their unchecked conversions.
+            std::optional<std::vector<std::type_index>> argumentTypes;
             std::string id{ "unassigned" };
         };
-
-        template<class T>
-        static std::size_t Register(const std::string& matcher, StepType stepType, cucumber::cucumber_expressions::SourceLocation sourceLocation = cucumber::cucumber_expressions::SourceLocation::current());
-
-        std::vector<Entry>& GetEntries();
-        [[nodiscard]] const std::vector<Entry>& GetEntries() const;
-
-    private:
-        std::vector<Entry> registry;
     };
 
-    //////////////////////////
-    //    implementation    //
-    //////////////////////////
-
-    template<class T>
-    std::size_t StepStringRegistration::Register(const std::string& matcher, StepType stepType, cucumber::cucumber_expressions::SourceLocation sourceLocation)
+    struct StepRegistry
     {
-        Instance().registry.emplace_back(stepType, matcher, util::StepBodyFactory<T>, sourceLocation);
+        struct Definition
+        {
+            Definition(const StepStringRegistration::Entry& entry, cucumber::cucumber_expressions::Matcher matcher);
 
-        return Instance().registry.size();
-    }
+            [[nodiscard]] ExpressionPatternType PatternType() const;
+
+            const StepStringRegistration::Entry& entry;
+            cucumber::cucumber_expressions::Matcher matcher;
+        };
+
+        StepRegistry(cucumber::cucumber_expressions::ParameterRegistry& parameterRegistry, support::UndefinedParameters& undefinedParameters);
+
+        [[nodiscard]] std::pair<std::vector<std::string>, std::vector<std::vector<cucumber::cucumber_expressions::Argument>>> FindDefinitions(const std::string& expression) const;
+        [[nodiscard]] const Definition& GetDefinitionById(const std::string& id) const;
+        [[nodiscard]] const std::list<Definition>& StepDefinitions() const;
+
+        // The entry must outlive the registry; it is referenced, not copied.
+        void Register(const StepStringRegistration::Entry& entry);
+
+    private:
+        cucumber::cucumber_expressions::ParameterRegistry& parameterRegistry;
+        support::UndefinedParameters& undefinedParameters;
+
+        // Registration order defines match order; ids are opaque lookup keys.
+        std::list<Definition> registry;
+        std::map<std::string_view, const Definition*, std::less<>> idToDefinitionMap;
+    };
 }
 
 #endif

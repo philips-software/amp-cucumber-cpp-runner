@@ -97,4 +97,6 @@ GIVEN_F(CustomFixture, "a custom fixture background step")
 ```
 
 A new fixture instance is constructed for every execution of the step. Override the virtual
-`SetUp()` and `TearDown()` members to run code before and after the step body.
+`SetUp()` and `TearDown()` members to run code before and after the step body. To keep one
+fixture instance for the whole run, shared by steps, hooks and scenarios, use a
+[binding](bindings.md).

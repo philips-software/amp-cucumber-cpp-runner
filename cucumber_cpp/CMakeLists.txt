@@ -5,6 +5,7 @@ add_library(cucumber_cpp INTERFACE)
 
 target_sources(cucumber_cpp INTERFACE
     CucumberCpp.hpp
+    Bindings.hpp
 )
 
 target_include_directories(cucumber_cpp INTERFACE

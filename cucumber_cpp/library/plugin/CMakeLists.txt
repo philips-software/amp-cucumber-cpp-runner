@@ -5,13 +5,9 @@ target_sources(cucumber_cpp.library.plugin PRIVATE
     DynamicLibrary.hpp
     DynamicLibraryManager.cpp
     DynamicLibraryManager.hpp
-    HookLoader.cpp
-    HookLoader.hpp
     ParameterLoader.cpp
     ParameterLoader.hpp
     PluginExport.hpp
-    StepLoader.cpp
-    StepLoader.hpp
 )
 
 target_include_directories(cucumber_cpp.library.plugin PUBLIC

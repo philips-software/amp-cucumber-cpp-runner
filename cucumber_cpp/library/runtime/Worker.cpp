@@ -207,7 +207,7 @@ namespace cucumber_cpp::library::runtime
         cucumber::messages::TestRunHookStarted testRunHookStarted;
         testRunHookStarted.id = testRunHookStartedId;
         testRunHookStarted.testRunStartedId = std::string{ testRunStartedId };
-        testRunHookStarted.hookId = definition.data.id;
+        testRunHookStarted.hookId = definition.entry.id;
         testRunHookStarted.timestamp = util::TimestampNow();
 
         broadcaster.BroadcastEvent([&testRunHookStarted](cucumber::messages::Envelope& envelope)
@@ -222,14 +222,14 @@ namespace cucumber_cpp::library::runtime
         {
             const util::BodyFactory bodyFactory = [&definition, this, &context, &testRunHookStarted](util::TestStepResult& testStepResult)
             {
-                return definition.factory(testStepResult, broadcaster, context, util::TransformTestRunHookStarted(testRunHookStarted), std::nullopt, false);
+                return definition.entry.factory(testStepResult, broadcaster, context, util::TransformTestRunHookStarted(testRunHookStarted), std::nullopt, false);
             };
 
             result = util::TransformTestStepResult(util::ConstructAndExecute(bodyFactory));
 
             if (result.status != cucumber::messages::TestStepResultStatus::PASSED && options.failGlobalHookFast)
             {
-                throw GlobalHookError{ fmt::format("Global Hook Failed: {}\nresult:{}", util::TransformHookData(definition.data).to_string(), result.to_string()) };
+                throw GlobalHookError{ fmt::format("Global Hook Failed: {}\nresult:{}", util::TransformHookData(definition.entry.Data()).to_string(), result.to_string()) };
             }
         }
 

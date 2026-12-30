@@ -1,108 +1,45 @@
-
 #include "cucumber_cpp/library/support/HookRegistry.hpp"
-#include "cucumber/cucumber-expressions/SourceLocation.hpp"
-#include "cucumber/gherkin/IdGenerator.hpp"
 #include "cucumber/tag-expressions/Parser.hpp"
-#include "cucumber_cpp/library/support/DefinitionRegistration.hpp"
-#include "cucumber_cpp/library/support/SupportCodeLibrary.hpp"
 #include "cucumber_cpp/library/util/HookData.hpp"
-#include "cucumber_cpp/library/util/HookFactory.hpp"
-#include <cstddef>
 #include <functional>
-#include <map>
-#include <optional>
 #include <set>
 #include <string>
-#include <string_view>
-#include <utility>
 #include <vector>
 
 namespace cucumber_cpp::library::support
 {
-    namespace
-    {
-        auto TypeFilter(util::HookType hookType)
-        {
-            return [hookType](const auto& keyValue)
-            {
-                return keyValue.second.data.type == hookType;
-            };
-        };
-
-        auto Matches(const std::set<std::string, std::less<>>& tags)
-        {
-            return [tags](const auto& keyValue)
-            {
-                return keyValue.second.tagExpression->Evaluate(tags);
-            };
-        }
-    }
-
-    HookRegistry::Definition::Definition(std::string id, util::HookType type, std::optional<std::string_view> expression, std::optional<std::string_view> name, util::HookFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation)
-        : data{ std::move(id), type, expression, name, sourceLocation }
-        , tagExpression{ cucumber::tag_expressions::Parse(expression.value_or("")) }
-        , factory{ factory }
+    HookRegistry::Definition::Definition(const HookEntry& entry)
+        : entry{ entry }
+        , tagExpression{ cucumber::tag_expressions::Parse(entry.expression.value_or("")) }
     {}
-
-    HookRegistry::HookRegistry(cucumber::gherkin::IdGeneratorPtr idGenerator)
-        : idGenerator{ std::move(idGenerator) }
-    {
-    }
-
-    void HookRegistry::LoadHooks()
-    {
-        for (const auto& matcher : support::DefinitionRegistration::Instance().GetHooks())
-            Register(matcher.id, matcher.type, matcher.expression, matcher.name, matcher.factory, matcher.sourceLocation);
-    }
 
     std::vector<std::string> HookRegistry::FindIds(util::HookType hookType, const std::set<std::string, std::less<>>& tags) const
     {
-        const auto hasType = TypeFilter(hookType);
-        const auto matchesTags = Matches(tags);
-
         std::vector<std::string> ids;
-        for (const auto& keyValue : registry)
+        for (const auto& definition : registry)
         {
-            if (hasType(keyValue) && matchesTags(keyValue))
+            if (definition.entry.type == hookType && definition.tagExpression->Evaluate(tags))
             {
-                ids.push_back(keyValue.first);
+                ids.push_back(definition.entry.id);
             }
         }
 
         return ids;
     }
 
-    [[nodiscard]] std::vector<util::HookData> HookRegistry::HooksByType(util::HookType hookType) const
-    {
-        std::vector<util::HookData> hooks;
-        for (const auto& [id, definition] : registry)
-        {
-            if (definition.data.type == hookType)
-            {
-                hooks.push_back(definition.data);
-            }
-        }
-
-        return hooks;
-    }
-
-    std::size_t HookRegistry::Size() const
-    {
-        return registry.size();
-    }
-
-    util::HookFactory HookRegistry::GetFactoryById(const std::string& id) const
-    {
-        return registry.at(id).factory;
-    }
-
     const HookRegistry::Definition& HookRegistry::GetDefinitionById(const std::string& id) const
     {
-        return registry.at(id);
+        return *idToDefinitionMap.at(id);
     }
 
-    void HookRegistry::Register(const std::string& id, util::HookType type, std::optional<std::string_view> expression, std::optional<std::string_view> name, util::HookFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation)
+    void HookRegistry::Register(const HookEntry& entry)
     {
-        registry.try_emplace(id, id, type, expression, name, factory, sourceLocation);
+        if (idToDefinitionMap.find(entry.id) != idToDefinitionMap.end())
+        {
+            return;
+        }
+
+        const auto& definition = registry.emplace_back(entry);
+        idToDefinitionMap.emplace(definition.entry.id, &definition);
     }
 }

@@ -2,61 +2,90 @@
 #define CUCUMBER_CPP_HOOKREGISTRY_HPP
 
 #include "cucumber/cucumber-expressions/SourceLocation.hpp"
-#include "cucumber/gherkin/IdGenerator.hpp"
 #include "cucumber/tag-expressions/Model.hpp"
 #include "cucumber_cpp/library/util/HookData.hpp"
 #include "cucumber_cpp/library/util/HookFactory.hpp"
-#include <cstddef>
+#include <cstdint>
 #include <functional>
+#include <list>
 #include <map>
 #include <memory>
 #include <optional>
 #include <set>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 namespace cucumber_cpp::library::support
 {
-    struct HookMatch
+    struct GlobalHook
     {
-        explicit HookMatch(util::HookFactory factory)
-            : factory(factory)
+        std::string_view name;
+        std::int32_t order{ 0 };
+    };
+
+    struct Hook
+    {
+        std::string_view expression;
+        std::string_view name;
+        std::int32_t order{ 0 };
+    };
+
+    struct HookEntry
+    {
+        HookEntry(util::HookType type, GlobalHook hook, util::HookFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation)
+            : type{ type }
+            , expression{ std::nullopt }
+            , name{ hook.name.empty() ? std::nullopt : std::make_optional(hook.name) }
+            , order{ hook.order }
+            , factory{ std::move(factory) }
+            , sourceLocation{ sourceLocation }
         {}
 
+        HookEntry(util::HookType type, Hook hook, util::HookFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation)
+            : type{ type }
+            , expression{ hook.expression.empty() ? std::nullopt : std::make_optional(hook.expression) }
+            , name{ hook.name.empty() ? std::nullopt : std::make_optional(hook.name) }
+            , order{ hook.order }
+            , factory{ std::move(factory) }
+            , sourceLocation{ sourceLocation }
+        {}
+
+        [[nodiscard]] util::HookData Data() const
+        {
+            return { id, type, expression, name, sourceLocation };
+        }
+
+        util::HookType type;
+        std::optional<std::string_view> expression;
+        std::optional<std::string_view> name;
+        std::int32_t order;
         util::HookFactory factory;
+        cucumber::cucumber_expressions::SourceLocation sourceLocation;
+        std::string id{ "unassigned" };
     };
 
     struct HookRegistry
     {
         struct Definition
         {
-            Definition(std::string id, util::HookType type, std::optional<std::string_view> expression, std::optional<std::string_view> name, util::HookFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation);
+            explicit Definition(const HookEntry& entry);
 
-            util::HookData data;
-
+            const HookEntry& entry;
             std::unique_ptr<cucumber::tag_expressions::Expression> tagExpression;
-            util::HookFactory factory;
         };
 
-        explicit HookRegistry(cucumber::gherkin::IdGeneratorPtr idGenerator);
-
-        void LoadHooks();
-
         [[nodiscard]] std::vector<std::string> FindIds(util::HookType hookType, const std::set<std::string, std::less<>>& tags = {}) const;
-
-        [[nodiscard]] std::vector<util::HookData> HooksByType(util::HookType hookType) const;
-
-        [[nodiscard]] std::size_t Size() const;
-
-        [[nodiscard]] util::HookFactory GetFactoryById(const std::string& id) const;
         [[nodiscard]] const Definition& GetDefinitionById(const std::string& id) const;
 
-    private:
-        void Register(const std::string& id, util::HookType type, std::optional<std::string_view> expression, std::optional<std::string_view> name, util::HookFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation);
+        // The entry must outlive the registry; it is referenced, not copied.
+        void Register(const HookEntry& entry);
 
-        cucumber::gherkin::IdGeneratorPtr idGenerator;
-        std::map<std::string, Definition, std::less<>> registry;
+    private:
+        // Registration order defines hook order; ids are opaque lookup keys.
+        std::list<Definition> registry;
+        std::map<std::string_view, const Definition*, std::less<>> idToDefinitionMap;
     };
 }
 

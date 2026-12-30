@@ -7,15 +7,29 @@
   },
   "customizations": {
     "vscode": {
+      "settings": {
+        "cmake.ignoreCMakeListsMissing": true,
+        "cmake.sourceDirectory": "${workspaceFolder}",
+        "cmake.useCMakePresets": "always",
+        "cmake.exportCompileCommandsFile": true,
+        "cmake.copyCompileCommands": "${workspaceFolder}/.build/compile_commands.json",
+        "cmake.postRunCoverageTarget": "generate-lcov-report",
+        "cmake.coverageInfoFiles": [
+          "${workspaceFolder}/.build/coverage/lcov.info"
+        ]
+      },
       "extensions": [
-        "alexkrechik.cucumberautocomplete",
         "akiramiyakoda.cppincludeguard",
-        "github.vscode-github-actions"
+        "alexkrechik.cucumberautocomplete",
+        "github.vscode-github-actions",
+        "llvm-vs-code-extensions.vscode-clangd",
+        "ms-vscode.cmake-tools",
+        "ms-vscode.cpptools"
       ]
     }
   },
   "remoteEnv": {
-    "CPM_SOURCE_CACHE": "/root/cache/.cpm",
-    "DEBUGINFOD_URLS": ""
+    "DEBUGINFOD_URLS": "",
+    "CPM_SOURCE_CACHE": "${containerWorkspaceFolder}/.cpm"
   }
 }

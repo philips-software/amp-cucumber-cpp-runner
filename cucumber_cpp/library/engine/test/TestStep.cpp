@@ -1,5 +1,4 @@
 #include "cucumber/cucumber-expressions/ParameterRegistry.hpp"
-#include "cucumber/gherkin/IdGenerator.hpp"
 #include "cucumber/messages/PickleStepArgument.hpp"
 #include "cucumber_cpp/library/context/Context.hpp"
 #include "cucumber_cpp/library/engine/ExecutionContext.hpp"
@@ -50,10 +49,9 @@ namespace cucumber_cpp::library::engine
             cucumber::messages::PickleStepArgument pickleStepArgument;
 
             cucumber::cucumber_expressions::ParameterRegistry parameterRegistry{ cucumber_cpp::library::support::DefinitionRegistration::Instance().GetRegisteredParameters() };
-            cucumber::gherkin::IdGeneratorPtr idGenerator = std::make_shared<cucumber::gherkin::IdGenerator>();
             support::UndefinedParameters undefinedParameters;
-            support::StepRegistry stepRegistry{ parameterRegistry, undefinedParameters, idGenerator };
-            support::HookRegistry hookRegistry{ idGenerator };
+            support::StepRegistry stepRegistry{ parameterRegistry, undefinedParameters };
+            support::HookRegistry hookRegistry;
 
             support::SupportCodeLibrary supportCodeLibrary{
                 hookRegistry,

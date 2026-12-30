@@ -7,13 +7,14 @@
 #include "cucumber_cpp/library/util/ScenarioInfo.hpp"
 #include "cucumber_cpp/library/util/StepOrHookStarted.hpp"
 #include "cucumber_cpp/library/util/TestStepResult.hpp"
+#include <functional>
 #include <memory>
 #include <optional>
 #include <utility>
 
 namespace cucumber_cpp::library::util
 {
-    using HookFactory = std::unique_ptr<Body> (&)(util::TestStepResult& testStepResult, Broadcaster& broadCaster, context::Context& context, StepOrHookStarted stepOrHookStarted, std::optional<util::ScenarioInfo> scenarioInfo, bool hasError);
+    using HookFactory = std::function<std::unique_ptr<Body>(util::TestStepResult&, Broadcaster&, context::Context&, StepOrHookStarted, std::optional<util::ScenarioInfo>, bool)>;
 
     template<class T>
     std::unique_ptr<Body> HookBodyFactory(util::TestStepResult& testStepResult, Broadcaster& broadCaster, context::Context& context, StepOrHookStarted stepOrHookStarted, std::optional<util::ScenarioInfo> scenarioInfo, bool hasError)

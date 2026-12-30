@@ -5,19 +5,9 @@
 #include "cucumber/cucumber-expressions/Matcher.hpp"
 #include "cucumber/cucumber-expressions/ParameterRegistry.hpp"
 #include "cucumber/cucumber-expressions/RegularExpression.hpp"
-#include "cucumber/cucumber-expressions/SourceLocation.hpp"
-#include "cucumber/gherkin/IdGenerator.hpp"
 #include "cucumber/messages/UndefinedParameterType.hpp"
-#include "cucumber_cpp/library/support/DefinitionRegistration.hpp"
-#include "cucumber_cpp/library/support/StepType.hpp"
-#include "cucumber_cpp/library/support/SupportCodeLibrary.hpp"
 #include "cucumber_cpp/library/support/UndefinedParameters.hpp"
-#include "cucumber_cpp/library/util/StepFactory.hpp"
-#include <cstddef>
-#include <iterator>
 #include <list>
-#include <map>
-#include <optional>
 #include <string>
 #include <utility>
 #include <variant>
@@ -25,48 +15,54 @@
 
 namespace cucumber_cpp::library::support
 {
-    StepRegistry::StepRegistry(cucumber::cucumber_expressions::ParameterRegistry& parameterRegistry, support::UndefinedParameters& undefinedParameters, cucumber::gherkin::IdGeneratorPtr idGenerator)
+    namespace
+    {
+        cucumber::cucumber_expressions::Matcher CreateMatcher(const std::string& pattern, cucumber::cucumber_expressions::ParameterRegistry& parameterRegistry)
+        {
+            if (!pattern.empty() && (pattern.front() == '^' || pattern.back() == '$'))
+            {
+                return cucumber::cucumber_expressions::Matcher{ std::in_place_type<cucumber::cucumber_expressions::RegularExpression>, pattern, parameterRegistry };
+            }
+
+            return cucumber::cucumber_expressions::Matcher{ std::in_place_type<cucumber::cucumber_expressions::Expression>, pattern, parameterRegistry };
+        }
+    }
+
+    StepRegistry::Definition::Definition(const StepStringRegistration::Entry& entry, cucumber::cucumber_expressions::Matcher matcher)
+        : entry{ entry }
+        , matcher{ std::move(matcher) }
+    {}
+
+    ExpressionPatternType StepRegistry::Definition::PatternType() const
+    {
+        return std::holds_alternative<cucumber::cucumber_expressions::RegularExpression>(matcher)
+                   ? ExpressionPatternType::regularExpression
+                   : ExpressionPatternType::cucumberExpression;
+    }
+
+    StepRegistry::StepRegistry(cucumber::cucumber_expressions::ParameterRegistry& parameterRegistry, support::UndefinedParameters& undefinedParameters)
         : parameterRegistry{ parameterRegistry }
         , undefinedParameters{ undefinedParameters }
-        , idGenerator{ std::move(idGenerator) }
     {
     }
 
-    void StepRegistry::LoadSteps()
-    {
-        support::DefinitionRegistration::Instance().ForEachRegisteredStep([this](const StepStringRegistration::Entry& entry)
-            {
-                Register(entry.id, entry.regex, entry.type, entry.factory, entry.sourceLocation);
-            });
-    }
-
-    [[nodiscard]] std::pair<std::vector<std::string>, std::vector<std::vector<cucumber::cucumber_expressions::Argument>>> StepRegistry::FindDefinitions(const std::string& expression) const
+    std::pair<std::vector<std::string>, std::vector<std::vector<cucumber::cucumber_expressions::Argument>>> StepRegistry::FindDefinitions(const std::string& expression) const
     {
         std::pair<std::vector<std::string>, std::vector<std::vector<cucumber::cucumber_expressions::Argument>>> result;
-        result.first.reserve(idToDefinitionMap.size());
-        result.second.reserve(idToDefinitionMap.size());
+        result.first.reserve(registry.size());
+        result.second.reserve(registry.size());
 
-        for (const auto& [id, iter] : idToDefinitionMap)
+        for (const auto& definition : registry)
         {
-            const auto match = std::visit(cucumber::cucumber_expressions::MatchVisitor{ expression }, iter->regex);
+            auto match = std::visit(cucumber::cucumber_expressions::MatchVisitor{ expression }, definition.matcher);
             if (match)
             {
-                result.first.push_back(id);
-                result.second.push_back(match.value());
+                result.first.push_back(definition.entry.id);
+                result.second.push_back(std::move(match.value()));
             }
         }
 
         return result;
-    }
-
-    std::size_t StepRegistry::Size() const
-    {
-        return registry.size();
-    }
-
-    util::StepFactory StepRegistry::GetFactoryById(const std::string& id) const
-    {
-        return idToDefinitionMap.at(id)->factory;
     }
 
     const StepRegistry::Definition& StepRegistry::GetDefinitionById(const std::string& id) const
@@ -79,37 +75,17 @@ namespace cucumber_cpp::library::support
         return registry;
     }
 
-    void StepRegistry::Register(const std::string& id, const std::string& matcher, StepType stepType, util::StepFactory factory, cucumber::cucumber_expressions::SourceLocation sourceLocation)
+    void StepRegistry::Register(const StepStringRegistration::Entry& entry)
     {
+        if (idToDefinitionMap.find(entry.id) != idToDefinitionMap.end())
+        {
+            return;
+        }
+
         try
         {
-            auto cucumberMatcher = (!matcher.empty() && (matcher.front() == '^' || matcher.back() == '$'))
-                                       ? cucumber::cucumber_expressions::Matcher{
-                                             std::in_place_type<cucumber::cucumber_expressions::RegularExpression>,
-                                             matcher,
-                                             parameterRegistry,
-                                         }
-                                       : cucumber::cucumber_expressions::Matcher{
-                                             std::in_place_type<cucumber::cucumber_expressions::Expression>,
-                                             matcher,
-                                             parameterRegistry,
-                                         };
-            auto cucumberMatcherType = std::holds_alternative<cucumber::cucumber_expressions::RegularExpression>(cucumberMatcher)
-                                           ? ExpressionPatternType::regularExpression
-                                           : ExpressionPatternType::cucumberExpression;
-
-            registry.push_back(Definition{
-                factory,
-                id,
-                sourceLocation.line(),
-                sourceLocation.file_name(),
-                stepType,
-                matcher,
-                std::move(cucumberMatcher),
-                cucumberMatcherType,
-            });
-
-            idToDefinitionMap[id] = std::prev(registry.end());
+            const auto& definition = registry.emplace_back(entry, CreateMatcher(entry.regex, parameterRegistry));
+            idToDefinitionMap.emplace(definition.entry.id, &definition);
         }
         catch (const cucumber::cucumber_expressions::UndefinedParameterTypeError& e)
         {
@@ -118,21 +94,5 @@ namespace cucumber_cpp::library::support
             undefinedParameterType.name = e.undefinedParameterName;
             undefinedParameters.definitions.push_back(std::move(undefinedParameterType));
         }
-    }
-
-    StepStringRegistration& StepStringRegistration::Instance()
-    {
-        static StepStringRegistration instance;
-        return instance;
-    }
-
-    std::vector<StepStringRegistration::Entry>& StepStringRegistration::GetEntries()
-    {
-        return registry;
-    }
-
-    const std::vector<StepStringRegistration::Entry>& StepStringRegistration::GetEntries() const
-    {
-        return registry;
     }
 }

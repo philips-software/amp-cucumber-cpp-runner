@@ -4,6 +4,21 @@ This document describes the dynamic plugin loading system for cucumber-cpp-runne
 Plugins are shared libraries (`.so` / `.dylib` / `.dll`) that register steps, hooks,
 and parameter types at runtime via the same macros used in statically-linked code.
 
+Run-scoped bindings use `BINDING(Name)` / `BINDING_F(Fixture)` from
+`cucumber_cpp/Bindings.hpp`. Plugins register construction descriptors, not live
+binding objects. Each run constructs and loads its own instances before BeforeAll;
+its callback factories and binding instances are released before plugin unloading.
+Each legacy step/hook macro registers a binding wrapper whose load operation adds
+exactly one existing body factory. All definitions therefore use the same binding
+discovery, loading, ID assignment, and message-emission path. Legacy fixtures are
+still constructed and destroyed per invocation, including their setup/teardown.
+
+Plugin ABI version **3** added binding descriptors, owning step/hook callback
+factories and step argument types to cross-module registration structures.
+Version **4** changes the shared converter map entries to also carry the
+converter's value type, which binding validation reads. Hosts and plugins must
+be rebuilt together; older plugins are not compatible.
+
 ---
 
 ## Overview
@@ -59,28 +74,28 @@ classDiagram
     }
 
     class DefinitionRegistration {
-        -map registry
+        -vector~BindingDescriptor~ bindings
         -set customParameters
         -vector~DefinitionRegistration*~ plugins
         +Instance()$ DefinitionRegistration&
         +Register~Body~() size_t
+        +RegisterBinding(descriptor)
         +RegisterPlugin(plugin)
         +UnregisterPlugins()
-        +ForEachRegisteredStep()
-        +GetHooks()
+        +GetBindings()
         +GetRegisteredParameters()
+    }
+
+    class BindingSession {
+        +Load(defReg)
+        +Validate(paramReg)
+        +LoadIds(idGenerator)
+        +RegisterDefinitions(supportCode)
+        +Entries()
     }
 
     class ParameterLoader {
         +Load(defReg, paramReg)$
-    }
-
-    class StepLoader {
-        +Load(stepRegistry)$
-    }
-
-    class HookLoader {
-        +Load(hookRegistry)$
     }
 
     class PluginRegister {
@@ -93,8 +108,7 @@ classDiagram
     Application ..> DefinitionRegistration : unregister on destroy
     DefinitionRegistration o-- "0..*" DefinitionRegistration : plugins
     ParameterLoader ..> DefinitionRegistration : reads parameters
-    StepLoader ..> DefinitionRegistration : reads steps
-    HookLoader ..> DefinitionRegistration : reads hooks
+    BindingSession ..> DefinitionRegistration : reads binding descriptors
 ```
 
 **`Application`** owns the `DynamicLibraryManager` and orchestrates the full
@@ -109,11 +123,18 @@ sorted order.
 Construction opens the library; destruction closes it. `GetSymbol<FnPtr>(name)`
 resolves a typed function pointer.
 
-**`DefinitionRegistration`** is a singleton holding step, hook, and parameter
-registrations. Entries are keyed by their source location (file and line). Each plugin has its
-own instance; the host's instance holds a `plugins` vector of pointers to
-plugin instances. Query methods iterate the host's own entries first, then each
-plugin's entries.
+**`DefinitionRegistration`** is a singleton holding binding descriptors and
+parameter registrations. Each plugin has its own instance; the host's instance
+holds a `plugins` vector of pointers to plugin instances. Descriptor discovery
+visits snapshotted host definitions, current host definitions, then plugins in
+registration order, sorting each group by source location (file and line).
+
+**`BindingSession`** constructs each binding wrapper once per run and collects
+its definitions; custom parameters are loaded before any binding. Each binding
+step records its argument types, which validation compares with the converters'
+value types; legacy steps record none and are not validated. After validation,
+it assigns IDs and registers every step/hook through the same run-local entry
+sequence. The same sequence drives support-code message emission.
 
 ---
 
@@ -149,11 +170,11 @@ flowchart TB
 
     subgraph run["Execution Phase — RunCucumber"]
         p1["Phase 1: ParameterLoader\nCustom parameters → ParameterRegistry"]
-        p2["Phase 2: StepLoader\nStep definitions → StepRegistry"]
-        p3["Phase 3: HookLoader\nHooks → HookRegistry"]
+        bindings["Phase 2: BindingSession::Load\nConstruct bindings and load definitions"]
+        p2["Phase 3: BindingSession\nValidate, assign IDs, register steps/hooks"]
         exec["Runtime executes\nscenarios"]
 
-        p1 --> p2 --> p3 --> exec
+        p1 --> bindings --> p2 --> exec
     end
 
     subgraph cleanup["Cleanup Phase — ~Application"]
@@ -180,10 +201,12 @@ The data flow has four phases:
    `ccr_register` is called: on Linux/macOS this is a no-op (shared singleton),
    on Windows it registers the plugin's separate instance with the host.
 
-3. **Execution** — `RunCucumber` reads from `DefinitionRegistration` in three
-   ordered phases: parameters first (so step expressions can reference custom
-   types), then steps, then hooks. Each query iterates the host's entries plus
-   all registered plugin entries.
+3. **Execution** — `RunCucumber` first loads all custom parameters, then loads
+   all binding descriptors into a run-local `BindingSession`, including the
+   one-definition legacy wrappers. It then validates binding signatures, assigns
+   definition IDs, and registers all collected steps/hooks before executing the
+   runtime. Legacy wrappers retain existing conversion behavior; they do not opt
+   into the callable API's stricter signature validation.
 
 4. **Cleanup** — the `Application` destructor unregisters all plugin pointers,
    then unloads the DLLs (`dlclose`). The host's own registrations remain intact.
@@ -205,8 +228,7 @@ sequenceDiagram
     participant HDR as Host DefinitionRegistration
     participant RC as RunCucumber
     participant PL as ParameterLoader
-    participant SL as StepLoader
-    participant HL as HookLoader
+    participant BS as BindingSession
 
     User ->> App: Run(argc, argv)
     App ->> CLI: parse("--load plugin.so -- features/")
@@ -227,7 +249,7 @@ sequenceDiagram
     end
 
     rect rgb(220, 230, 250)
-        Note over App, HL: Three-Phase Registration
+        Note over App, BS: Unified Definition Loading
         App ->> RC: RunCucumber(options, paramReg, ...)
 
         RC ->> PL: Load(defReg, paramReg)
@@ -236,17 +258,17 @@ sequenceDiagram
         HDR -->> PL: custom parameter entries
         PL -->> RC: Parameters registered
 
-        RC ->> SL: Load(stepRegistry)
-        SL ->> HDR: ForEachRegisteredStep()
-        Note right of HDR: Iterates host + plugins
-        HDR -->> SL: step entries with matchers
-        SL -->> RC: Steps registered
+        RC ->> BS: Load(defReg)
+        BS ->> HDR: GetBindings()
+        HDR -->> BS: host + plugin binding descriptors
+        Note right of BS: Construct wrappers and load definitions<br/>Legacy body fixtures are not constructed
 
-        RC ->> HL: Load(hookRegistry)
-        HL ->> HDR: GetHooks()
-        Note right of HDR: Iterates host + plugins
-        HDR -->> HL: hook entries
-        HL -->> RC: Hooks registered
+        RC ->> BS: Validate(paramReg)
+        RC ->> BS: LoadIds(idGenerator)
+        RC ->> BS: RegisterDefinitions(supportCode)
+        BS -->> RC: Steps and hooks registered
+        RC ->> BS: Entries()
+        BS -->> RC: One sequence for message emission
     end
 
     rect rgb(250, 230, 230)
@@ -340,8 +362,9 @@ flowchart TD
    skips registration on Linux/macOS where RTLD_GLOBAL makes both point to the
    same singleton.
 
-3. Query methods (`ForEachRegisteredStep`, `GetHooks`, `GetRegisteredParameters`,
-   `LoadIds`) iterate the host's own entries, then each plugin's entries.
+3. `GetBindings()` and `GetRegisteredParameters()` aggregate the host's own
+   registrations and each plugin's registrations. The run-local `BindingSession`
+   loads all definitions and assigns their IDs without mutating global entries.
 
 4. On destruction, `UnregisterPlugins()` clears the pointer list, then
    `ConverterRegistry::RestoreSnapshot()` restores the converter map to its

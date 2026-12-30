@@ -11,7 +11,7 @@
 
 namespace cucumber_cpp::library::plugin
 {
-    constexpr uint32_t pluginAbiVersion = 2;
+    constexpr uint32_t pluginAbiVersion = 4;
 
     struct PluginHostContext
     {
