@@ -1,9 +1,11 @@
 #include "cucumber_cpp/library/api/Gherkin.hpp"
 #include "cucumber/gherkin/AstBuilder.hpp"
+#include "cucumber/gherkin/Dialect.hpp"
 #include "cucumber/gherkin/Exceptions.hpp"
 #include "cucumber/gherkin/IdGenerator.hpp"
 #include "cucumber/gherkin/Parser.hpp"
 #include "cucumber/gherkin/PickleCompiler.hpp"
+#include "cucumber/gherkin/TokenScanner.hpp"
 #include "cucumber/gherkin/Utils.hpp"
 #include "cucumber/messages/GherkinDocument.hpp"
 #include "cucumber/messages/ParseError.hpp"
@@ -14,15 +16,47 @@
 #include "cucumber_cpp/library/util/Broadcaster.hpp"
 #include <list>
 #include <memory>
+#include <string>
 #include <utility>
 
 namespace cucumber_cpp::library::api
 {
+    namespace
+    {
+        // The Gherkin parser has no setter for its initial language, and its matcher keeps the
+        // language of the previously parsed document. Start every document with the default language.
+        class DefaultLanguageParser final : public cucumber::gherkin::Parser<cucumber::gherkin::AstBuilder>
+        {
+        public:
+            DefaultLanguageParser(cucumber::gherkin::IdGeneratorPtr idGenerator, const std::string& language)
+                : Parser{ std::move(idGenerator) }
+                , language{ language }
+            {}
+
+        protected:
+            void parse(ContextType& context) override
+            {
+                const auto& dialects = cucumber::gherkin::AllKeywords();
+                if (dialects.count(language) == 0)
+                    throw cucumber::gherkin::NoSuchLanguageError{ language, cucumber::messages::Location{ 1, 1 } };
+
+                cucumber::gherkin::TokenScanner defaultLanguageScanner{ "# language: " + language + "\n" };
+                auto token = defaultLanguageScanner.Read();
+                context.matcher.MatchLanguage(token);
+
+                Parser::parse(context);
+            }
+
+        private:
+            std::string language;
+        };
+    }
+
     std::list<support::PickleSource> CollectPickles(const support::RunOptions::Sources& sources, cucumber::gherkin::IdGeneratorPtr idGenerator, util::Broadcaster& broadcaster)
     {
         std::list<support::PickleSource> pickleSources;
 
-        cucumber::gherkin::Parser<cucumber::gherkin::AstBuilder> parser{ idGenerator };
+        DefaultLanguageParser parser{ idGenerator, sources.language };
 
         for (const auto& path : sources.paths)
         {

@@ -11,6 +11,7 @@
 #include <memory>
 #include <optional>
 #include <set>
+#include <string>
 #include <vector>
 
 namespace cucumber_cpp::library::support
@@ -29,6 +30,7 @@ namespace cucumber_cpp::library::support
             std::unique_ptr<cucumber::tag_expressions::Expression> tagExpression;
             std::vector<std::string> nameRegexes{};
             Ordering ordering{ Ordering::defined };
+            std::string language{ "en" };
 
         } sources;
 
