@@ -259,4 +259,119 @@ namespace cucumber_cpp::library
         const auto path = config.Path().string();
         RunWithArgs(std::array{ "application", "--config", path.c_str(), "--repeat", "1" }, static_cast<int>(CLI::ExitCodes::ExcludesError));
     }
+
+    TEST_F(TestApplication, LanguageOptionSetsDefaultLanguage)
+    {
+        auto tmp = engine::test_helper::TemporaryFile{ "language-default.feature" };
+        const auto path = tmp.Path().string();
+
+        tmp << "Funktion: Deutsche Funktion\n"
+               "  Szenario: Deutsches Szenario\n"
+               "    Angenommen 5 und 5 sind gleich\n";
+
+        const std::array args{ "application", "--language", "de", "--list-scenarios", path.c_str() };
+
+        EXPECT_THAT(RunWithArgs(args, EXIT_SUCCESS), testing::StrEq("Deutsche Funktion.Deutsches Szenario\t" + path + ":2\n"));
+    }
+
+    TEST_F(TestApplication, LanguageRunsFeatureAndPreservesExplicitOverrides)
+    {
+        auto german = engine::test_helper::TemporaryFile{ "language-a-german.feature" };
+        auto english = engine::test_helper::TemporaryFile{ "language-b-english.feature" };
+        const auto germanPath = german.Path().string();
+        const auto englishPath = english.Path().string();
+
+        german << "Funktion: Deutsche Funktion\n"
+                  "  Szenario: Deutsches Szenario\n"
+                  "    Angenommen unknown step\n";
+        english << "# language: en\n"
+                   "Feature: English feature\n"
+                   "  Scenario: English scenario\n"
+                   "    Given 5 and 5 are equal\n";
+
+        const std::array dryRun{ "application", "--language", "de", "--dry-run", germanPath.c_str(), englishPath.c_str() };
+        EXPECT_THAT(RunWithArgs(dryRun, EXIT_SUCCESS), testing::HasSubstr("2 scenarios"));
+
+        const std::array list{ "application", "--language", "de", "--list-scenarios", germanPath.c_str(), englishPath.c_str() };
+        EXPECT_THAT(RunWithArgs(list, EXIT_SUCCESS),
+            testing::StrEq("Deutsche Funktion.Deutsches Szenario\t" + germanPath + ":2\n" +
+                           "English feature.English scenario\t" + englishPath + ":3\n"));
+    }
+
+    TEST_F(TestApplication, LanguageOfOneFeatureDoesNotAffectFollowingFeatures)
+    {
+        auto german = engine::test_helper::TemporaryFile{ "language-a-explicit.feature" };
+        auto english = engine::test_helper::TemporaryFile{ "language-b-default.feature" };
+        const auto germanPath = german.Path().string();
+        const auto englishPath = english.Path().string();
+
+        german << "# language: de\n"
+                  "Funktion: Deutsche Funktion\n"
+                  "  Szenario: Deutsches Szenario\n"
+                  "    Angenommen unknown step\n";
+        english << "Feature: English feature\n"
+                   "  Scenario: English scenario\n"
+                   "    Given 5 and 5 are equal\n";
+
+        const std::array args{ "application", "--list-scenarios", germanPath.c_str(), englishPath.c_str() };
+
+        EXPECT_THAT(RunWithArgs(args, EXIT_SUCCESS),
+            testing::StrEq("Deutsche Funktion.Deutsches Szenario\t" + germanPath + ":3\n" +
+                           "English feature.English scenario\t" + englishPath + ":2\n"));
+    }
+
+    TEST_F(TestApplication, LanguageCanBeSetInConfigFile)
+    {
+        auto config = engine::test_helper::TemporaryFile{ "language.toml" };
+        config << "language = \"fr\"\n";
+        const auto configPath = config.Path().string();
+
+        auto tmp = engine::test_helper::TemporaryFile{ "language-config.feature" };
+        const auto path = tmp.Path().string();
+        tmp << "Fonctionnalité: Fonction française\n"
+               "  Scénario: Scénario français\n"
+               "    Soit une étape\n";
+
+        const std::array args{ "application", "--config", configPath.c_str(), "--list-scenarios", path.c_str() };
+
+        EXPECT_THAT(RunWithArgs(args, EXIT_SUCCESS), testing::StrEq("Fonction française.Scénario français\t" + path + ":2\n"));
+    }
+
+    TEST_F(TestApplication, LanguageRejectsUnknownLanguage)
+    {
+        auto tmp = engine::test_helper::TemporaryFile{ "language-invalid.feature" };
+        const auto path = tmp.Path().string();
+        tmp << "Feature: English feature\n"
+               "  Scenario: English scenario\n";
+
+        for (const auto* language : { "", "unknown", "DE", "en\nFeature: injected", " en " })
+        {
+            // Use the equals form so CLI11 receives an empty value as an option value.
+            const auto option = std::string{ "--language=" } + language;
+            const std::array args{ "application", option.c_str(), "--list-scenarios", path.c_str() };
+
+            testing::internal::CaptureStderr();
+            const auto output = RunWithArgs(args, EXIT_FAILURE);
+            const auto errors = testing::internal::GetCapturedStderr();
+
+            EXPECT_THAT(output, testing::IsEmpty());
+            EXPECT_THAT(errors, testing::HasSubstr("Language not supported"));
+        }
+    }
+
+    TEST_F(TestApplication, DefaultAndExplicitEnglishRemainUnchanged)
+    {
+        auto tmp = engine::test_helper::TemporaryFile{ "language-english.feature" };
+        const auto path = tmp.Path().string();
+        tmp << "Feature: English feature\n"
+               "  Scenario: English scenario\n";
+
+        const std::array defaultArgs{ "application", "--list-scenarios", path.c_str() };
+        const std::array englishArgs{ "application", "--language", "en", "--list-scenarios", path.c_str() };
+        const auto expected = "English feature.English scenario\t" + path + ":2\n";
+
+        EXPECT_THAT(RunWithArgs(defaultArgs, EXIT_SUCCESS), testing::StrEq(expected));
+        EXPECT_THAT(RunWithArgs(englishArgs, EXIT_SUCCESS), testing::StrEq(expected));
+    }
+
 }

@@ -134,6 +134,7 @@ namespace cucumber_cpp::library
             sources.tagExpression = cucumber::tag_expressions::Parse(fmt::to_string(fmt::join(options.tags, " ")));
             sources.nameRegexes = options.nameRegexes;
             sources.ordering = options.ordering;
+            sources.language = options.language;
             return sources;
         }
     }
